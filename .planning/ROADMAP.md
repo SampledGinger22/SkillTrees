@@ -33,12 +33,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. Tool detects UI patterns and recurring code patterns, identifies partial implementations, asks user whether to adopt as standard, and offers cleanup task creation for non-adherent code
   6. Tool gracefully degrades when scanners fail, applies project-type presets, performs test gap analysis, and detects deprecated deps/pending migrations
   7. User can run in dry-run/preview mode to see what would be generated without writing files
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md — Project scaffolding, core types, scanner interface, pipeline runner, Claude Code plugin structure
+- [ ] 01-02-PLAN.md — Stack detection scanner, dependency analyzer, test gap analyzer, project-type presets
+- [ ] 01-03-PLAN.md — Git convention scanner, code convention scanner, pattern detector with partial analysis
+- [ ] 01-04-PLAN.md — File structure mapper, schema detector, workflow detector, dependency graph, purity classifier
+- [ ] 01-05-PLAN.md — Confirmation walkthrough, output writer, cleanup task generator, CLI wiring, dry-run mode
 
 ### Phase 2: Context Gathering & Config Generation
 **Goal**: User completes an interactive discussion phase and receives a project-specific CLAUDE.md and safe permission config tailored to their codebase
@@ -131,7 +133,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. CLI Foundation & Stack Detection | 0/3 | Not started | - |
+| 1. CLI Foundation & Stack Detection | 0/5 | Planning complete | - |
 | 2. Context Gathering & Config Generation | 0/3 | Not started | - |
 | 3. Skill Generation | 0/3 | Not started | - |
 | 4. Agent Generation | 0/3 | Not started | - |
