@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-04-PLAN.md
-last_updated: "2026-03-06T19:51:46Z"
-last_activity: 2026-03-06 -- Completed 01-04-PLAN.md
+stopped_at: Completed 01-03-PLAN.md
+last_updated: "2026-03-06T19:52:58Z"
+last_activity: 2026-03-06 -- Completed 01-03-PLAN.md
 progress:
   total_phases: 6
   completed_phases: 0
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-06)
 Phase: 1 of 6 (CLI Foundation & Stack Detection)
 Plan: 4 of 5 in current phase
 Status: Executing
-Last activity: 2026-03-06 -- Completed 01-04-PLAN.md
+Last activity: 2026-03-06 -- Completed 01-03-PLAN.md
 
 Progress: [████████░░] 80%
 
@@ -51,6 +51,7 @@ Progress: [████████░░] 80%
 
 *Updated after each plan completion*
 | Phase 01 P02 | 7min | 2 tasks | 16 files |
+| Phase 01 P03 | 8min | 2 tasks | 9 files |
 | Phase 01 P04 | 7min | 2 tasks | 12 files |
 
 ## Accumulated Context
@@ -69,6 +70,10 @@ Recent decisions affecting current work:
 - [01-04]: Django model parser uses matchAll + content slicing for multi-class files
 - [01-04]: All advanced scanners at detection level with MEDIUM confidence; deep analysis deferred to Phase 5
 - [01-04]: Purity scanner uses import pattern matching (not AST) for effectful detection
+- [01-03]: Config files checked first (.commitlintrc, .editorconfig) and override scan results with HIGH confidence
+- [01-03]: Recency weighting: commits within 6 months get 3x weight for pattern dominance
+- [01-03]: Partial pattern thresholds: <40% noise, 40-70% partial, >70% adopted
+- [01-03]: Code convention scanner samples max 50 files; pattern detector samples max 100
 
 ### Pending Todos
 
@@ -82,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T19:51:46Z
-Stopped at: Completed 01-04-PLAN.md
+Last session: 2026-03-06T19:52:58Z
+Stopped at: Completed 01-03-PLAN.md
 Resume file: None
