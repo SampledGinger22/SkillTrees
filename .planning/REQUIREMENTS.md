@@ -11,18 +11,18 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **SCAN-01**: Tool auto-detects language, framework, and tech stack from marker files (package.json, go.mod, Cargo.toml, pom.xml, requirements.txt, etc.)
 - [x] **SCAN-02**: Tool maps file/directory structure with semantic annotations (what each area does, not just a tree)
-- [ ] **SCAN-03**: Tool detects commit message conventions from git history (conventional commits, ticket prefixes, scope patterns)
-- [ ] **SCAN-04**: Tool detects branch naming conventions from git history (feature/*, fix/*, etc.)
-- [ ] **SCAN-05**: Tool detects code conventions from existing code (naming style, import patterns, error handling, file organization)
+- [x] **SCAN-03**: Tool detects commit message conventions from git history (conventional commits, ticket prefixes, scope patterns)
+- [x] **SCAN-04**: Tool detects branch naming conventions from git history (feature/*, fix/*, etc.)
+- [x] **SCAN-05**: Tool detects code conventions from existing code (naming style, import patterns, error handling, file organization)
 - [x] **SCAN-06**: Tool detects build, test, and lint commands from package managers, Makefiles, and CI configs
 - [x] **SCAN-07**: Tool detects ORM/database models and maps schema (tables, relationships, indexes, constraints)
 - [x] **SCAN-08**: Tool traces application workflows (routes to handlers to services to DB; event chains, state machines)
 - [x] **SCAN-09**: Tool maps function/module dependency graph for impact analysis (callers, consumers, downstream effects)
 - [x] **SCAN-10**: Tool identifies pure vs effectful code boundaries to guide safe refactoring
 - [ ] **SCAN-11**: Tool presents all detected conventions to user for confirmation or override before generating configs
-- [ ] **SCAN-12**: Tool filters bot commits and weighs recent history when detecting git conventions
-- [ ] **SCAN-13**: Tool detects UI patterns (component structure, styling approach, layout conventions) and other recurring code patterns across the repo
-- [ ] **SCAN-14**: Tool identifies partially-implemented patterns (e.g., pattern used in 60% of files but not the rest)
+- [x] **SCAN-12**: Tool filters bot commits and weighs recent history when detecting git conventions
+- [x] **SCAN-13**: Tool detects UI patterns (component structure, styling approach, layout conventions) and other recurring code patterns across the repo
+- [x] **SCAN-14**: Tool identifies partially-implemented patterns (e.g., pattern used in 60% of files but not the rest)
 - [ ] **SCAN-15**: For partial patterns, tool asks user if it's intentional and whether to adopt it as the standard going forward
 - [ ] **SCAN-16**: If user adopts a partial pattern as standard, tool offers to create cleanup tasks for non-adherent code
 - [x] **SCAN-17**: Tool gracefully degrades when a scanner fails — skips that area with a warning instead of failing the whole init
@@ -179,18 +179,18 @@ Requirements for initial release. Each maps to roadmap phases.
 |-------------|-------|--------|
 | SCAN-01 | Phase 1 | Complete |
 | SCAN-02 | Phase 1 | Complete |
-| SCAN-03 | Phase 1 | Pending |
-| SCAN-04 | Phase 1 | Pending |
-| SCAN-05 | Phase 1 | Pending |
+| SCAN-03 | Phase 1 | Complete |
+| SCAN-04 | Phase 1 | Complete |
+| SCAN-05 | Phase 1 | Complete |
 | SCAN-06 | Phase 1 | Complete |
 | SCAN-07 | Phase 1 | Complete |
 | SCAN-08 | Phase 1 | Complete |
 | SCAN-09 | Phase 1 | Complete |
 | SCAN-10 | Phase 1 | Complete |
 | SCAN-11 | Phase 1 | Pending |
-| SCAN-12 | Phase 1 | Pending |
-| SCAN-13 | Phase 1 | Pending |
-| SCAN-14 | Phase 1 | Pending |
+| SCAN-12 | Phase 1 | Complete |
+| SCAN-13 | Phase 1 | Complete |
+| SCAN-14 | Phase 1 | Complete |
 | SCAN-15 | Phase 1 | Pending |
 | SCAN-16 | Phase 1 | Pending |
 | SCAN-17 | Phase 1 | Complete |
