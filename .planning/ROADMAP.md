@@ -12,7 +12,7 @@ Claude-A-Repo transforms from zero to a fully functional CLI tool across six pha
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: CLI Foundation & Stack Detection** - Scanning engine that auto-detects stack, conventions, and structure from any repo
+- [x] **Phase 1: CLI Foundation & Stack Detection** - Scanning engine that auto-detects stack, conventions, and structure from any repo (completed 2026-03-06)
 - [ ] **Phase 2: Context Gathering & Config Generation** - Interactive discussion, CLAUDE.md generation, permissions, and UX polish
 - [ ] **Phase 3: Skill Generation** - Project-specific slash-command skill files for all core workflows
 - [ ] **Phase 4: Agent Generation** - Multi-agent team configs tailored to the scanned codebase
@@ -133,7 +133,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. CLI Foundation & Stack Detection | 4/5 | In Progress|  |
+| 1. CLI Foundation & Stack Detection | 5/5 | Complete   | 2026-03-06 |
 | 2. Context Gathering & Config Generation | 0/3 | Not started | - |
 | 3. Skill Generation | 0/3 | Not started | - |
 | 4. Agent Generation | 0/3 | Not started | - |

@@ -19,12 +19,12 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **SCAN-08**: Tool traces application workflows (routes to handlers to services to DB; event chains, state machines)
 - [x] **SCAN-09**: Tool maps function/module dependency graph for impact analysis (callers, consumers, downstream effects)
 - [x] **SCAN-10**: Tool identifies pure vs effectful code boundaries to guide safe refactoring
-- [ ] **SCAN-11**: Tool presents all detected conventions to user for confirmation or override before generating configs
+- [x] **SCAN-11**: Tool presents all detected conventions to user for confirmation or override before generating configs
 - [x] **SCAN-12**: Tool filters bot commits and weighs recent history when detecting git conventions
 - [x] **SCAN-13**: Tool detects UI patterns (component structure, styling approach, layout conventions) and other recurring code patterns across the repo
 - [x] **SCAN-14**: Tool identifies partially-implemented patterns (e.g., pattern used in 60% of files but not the rest)
-- [ ] **SCAN-15**: For partial patterns, tool asks user if it's intentional and whether to adopt it as the standard going forward
-- [ ] **SCAN-16**: If user adopts a partial pattern as standard, tool offers to create cleanup tasks for non-adherent code
+- [x] **SCAN-15**: For partial patterns, tool asks user if it's intentional and whether to adopt it as the standard going forward
+- [x] **SCAN-16**: If user adopts a partial pattern as standard, tool offers to create cleanup tasks for non-adherent code
 - [x] **SCAN-17**: Tool gracefully degrades when a scanner fails — skips that area with a warning instead of failing the whole init
 - [x] **SCAN-18**: Tool applies project-type presets after detection (API, UI app, CLI, data pipeline) to adjust emphasis across agents and skills
 - [x] **SCAN-19**: Tool performs test gap analysis — identifies code areas with no test coverage and feeds priorities into tester agent
@@ -140,10 +140,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **UX-01**: Tool installs globally as a Claude Code skill (available in any repo via /claude-a-repo or similar)
 - [x] **UX-02**: User invokes the skill from within any repo to init that project
-- [ ] **UX-03**: Dry-run / preview mode shows all files that will be generated before writing
+- [x] **UX-03**: Dry-run / preview mode shows all files that will be generated before writing
 - [ ] **UX-04**: Idempotent re-runs detect existing configs and merge intelligently without clobbering manual edits
 - [ ] **UX-05**: Post-init onboarding summary markdown doc summarizing everything configured
-- [ ] **UX-06**: User can add custom skills, agents, or hooks during init based on project-specific needs
+- [x] **UX-06**: User can add custom skills, agents, or hooks during init based on project-specific needs
 - [x] **UX-07**: Global install via npm (npm install -g claude-a-repo) that registers skill in ~/.claude/
 
 ## v2 Requirements
@@ -187,20 +187,20 @@ Requirements for initial release. Each maps to roadmap phases.
 | SCAN-08 | Phase 1 | Complete |
 | SCAN-09 | Phase 1 | Complete |
 | SCAN-10 | Phase 1 | Complete |
-| SCAN-11 | Phase 1 | Pending |
+| SCAN-11 | Phase 1 | Complete |
 | SCAN-12 | Phase 1 | Complete |
 | SCAN-13 | Phase 1 | Complete |
 | SCAN-14 | Phase 1 | Complete |
-| SCAN-15 | Phase 1 | Pending |
-| SCAN-16 | Phase 1 | Pending |
+| SCAN-15 | Phase 1 | Complete |
+| SCAN-16 | Phase 1 | Complete |
 | SCAN-17 | Phase 1 | Complete |
 | SCAN-18 | Phase 1 | Complete |
 | SCAN-19 | Phase 1 | Complete |
 | SCAN-20 | Phase 1 | Complete |
 | UX-01 | Phase 1 | Complete |
 | UX-02 | Phase 1 | Complete |
-| UX-03 | Phase 1 | Pending |
-| UX-06 | Phase 1 | Pending |
+| UX-03 | Phase 1 | Complete |
+| UX-06 | Phase 1 | Complete |
 | UX-07 | Phase 1 | Complete |
 | DISC-01 | Phase 2 | Pending |
 | DISC-02 | Phase 2 | Pending |
