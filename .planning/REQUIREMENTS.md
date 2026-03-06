@@ -21,6 +21,14 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SCAN-10**: Tool identifies pure vs effectful code boundaries to guide safe refactoring
 - [ ] **SCAN-11**: Tool presents all detected conventions to user for confirmation or override before generating configs
 - [ ] **SCAN-12**: Tool filters bot commits and weighs recent history when detecting git conventions
+- [ ] **SCAN-13**: Tool detects UI patterns (component structure, styling approach, layout conventions) and other recurring code patterns across the repo
+- [ ] **SCAN-14**: Tool identifies partially-implemented patterns (e.g., pattern used in 60% of files but not the rest)
+- [ ] **SCAN-15**: For partial patterns, tool asks user if it's intentional and whether to adopt it as the standard going forward
+- [ ] **SCAN-16**: If user adopts a partial pattern as standard, tool offers to create cleanup tasks for non-adherent code
+- [ ] **SCAN-17**: Tool gracefully degrades when a scanner fails — skips that area with a warning instead of failing the whole init
+- [ ] **SCAN-18**: Tool applies project-type presets after detection (API, UI app, CLI, data pipeline) to adjust emphasis across agents and skills
+- [ ] **SCAN-19**: Tool performs test gap analysis — identifies code areas with no test coverage and feeds priorities into tester agent
+- [ ] **SCAN-20**: Tool detects pending migrations, deprecated dependencies, and version mismatches to prevent Claude from using outdated patterns
 
 ### Discussion & Context Gathering
 
@@ -31,6 +39,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **DISC-05**: Tool asks what Claude should and shouldn't do autonomously (boundaries of autonomous action)
 - [ ] **DISC-06**: Tool captures tribal knowledge (undocumented patterns, gotchas, historical context)
 - [ ] **DISC-07**: Tool incorporates discussion answers into generated CLAUDE.md, skills, and agent configs
+- [ ] **DISC-08**: Tool asks about compliance and regulatory requirements (HIPAA, SOC2 Type 2, PCI-DSS, GDPR, etc.) and incorporates into security agent config and code review rules
 
 ### MCP Discovery & Setup
 
@@ -168,13 +177,112 @@ Requirements for initial release. Each maps to roadmap phases.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (To be populated during roadmap creation) | | |
+| SCAN-01 | Phase 1 | Pending |
+| SCAN-02 | Phase 1 | Pending |
+| SCAN-03 | Phase 1 | Pending |
+| SCAN-04 | Phase 1 | Pending |
+| SCAN-05 | Phase 1 | Pending |
+| SCAN-06 | Phase 1 | Pending |
+| SCAN-07 | Phase 1 | Pending |
+| SCAN-08 | Phase 1 | Pending |
+| SCAN-09 | Phase 1 | Pending |
+| SCAN-10 | Phase 1 | Pending |
+| SCAN-11 | Phase 1 | Pending |
+| SCAN-12 | Phase 1 | Pending |
+| SCAN-13 | Phase 1 | Pending |
+| SCAN-14 | Phase 1 | Pending |
+| SCAN-15 | Phase 1 | Pending |
+| SCAN-16 | Phase 1 | Pending |
+| SCAN-17 | Phase 1 | Pending |
+| SCAN-18 | Phase 1 | Pending |
+| SCAN-19 | Phase 1 | Pending |
+| SCAN-20 | Phase 1 | Pending |
+| UX-01 | Phase 1 | Pending |
+| UX-02 | Phase 1 | Pending |
+| UX-03 | Phase 1 | Pending |
+| UX-06 | Phase 1 | Pending |
+| UX-07 | Phase 1 | Pending |
+| DISC-01 | Phase 2 | Pending |
+| DISC-02 | Phase 2 | Pending |
+| DISC-03 | Phase 2 | Pending |
+| DISC-04 | Phase 2 | Pending |
+| DISC-05 | Phase 2 | Pending |
+| DISC-06 | Phase 2 | Pending |
+| DISC-07 | Phase 2 | Pending |
+| DISC-08 | Phase 2 | Pending |
+| CLMD-01 | Phase 2 | Pending |
+| CLMD-02 | Phase 2 | Pending |
+| CLMD-03 | Phase 2 | Pending |
+| CLMD-04 | Phase 2 | Pending |
+| CLMD-05 | Phase 2 | Pending |
+| PERM-01 | Phase 2 | Pending |
+| PERM-02 | Phase 2 | Pending |
+| PERM-03 | Phase 2 | Pending |
+| PERM-04 | Phase 2 | Pending |
+| PERM-05 | Phase 2 | Pending |
+| UX-04 | Phase 2 | Pending |
+| UX-05 | Phase 2 | Pending |
+| SKIL-01 | Phase 3 | Pending |
+| SKIL-02 | Phase 3 | Pending |
+| SKIL-03 | Phase 3 | Pending |
+| SKIL-04 | Phase 3 | Pending |
+| SKIL-05 | Phase 3 | Pending |
+| SKIL-06 | Phase 3 | Pending |
+| SKIL-07 | Phase 3 | Pending |
+| SKIL-08 | Phase 3 | Pending |
+| SKIL-09 | Phase 3 | Pending |
+| SKIL-10 | Phase 3 | Pending |
+| METH-01 | Phase 3 | Pending |
+| METH-05 | Phase 3 | Pending |
+| METH-06 | Phase 3 | Pending |
+| METH-07 | Phase 3 | Pending |
+| AGNT-01 | Phase 4 | Pending |
+| AGNT-02 | Phase 4 | Pending |
+| AGNT-03 | Phase 4 | Pending |
+| AGNT-04 | Phase 4 | Pending |
+| AGNT-05 | Phase 4 | Pending |
+| AGNT-06 | Phase 4 | Pending |
+| AGNT-07 | Phase 4 | Pending |
+| AGNT-08 | Phase 4 | Pending |
+| AGNT-09 | Phase 4 | Pending |
+| AGNT-10 | Phase 4 | Pending |
+| AGNT-11 | Phase 4 | Pending |
+| METH-02 | Phase 4 | Pending |
+| METH-03 | Phase 4 | Pending |
+| METH-04 | Phase 4 | Pending |
+| OPS-03 | Phase 4 | Pending |
+| DEEP-01 | Phase 5 | Pending |
+| DEEP-02 | Phase 5 | Pending |
+| DEEP-03 | Phase 5 | Pending |
+| DEEP-04 | Phase 5 | Pending |
+| DEEP-05 | Phase 5 | Pending |
+| HOOK-01 | Phase 5 | Pending |
+| HOOK-02 | Phase 5 | Pending |
+| HOOK-03 | Phase 5 | Pending |
+| HOOK-04 | Phase 5 | Pending |
+| OPS-02 | Phase 5 | Pending |
+| OPS-04 | Phase 5 | Pending |
+| OPS-05 | Phase 5 | Pending |
+| OPS-06 | Phase 5 | Pending |
+| INTG-01 | Phase 6 | Pending |
+| INTG-02 | Phase 6 | Pending |
+| INTG-03 | Phase 6 | Pending |
+| INTG-04 | Phase 6 | Pending |
+| INTG-05 | Phase 6 | Pending |
+| INTG-06 | Phase 6 | Pending |
+| INTG-07 | Phase 6 | Pending |
+| MCP-01 | Phase 6 | Pending |
+| MCP-02 | Phase 6 | Pending |
+| MCP-03 | Phase 6 | Pending |
+| MCP-04 | Phase 6 | Pending |
+| MCP-05 | Phase 6 | Pending |
+| OPS-01 | Phase 6 | Pending |
 
 **Coverage:**
-- v1 requirements: 81 total
-- Mapped to phases: 0
-- Unmapped: 81
+- v1 requirements: 100 total
+- Mapped to phases: 100
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-06*
-*Last updated: 2026-03-06 after initial definition*
+*Last updated: 2026-03-06 after roadmap creation*
