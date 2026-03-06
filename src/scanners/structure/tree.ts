@@ -1,3 +1,4 @@
+import type { Dirent } from 'node:fs';
 import { readdir, stat } from 'node:fs/promises';
 import { join, extname, relative } from 'node:path';
 import type { Scanner, ScanResult } from '../types.js';
@@ -80,7 +81,7 @@ export class StructureScanner implements Scanner<StructureResult> {
             : entry.name;
 
           // Get direct file contents of this directory
-          let dirEntries;
+          let dirEntries: Dirent[];
           try {
             dirEntries = await readdir(childPath, { withFileTypes: true });
           } catch {
