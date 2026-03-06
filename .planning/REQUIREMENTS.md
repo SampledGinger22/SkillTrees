@@ -9,12 +9,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Scanning & Detection
 
-- [ ] **SCAN-01**: Tool auto-detects language, framework, and tech stack from marker files (package.json, go.mod, Cargo.toml, pom.xml, requirements.txt, etc.)
+- [x] **SCAN-01**: Tool auto-detects language, framework, and tech stack from marker files (package.json, go.mod, Cargo.toml, pom.xml, requirements.txt, etc.)
 - [ ] **SCAN-02**: Tool maps file/directory structure with semantic annotations (what each area does, not just a tree)
 - [ ] **SCAN-03**: Tool detects commit message conventions from git history (conventional commits, ticket prefixes, scope patterns)
 - [ ] **SCAN-04**: Tool detects branch naming conventions from git history (feature/*, fix/*, etc.)
 - [ ] **SCAN-05**: Tool detects code conventions from existing code (naming style, import patterns, error handling, file organization)
-- [ ] **SCAN-06**: Tool detects build, test, and lint commands from package managers, Makefiles, and CI configs
+- [x] **SCAN-06**: Tool detects build, test, and lint commands from package managers, Makefiles, and CI configs
 - [ ] **SCAN-07**: Tool detects ORM/database models and maps schema (tables, relationships, indexes, constraints)
 - [ ] **SCAN-08**: Tool traces application workflows (routes to handlers to services to DB; event chains, state machines)
 - [ ] **SCAN-09**: Tool maps function/module dependency graph for impact analysis (callers, consumers, downstream effects)
@@ -25,10 +25,10 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SCAN-14**: Tool identifies partially-implemented patterns (e.g., pattern used in 60% of files but not the rest)
 - [ ] **SCAN-15**: For partial patterns, tool asks user if it's intentional and whether to adopt it as the standard going forward
 - [ ] **SCAN-16**: If user adopts a partial pattern as standard, tool offers to create cleanup tasks for non-adherent code
-- [ ] **SCAN-17**: Tool gracefully degrades when a scanner fails — skips that area with a warning instead of failing the whole init
-- [ ] **SCAN-18**: Tool applies project-type presets after detection (API, UI app, CLI, data pipeline) to adjust emphasis across agents and skills
-- [ ] **SCAN-19**: Tool performs test gap analysis — identifies code areas with no test coverage and feeds priorities into tester agent
-- [ ] **SCAN-20**: Tool detects pending migrations, deprecated dependencies, and version mismatches to prevent Claude from using outdated patterns
+- [x] **SCAN-17**: Tool gracefully degrades when a scanner fails — skips that area with a warning instead of failing the whole init
+- [x] **SCAN-18**: Tool applies project-type presets after detection (API, UI app, CLI, data pipeline) to adjust emphasis across agents and skills
+- [x] **SCAN-19**: Tool performs test gap analysis — identifies code areas with no test coverage and feeds priorities into tester agent
+- [x] **SCAN-20**: Tool detects pending migrations, deprecated dependencies, and version mismatches to prevent Claude from using outdated patterns
 
 ### Discussion & Context Gathering
 
@@ -177,12 +177,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SCAN-01 | Phase 1 | Pending |
+| SCAN-01 | Phase 1 | Complete |
 | SCAN-02 | Phase 1 | Pending |
 | SCAN-03 | Phase 1 | Pending |
 | SCAN-04 | Phase 1 | Pending |
 | SCAN-05 | Phase 1 | Pending |
-| SCAN-06 | Phase 1 | Pending |
+| SCAN-06 | Phase 1 | Complete |
 | SCAN-07 | Phase 1 | Pending |
 | SCAN-08 | Phase 1 | Pending |
 | SCAN-09 | Phase 1 | Pending |
@@ -193,10 +193,10 @@ Requirements for initial release. Each maps to roadmap phases.
 | SCAN-14 | Phase 1 | Pending |
 | SCAN-15 | Phase 1 | Pending |
 | SCAN-16 | Phase 1 | Pending |
-| SCAN-17 | Phase 1 | Pending |
-| SCAN-18 | Phase 1 | Pending |
-| SCAN-19 | Phase 1 | Pending |
-| SCAN-20 | Phase 1 | Pending |
+| SCAN-17 | Phase 1 | Complete |
+| SCAN-18 | Phase 1 | Complete |
+| SCAN-19 | Phase 1 | Complete |
+| SCAN-20 | Phase 1 | Complete |
 | UX-01 | Phase 1 | Complete |
 | UX-02 | Phase 1 | Complete |
 | UX-03 | Phase 1 | Pending |
