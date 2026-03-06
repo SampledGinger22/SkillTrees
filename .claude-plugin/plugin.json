@@ -1,0 +1,6 @@
+{
+  "name": "st",
+  "description": "SkillTrees - Auto-detect stack, conventions, and structure from any repo to generate Claude Code configurations",
+  "version": "1.0.0",
+  "author": { "name": "SkillTrees" }
+}
