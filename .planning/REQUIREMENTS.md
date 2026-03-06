@@ -1,0 +1,180 @@
+# Requirements: Claude-A-Repo
+
+**Defined:** 2026-03-06
+**Core Value:** Any developer can point Claude-A-Repo at an existing project and get a Claude Code environment that autonomously fixes bugs, implements features, manages tickets, creates PRs, and enforces conventions — without manual configuration.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Scanning & Detection
+
+- [ ] **SCAN-01**: Tool auto-detects language, framework, and tech stack from marker files (package.json, go.mod, Cargo.toml, pom.xml, requirements.txt, etc.)
+- [ ] **SCAN-02**: Tool maps file/directory structure with semantic annotations (what each area does, not just a tree)
+- [ ] **SCAN-03**: Tool detects commit message conventions from git history (conventional commits, ticket prefixes, scope patterns)
+- [ ] **SCAN-04**: Tool detects branch naming conventions from git history (feature/*, fix/*, etc.)
+- [ ] **SCAN-05**: Tool detects code conventions from existing code (naming style, import patterns, error handling, file organization)
+- [ ] **SCAN-06**: Tool detects build, test, and lint commands from package managers, Makefiles, and CI configs
+- [ ] **SCAN-07**: Tool detects ORM/database models and maps schema (tables, relationships, indexes, constraints)
+- [ ] **SCAN-08**: Tool traces application workflows (routes to handlers to services to DB; event chains, state machines)
+- [ ] **SCAN-09**: Tool maps function/module dependency graph for impact analysis (callers, consumers, downstream effects)
+- [ ] **SCAN-10**: Tool identifies pure vs effectful code boundaries to guide safe refactoring
+- [ ] **SCAN-11**: Tool presents all detected conventions to user for confirmation or override before generating configs
+- [ ] **SCAN-12**: Tool filters bot commits and weighs recent history when detecting git conventions
+
+### Discussion & Context Gathering
+
+- [ ] **DISC-01**: Tool conducts a questioning phase after scanning to gather operational context static analysis can't detect
+- [ ] **DISC-02**: Tool asks about team workflow patterns (code review process, deployment cadence, testing cycles)
+- [ ] **DISC-03**: Tool asks about org-specific conventions (approval processes, ticket workflows, naming standards not in code)
+- [ ] **DISC-04**: Tool asks how the developer currently handles bug fixes, feature implementation, and incidents
+- [ ] **DISC-05**: Tool asks what Claude should and shouldn't do autonomously (boundaries of autonomous action)
+- [ ] **DISC-06**: Tool captures tribal knowledge (undocumented patterns, gotchas, historical context)
+- [ ] **DISC-07**: Tool incorporates discussion answers into generated CLAUDE.md, skills, and agent configs
+
+### MCP Discovery & Setup
+
+- [ ] **MCP-01**: Tool detects which MCP servers would be useful based on scan results (Atlassian if Jira refs found, GitHub if remote detected, etc.)
+- [ ] **MCP-02**: Tool suggests additional MCP servers based on project type and workflow (database, Slack, Gmail, Google Drive, etc.)
+- [ ] **MCP-03**: Tool walks user through connecting each MCP server (auth tokens, project IDs, workspace URLs)
+- [ ] **MCP-04**: Tool generates MCP server configs in .claude/settings.json
+- [ ] **MCP-05**: Tool tests each MCP connection to verify it works before proceeding
+
+### CLAUDE.md Generation
+
+- [ ] **CLMD-01**: Tool generates project-specific CLAUDE.md with rules, conventions, and constraints
+- [ ] **CLMD-02**: Generated CLAUDE.md stays under 200 lines / 2,000 tokens (overflow goes to skill files and reference docs)
+- [ ] **CLMD-03**: CLAUDE.md includes project overview, build/test commands, code conventions, directory structure, key constraints
+- [ ] **CLMD-04**: CLAUDE.md references skill files and agent configs by path for on-demand loading
+- [ ] **CLMD-05**: CLAUDE.md includes detected branch naming and commit message conventions as enforced rules
+
+### Skill Generation
+
+- [ ] **SKIL-01**: Tool generates /fix-bug skill defining: analysis, validation, root cause identification, existing solution search, implementation, testing, documentation
+- [ ] **SKIL-02**: Tool generates /add-feature skill defining: spec, design, implementation, testing, documentation, PR creation
+- [ ] **SKIL-03**: Tool generates /add-integration skill defining: discovery, contract definition, implementation, error handling, testing
+- [ ] **SKIL-04**: Tool generates /create-pr skill defining: branch creation, commit structure, PR description, reviewer assignment, Jira linking
+- [ ] **SKIL-05**: Tool generates /review-pr skill defining: code review checklist, security checks, convention adherence, feedback format
+- [ ] **SKIL-06**: Tool generates /document-changes skill defining: changelog format, ADR creation, inline comments, PR descriptions, Jira updates
+- [ ] **SKIL-07**: Tool generates /spec skill defining: behavioral spec creation (inputs, outputs, edge cases, failure modes) before implementation
+- [ ] **SKIL-08**: Tool generates /health skill that validates MCP connections, map freshness, permission config, and agent consistency
+- [ ] **SKIL-09**: All generated skills are project-specific (reference actual test framework, actual file paths, actual conventions)
+- [ ] **SKIL-10**: Tool generates runbook (human-readable process doc) alongside each skill file
+
+### Agent Generation
+
+- [ ] **AGNT-01**: Tool generates principal engineer agent config (implementation, architecture decisions, code quality)
+- [ ] **AGNT-02**: Tool generates tester agent config (test writing, coverage analysis, test strategy)
+- [ ] **AGNT-03**: Tool generates QA agent config (acceptance testing, edge case validation, regression checking)
+- [ ] **AGNT-04**: Tool generates security agent config (OWASP code review, dependency audit, secrets detection, infrastructure checks)
+- [ ] **AGNT-05**: Tool generates TPM agent config (ticket management, priority assessment, scope tracking, Jira integration)
+- [ ] **AGNT-06**: Tool generates customer support agent config (issue triage, reproduction, user communication)
+- [ ] **AGNT-07**: Tool generates PR reviewer agent config (code review, convention checking, CR feedback response)
+- [ ] **AGNT-08**: Tool generates adversarial review agent config (dedicated "find the flaw" reviewer, separate from implementation)
+- [ ] **AGNT-09**: All agent configs are project-specific (reference actual dependencies, test framework, Jira project, conventions)
+- [ ] **AGNT-10**: Agent configs define explicit hierarchy and shared ground truth to prevent conflicts between agents
+- [ ] **AGNT-11**: Each agent config specifies which model profile tier to use (quality/balanced/budget)
+
+### Permissions & Safety
+
+- [ ] **PERM-01**: Tool generates .claude/settings.json with safe default permissions (conservative deny rules)
+- [ ] **PERM-02**: Permissions are stack-aware (allow legitimate build commands for detected stack)
+- [ ] **PERM-03**: Tool denies destructive operations by default (rm -rf, force push, drop tables)
+- [ ] **PERM-04**: Tool denies reading sensitive files by default (.env, *.pem, *.key, secrets/)
+- [ ] **PERM-05**: User can override any permission during interactive confirmation
+
+### Deep Analysis
+
+- [ ] **DEEP-01**: Database schema maps include table definitions, column types, relationships (FK/joins), indexes, and constraints
+- [ ] **DEEP-02**: Workflow maps trace full request lifecycle (HTTP route to handler to service to DB call to response)
+- [ ] **DEEP-03**: Dependency impact maps show for any function/file: direct callers, transitive consumers, test coverage
+- [ ] **DEEP-04**: Purity boundary maps classify modules as pure (safe to refactor) or effectful (side effects, external I/O)
+- [ ] **DEEP-05**: All maps include freshness timestamps for staleness detection
+
+### Integrations
+
+- [ ] **INTG-01**: Tool auto-detects GitHub remote and configures GitHub MCP server connection
+- [ ] **INTG-02**: Tool detects Jira project references and configures Atlassian MCP server connection
+- [ ] **INTG-03**: Tool generates skills that use Jira MCP to read tickets, update status, add comments, link PRs
+- [ ] **INTG-04**: Tool generates skills that use GitHub MCP to create branches, open PRs, respond to reviews
+- [ ] **INTG-05**: Tool deploys background agent (hooks + polling) that monitors PRs for CodeRabbit comments
+- [ ] **INTG-06**: CodeRabbit agent auto-addresses CR feedback until CR completes without comments or drops its comments
+- [ ] **INTG-07**: CodeRabbit agent has circuit breaker (max retries, timeout, exponential backoff)
+
+### Auto-Refresh & Hooks
+
+- [ ] **HOOK-01**: Tool generates hooks that detect file changes and trigger targeted map updates (not full re-scans)
+- [ ] **HOOK-02**: Hook-triggered updates use incremental diffing against previous scan state
+- [ ] **HOOK-03**: Convention drift detection alerts user when new code diverges from established conventions
+- [ ] **HOOK-04**: All hooks include freshness timestamps on updated artifacts
+
+### Methodology & Workflow
+
+- [ ] **METH-01**: Spec crystallization: /spec skill writes behavioral spec before any feature implementation begins
+- [ ] **METH-02**: Adversarial review: dedicated agent reviews with "find the flaw" mindset after implementation
+- [ ] **METH-03**: Convergence criteria: "done" defined as "no reviewer can find meaningful issues" not "tasks completed"
+- [ ] **METH-04**: Feedback integration: reviewer findings route to correct phase (spec flaw returns to spec, test gap to tests, code bug to implementation)
+- [ ] **METH-05**: Structural strategy enforcement: SOLID, clean code, DRY, separation of concerns checked during review
+- [ ] **METH-06**: Best practices document generated for the detected tech stack
+- [ ] **METH-07**: Mutation testing suggestions included in test agent's workflow
+
+### Operations
+
+- [ ] **OPS-01**: Wave-based parallel execution runs independent agent tasks simultaneously based on dependency graphs
+- [ ] **OPS-02**: Session pause/resume generates context handoff files for resuming work across sessions
+- [ ] **OPS-03**: Model profile system allows quality/balanced/budget assignment per agent role
+- [ ] **OPS-04**: Decision journal tracks architectural decisions with rationale (ADR pattern)
+- [ ] **OPS-05**: Atomic git commits per task (each discrete change = one commit for bisect/revert)
+- [ ] **OPS-06**: Central CLI utility for state management, config resolution, scaffolding, and validation
+
+### UX & Distribution
+
+- [ ] **UX-01**: Tool installs globally as a Claude Code skill (available in any repo via /claude-a-repo or similar)
+- [ ] **UX-02**: User invokes the skill from within any repo to init that project
+- [ ] **UX-03**: Dry-run / preview mode shows all files that will be generated before writing
+- [ ] **UX-04**: Idempotent re-runs detect existing configs and merge intelligently without clobbering manual edits
+- [ ] **UX-05**: Post-init onboarding summary markdown doc summarizing everything configured
+- [ ] **UX-06**: User can add custom skills, agents, or hooks during init based on project-specific needs
+- [ ] **UX-07**: Global install via npm (npm install -g claude-a-repo) that registers skill in ~/.claude/
+
+## v2 Requirements
+
+### Advanced Analysis
+
+- **ADV-01**: AST-level code parsing for deeper component detection (React/Vue/Angular components)
+- **ADV-02**: Monorepo per-workspace scanning and generation
+- **ADV-03**: Cross-service dependency mapping for microservice architectures
+
+### Extended Methodology
+
+- **EXT-01**: Formal verification integration (property-based testing suggestions)
+- **EXT-02**: Rollback playbook generation alongside each implementation
+- **EXT-03**: Incident response playbook generation based on detected infrastructure
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Web UI / dashboard | CLI tool — massively increases scope, CLI users prefer CLI |
+| CI/CD pipeline generation | This configures Claude Code, not the build system — detect and document existing CI instead |
+| Multi-repo orchestration | Run once per repo — cross-repo dependencies are a different problem |
+| Runtime monitoring / APM | Dev-time configuration tool, not observability platform |
+| Code generation from scratch | Onboards Claude onto existing projects — use scaffolding tools for greenfield |
+| Auto-updating skills from cloud | Creates external dependency, breaks offline usage, trust/security concerns |
+| Real-time convention enforcement | That's linting's job — detect linters, document rules, don't re-implement |
+| LLM-agnostic output (Cursor, Copilot) | Claude Code is the target — other tools handle other assistants |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| (To be populated during roadmap creation) | | |
+
+**Coverage:**
+- v1 requirements: 81 total
+- Mapped to phases: 0
+- Unmapped: 81
+
+---
+*Requirements defined: 2026-03-06*
+*Last updated: 2026-03-06 after initial definition*
