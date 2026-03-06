@@ -138,13 +138,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### UX & Distribution
 
-- [ ] **UX-01**: Tool installs globally as a Claude Code skill (available in any repo via /claude-a-repo or similar)
-- [ ] **UX-02**: User invokes the skill from within any repo to init that project
+- [x] **UX-01**: Tool installs globally as a Claude Code skill (available in any repo via /claude-a-repo or similar)
+- [x] **UX-02**: User invokes the skill from within any repo to init that project
 - [ ] **UX-03**: Dry-run / preview mode shows all files that will be generated before writing
 - [ ] **UX-04**: Idempotent re-runs detect existing configs and merge intelligently without clobbering manual edits
 - [ ] **UX-05**: Post-init onboarding summary markdown doc summarizing everything configured
 - [ ] **UX-06**: User can add custom skills, agents, or hooks during init based on project-specific needs
-- [ ] **UX-07**: Global install via npm (npm install -g claude-a-repo) that registers skill in ~/.claude/
+- [x] **UX-07**: Global install via npm (npm install -g claude-a-repo) that registers skill in ~/.claude/
 
 ## v2 Requirements
 
@@ -197,11 +197,11 @@ Requirements for initial release. Each maps to roadmap phases.
 | SCAN-18 | Phase 1 | Pending |
 | SCAN-19 | Phase 1 | Pending |
 | SCAN-20 | Phase 1 | Pending |
-| UX-01 | Phase 1 | Pending |
-| UX-02 | Phase 1 | Pending |
+| UX-01 | Phase 1 | Complete |
+| UX-02 | Phase 1 | Complete |
 | UX-03 | Phase 1 | Pending |
 | UX-06 | Phase 1 | Pending |
-| UX-07 | Phase 1 | Pending |
+| UX-07 | Phase 1 | Complete |
 | DISC-01 | Phase 2 | Pending |
 | DISC-02 | Phase 2 | Pending |
 | DISC-03 | Phase 2 | Pending |
