@@ -18,10 +18,9 @@ vi.mock('@clack/prompts', () => ({
 }));
 
 import * as p from '@clack/prompts';
+import { confidenceLabel, presentField, handleCancel } from '../../src/prompts/shared.js';
+import { runWalkthrough } from '../../src/prompts/walkthrough.js';
 import type { ScanContext } from '../../src/pipeline/context.js';
-
-// We need to import these after mocks are set up
-// The implementations will be created by the GREEN phase
 
 function createMockScanContext(): ScanContext {
   return {
@@ -164,8 +163,7 @@ describe('Walkthrough', () => {
   });
 
   describe('shared utilities', () => {
-    it('confidenceLabel returns colored labels for HIGH, MEDIUM, LOW', async () => {
-      const { confidenceLabel } = await import('../../src/prompts/shared.js');
+    it('confidenceLabel returns colored labels for HIGH, MEDIUM, LOW', () => {
       const high = confidenceLabel('HIGH');
       const med = confidenceLabel('MEDIUM');
       const low = confidenceLabel('LOW');
@@ -175,7 +173,6 @@ describe('Walkthrough', () => {
     });
 
     it('presentField uses text input for LOW confidence', async () => {
-      const { presentField } = await import('../../src/prompts/shared.js');
       vi.mocked(p.text).mockResolvedValue('user value');
       const result = await presentField('language', 'unknown', 'LOW');
       expect(p.text).toHaveBeenCalled();
@@ -183,15 +180,13 @@ describe('Walkthrough', () => {
     });
 
     it('presentField uses select for HIGH/MEDIUM confidence', async () => {
-      const { presentField } = await import('../../src/prompts/shared.js');
       vi.mocked(p.select).mockResolvedValue('accept');
       const result = await presentField('language', 'TypeScript', 'HIGH');
       expect(p.select).toHaveBeenCalled();
       expect(result).toBe('TypeScript');
     });
 
-    it('handleCancel exits when isCancel returns true', async () => {
-      const { handleCancel } = await import('../../src/prompts/shared.js');
+    it('handleCancel exits when isCancel returns true', () => {
       vi.mocked(p.isCancel).mockReturnValue(true);
       const mockExit = vi.spyOn(process, 'exit').mockImplementation(() => undefined as never);
       handleCancel(Symbol('cancel'));
@@ -203,20 +198,20 @@ describe('Walkthrough', () => {
 
   describe('runWalkthrough', () => {
     it('calls category confirmations in locked order: stack, git, code, structure, patterns, summary', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
       const callOrder: string[] = [];
 
-      // Track order by spying on p.log.step calls (each category logs its step)
       vi.mocked(p.log.step).mockImplementation((msg: string) => {
         callOrder.push(msg);
       });
 
-      vi.mocked(p.confirm).mockResolvedValue(true);
+      // confirm: custom skills? no, proceed? yes
+      vi.mocked(p.confirm)
+        .mockResolvedValueOnce(false) // custom skills? no
+        .mockResolvedValueOnce(true); // proceed? yes
 
       const result = await runWalkthrough(context);
 
-      // Verify step order contains the right sequence
       expect(callOrder[0]).toContain('1/6');
       expect(callOrder[0]).toContain('Stack');
       expect(callOrder[1]).toContain('2/6');
@@ -233,55 +228,55 @@ describe('Walkthrough', () => {
     });
 
     it('shows confidence indicators for each field', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
-      vi.mocked(p.confirm).mockResolvedValue(true);
+      vi.mocked(p.confirm)
+        .mockResolvedValueOnce(false)
+        .mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
-      // presentField should have been called, which uses either text or select
       const selectCalls = vi.mocked(p.select).mock.calls;
       const textCalls = vi.mocked(p.text).mock.calls;
       expect(selectCalls.length + textCalls.length).toBeGreaterThan(0);
     });
 
     it('opens text input for LOW confidence fields with best guess as default', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
-      // Make one field LOW confidence
+      // Make lintCommand LOW confidence
       const stackData = context.results[0].data as Record<string, unknown>;
       const conf = stackData['confidence'] as Record<string, string>;
       conf['lintCommand'] = 'LOW';
       vi.mocked(p.text).mockResolvedValue('eslint .');
-      vi.mocked(p.confirm).mockResolvedValue(true);
+      vi.mocked(p.confirm)
+        .mockResolvedValueOnce(false)
+        .mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
-      // text should have been called for the LOW confidence field
       expect(p.text).toHaveBeenCalled();
     });
 
     it('shows HIGH/MEDIUM fields as accept/edit choice', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
       vi.mocked(p.select).mockResolvedValue('accept');
-      vi.mocked(p.confirm).mockResolvedValue(true);
+      vi.mocked(p.confirm)
+        .mockResolvedValueOnce(false)
+        .mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
-      // select should have been called for HIGH confidence fields
       expect(p.select).toHaveBeenCalled();
     });
 
     it('shows partial patterns (40-70%) with adopt/ignore choice', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
       vi.mocked(p.select).mockResolvedValue('adopt');
-      vi.mocked(p.confirm).mockResolvedValue(true);
+      vi.mocked(p.confirm)
+        .mockResolvedValueOnce(false)
+        .mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
-      // Select should be called with adopt/ignore options for partial patterns
       const selectCalls = vi.mocked(p.select).mock.calls;
       const patternCall = selectCalls.find((call) => {
         const opts = call[0] as { options?: Array<{ value: string }> };
@@ -291,14 +286,14 @@ describe('Walkthrough', () => {
     });
 
     it('shows auto-adopted patterns (>70%) for confirmation', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
       vi.mocked(p.select).mockResolvedValue('adopt');
-      vi.mocked(p.confirm).mockResolvedValue(true);
+      vi.mocked(p.confirm)
+        .mockResolvedValueOnce(false)
+        .mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
-      // Adopted patterns should also appear in the walkthrough (not silently accepted)
       const logInfoCalls = vi.mocked(p.log.info).mock.calls;
       const adoptedCall = logInfoCalls.find((call) =>
         String(call[0]).includes('named-exports'),
@@ -307,19 +302,18 @@ describe('Walkthrough', () => {
     });
 
     it('shows final summary with all confirmed values and asks proceed/cancel', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
-      vi.mocked(p.confirm).mockResolvedValue(true);
+      vi.mocked(p.confirm)
+        .mockResolvedValueOnce(false)  // custom skills? no
+        .mockResolvedValueOnce(true);  // proceed? yes
 
       const result = await runWalkthrough(context);
 
-      // confirm should have been called for the summary proceed question
       expect(p.confirm).toHaveBeenCalled();
       expect(result.proceed).toBe(true);
     });
 
     it('exits gracefully when user cancels at any point', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
       vi.mocked(p.isCancel).mockReturnValue(true);
       vi.mocked(p.select).mockResolvedValue(Symbol('cancel'));
@@ -334,13 +328,14 @@ describe('Walkthrough', () => {
     });
 
     it('summary step offers custom skills prompt (UX-06)', async () => {
-      const { runWalkthrough } = await import('../../src/prompts/walkthrough.js');
       const context = createMockScanContext();
-      // First confirm = add custom skills? Yes, then text for name, then confirm = add another? No, then confirm = proceed? Yes
+      // For all the select calls in the walkthrough, return accept/adopt
+      vi.mocked(p.select).mockResolvedValue('accept');
+      // confirm calls: custom skills? yes, add another? no, proceed? yes
       vi.mocked(p.confirm)
-        .mockResolvedValueOnce(true)  // custom skills? yes
-        .mockResolvedValueOnce(false) // add another? no
-        .mockResolvedValueOnce(true); // proceed? yes
+        .mockResolvedValueOnce(true)   // custom skills? yes
+        .mockResolvedValueOnce(false)  // add another? no
+        .mockResolvedValueOnce(true);  // proceed? yes
       vi.mocked(p.text).mockResolvedValue('my-custom-skill');
 
       const result = await runWalkthrough(context);
