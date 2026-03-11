@@ -2,10 +2,18 @@ import * as p from '@clack/prompts';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import type { WalkthroughResult } from '../prompts/walkthrough.js';
+import type { DiscussionResult } from '../prompts/discussion/types.js';
+import type { TrustLevel } from '../shared/permissions.js';
 import { saveState } from '../state/store.js';
 import type { PersistedState } from '../state/types.js';
 import { generateCleanupTasks } from './cleanup-tasks.js';
 import { generateCleanupSkill } from './cleanup-skill.js';
+import { generateClaudeMd } from './generators/claude-md.js';
+import { generateSettingsJson } from './generators/settings-json.js';
+import { generateReferenceDocs } from './generators/reference-docs.js';
+import { generateScopedRules } from './generators/scoped-rules.js';
+import { generateOnboardingSummary } from './generators/onboarding.js';
+import { mergeMarkedContent } from './merge.js';
 
 export interface FilePreview {
   path: string;
@@ -17,62 +25,139 @@ export interface WriterResult {
   filesWritten: string[];
   dryRun: boolean;
   wouldCreate?: FilePreview[];
+  onboardingSummary?: string;
 }
 
 /**
- * Write output files based on walkthrough results.
+ * Write output files based on walkthrough and discussion results.
  * In dry-run mode, no files are written; a preview is returned instead.
+ *
+ * Calls all Phase 2 generators: CLAUDE.md, settings.json, reference docs,
+ * scoped rules, and onboarding summary. Handles merge for existing files.
  */
 export async function writeOutputFiles(
-  context: WalkthroughResult,
+  walkthrough: WalkthroughResult,
+  discussion: DiscussionResult,
+  permissionOverrides: { trustLevel: TrustLevel; allow: string[]; remove: string[] },
   repoRoot: string,
   dryRun: boolean,
+  existingFiles?: { claudeMd?: string; settingsJson?: string },
 ): Promise<WriterResult> {
-  const hasAdoptedPatterns = context.patterns.adoptedPatterns.length > 0;
+  const hasAdoptedPatterns = walkthrough.patterns.adoptedPatterns.length > 0;
 
   // Build the list of files to generate
-  const filesToWrite: { path: string; content: string }[] = [];
+  const filesToWrite: { path: string; content: string; description: string }[] = [];
 
-  // 1. State file (always)
-  const state: PersistedState = {
-    version: '1.0.0',
-    timestamp: new Date().toISOString(),
-    scanResults: {
-      stack: context.stack,
-      gitConventions: context.gitConventions,
-      codeConventions: context.codeConventions,
-      structure: {
-        totalFiles: context.structure.totalFiles,
-        totalDirectories: context.structure.totalDirectories,
-      },
-      patterns: context.patterns,
-    },
-    userOverrides: {},
-    adoptedPatterns: context.patterns.adoptedPatterns.map((p) => p.name),
-  };
-
-  filesToWrite.push({
-    path: '.claude/skilltrees-state.json',
-    content: JSON.stringify(state, null, 2),
-  });
-
-  // 2. Cleanup tasks (if patterns adopted)
-  if (hasAdoptedPatterns) {
-    const cleanupMd = generateCleanupTasks(context.patterns.adoptedPatterns);
+  // 1. CLAUDE.md
+  const claudeMdContent = generateClaudeMd(walkthrough, discussion);
+  if (existingFiles?.claudeMd) {
     filesToWrite.push({
-      path: '.claude/cleanup-tasks.md',
-      content: cleanupMd,
+      path: 'CLAUDE.md',
+      content: mergeMarkedContent(existingFiles.claudeMd, claudeMdContent),
+      description: 'Project configuration for Claude Code (merged with existing)',
+    });
+  } else {
+    filesToWrite.push({
+      path: 'CLAUDE.md',
+      content: claudeMdContent,
+      description: 'Project configuration for Claude Code',
     });
   }
 
-  // 3. Cleanup skill (if patterns adopted)
+  // 2. .claude/settings.json
+  const settingsContent = generateSettingsJson(
+    walkthrough,
+    permissionOverrides.trustLevel,
+    { allow: permissionOverrides.allow, remove: permissionOverrides.remove },
+    existingFiles?.settingsJson ?? null,
+  );
+  filesToWrite.push({
+    path: '.claude/settings.json',
+    content: settingsContent,
+    description: 'Claude Code permission rules (allow/deny)',
+  });
+
+  // 3. Reference docs (.claude/docs/)
+  const referenceDocs = generateReferenceDocs(walkthrough, discussion);
+  for (const doc of referenceDocs) {
+    filesToWrite.push({
+      path: doc.path,
+      content: doc.content,
+      description: `Reference documentation`,
+    });
+  }
+
+  // 4. Scoped rules (.claude/rules/)
+  const scopedRules = generateScopedRules(walkthrough);
+  for (const rule of scopedRules) {
+    filesToWrite.push({
+      path: rule.path,
+      content: rule.content,
+      description: `Scoped rule file`,
+    });
+  }
+
+  // 5. Cleanup tasks (if patterns adopted -- from Phase 1)
+  if (hasAdoptedPatterns) {
+    const cleanupMd = generateCleanupTasks(walkthrough.patterns.adoptedPatterns);
+    filesToWrite.push({
+      path: '.claude/cleanup-tasks.md',
+      content: cleanupMd,
+      description: 'Pattern cleanup task list',
+    });
+  }
+
+  // 6. Cleanup skill (if patterns adopted -- from Phase 1)
   if (hasAdoptedPatterns) {
     const skillMd = generateCleanupSkill();
     filesToWrite.push({
       path: 'skills/st-cleanup/SKILL.md',
       content: skillMd,
+      description: 'Cleanup skill definition',
     });
   }
+
+  // 7. Onboarding summary
+  const onboardingContent = generateOnboardingSummary(
+    filesToWrite.map((f) => ({ path: f.path, description: f.description })),
+    permissionOverrides.trustLevel,
+    discussion.compliance.frameworks,
+  );
+  filesToWrite.push({
+    path: '.claude/onboarding-summary.md',
+    content: onboardingContent,
+    description: 'Post-init onboarding summary',
+  });
+
+  // 8. State file (always last -- includes generated file list)
+  const state: PersistedState = {
+    version: '1.0.0',
+    timestamp: new Date().toISOString(),
+    scanResults: {
+      stack: walkthrough.stack,
+      gitConventions: walkthrough.gitConventions,
+      codeConventions: walkthrough.codeConventions,
+      structure: {
+        totalFiles: walkthrough.structure.totalFiles,
+        totalDirectories: walkthrough.structure.totalDirectories,
+      },
+      patterns: walkthrough.patterns,
+    },
+    userOverrides: {},
+    adoptedPatterns: walkthrough.patterns.adoptedPatterns.map((pat) => pat.name),
+    discussionAnswers: discussion,
+    permissionsConfig: {
+      trustLevel: permissionOverrides.trustLevel,
+      userOverrides: { allow: permissionOverrides.allow, remove: permissionOverrides.remove },
+    },
+    generatedFiles: filesToWrite.map((f) => f.path),
+  };
+
+  filesToWrite.push({
+    path: '.claude/skilltrees-state.json',
+    content: JSON.stringify(state, null, 2),
+    description: 'SkillTrees persisted state',
+  });
 
   if (dryRun) {
     // Dry-run: show what would be generated, write nothing
@@ -91,6 +176,7 @@ export async function writeOutputFiles(
       filesWritten: [],
       dryRun: true,
       wouldCreate: previews,
+      onboardingSummary: onboardingContent,
     };
   }
 
@@ -112,5 +198,6 @@ export async function writeOutputFiles(
   return {
     filesWritten,
     dryRun: false,
+    onboardingSummary: onboardingContent,
   };
 }
