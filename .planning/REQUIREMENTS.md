@@ -32,14 +32,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Discussion & Context Gathering
 
-- [ ] **DISC-01**: Tool conducts a questioning phase after scanning to gather operational context static analysis can't detect
-- [ ] **DISC-02**: Tool asks about team workflow patterns (code review process, deployment cadence, testing cycles)
-- [ ] **DISC-03**: Tool asks about org-specific conventions (approval processes, ticket workflows, naming standards not in code)
-- [ ] **DISC-04**: Tool asks how the developer currently handles bug fixes, feature implementation, and incidents
-- [ ] **DISC-05**: Tool asks what Claude should and shouldn't do autonomously (boundaries of autonomous action)
-- [ ] **DISC-06**: Tool captures tribal knowledge (undocumented patterns, gotchas, historical context)
+- [x] **DISC-01**: Tool conducts a questioning phase after scanning to gather operational context static analysis can't detect
+- [x] **DISC-02**: Tool asks about team workflow patterns (code review process, deployment cadence, testing cycles)
+- [x] **DISC-03**: Tool asks about org-specific conventions (approval processes, ticket workflows, naming standards not in code)
+- [x] **DISC-04**: Tool asks how the developer currently handles bug fixes, feature implementation, and incidents
+- [x] **DISC-05**: Tool asks what Claude should and shouldn't do autonomously (boundaries of autonomous action)
+- [x] **DISC-06**: Tool captures tribal knowledge (undocumented patterns, gotchas, historical context)
 - [ ] **DISC-07**: Tool incorporates discussion answers into generated CLAUDE.md, skills, and agent configs
-- [ ] **DISC-08**: Tool asks about compliance and regulatory requirements (HIPAA, SOC2 Type 2, PCI-DSS, GDPR, etc.) and incorporates into security agent config and code review rules
+- [x] **DISC-08**: Tool asks about compliance and regulatory requirements (HIPAA, SOC2 Type 2, PCI-DSS, GDPR, etc.) and incorporates into security agent config and code review rules
 
 ### MCP Discovery & Setup
 
@@ -202,14 +202,14 @@ Requirements for initial release. Each maps to roadmap phases.
 | UX-03 | Phase 1 | Complete |
 | UX-06 | Phase 1 | Complete |
 | UX-07 | Phase 1 | Complete |
-| DISC-01 | Phase 2 | Pending |
-| DISC-02 | Phase 2 | Pending |
-| DISC-03 | Phase 2 | Pending |
-| DISC-04 | Phase 2 | Pending |
-| DISC-05 | Phase 2 | Pending |
-| DISC-06 | Phase 2 | Pending |
+| DISC-01 | Phase 2 | Complete |
+| DISC-02 | Phase 2 | Complete |
+| DISC-03 | Phase 2 | Complete |
+| DISC-04 | Phase 2 | Complete |
+| DISC-05 | Phase 2 | Complete |
+| DISC-06 | Phase 2 | Complete |
 | DISC-07 | Phase 2 | Pending |
-| DISC-08 | Phase 2 | Pending |
+| DISC-08 | Phase 2 | Complete |
 | CLMD-01 | Phase 2 | Pending |
 | CLMD-02 | Phase 2 | Pending |
 | CLMD-03 | Phase 2 | Pending |
