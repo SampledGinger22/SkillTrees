@@ -62,11 +62,11 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SKIL-01**: Tool generates /fix-bug skill defining: analysis, validation, root cause identification, existing solution search, implementation, testing, documentation
 - [ ] **SKIL-02**: Tool generates /add-feature skill defining: spec, design, implementation, testing, documentation, PR creation
 - [ ] **SKIL-03**: Tool generates /add-integration skill defining: discovery, contract definition, implementation, error handling, testing
-- [ ] **SKIL-04**: Tool generates /create-pr skill defining: branch creation, commit structure, PR description, reviewer assignment, Jira linking
-- [ ] **SKIL-05**: Tool generates /review-pr skill defining: code review checklist, security checks, convention adherence, feedback format
-- [ ] **SKIL-06**: Tool generates /document-changes skill defining: changelog format, ADR creation, inline comments, PR descriptions, Jira updates
+- [x] **SKIL-04**: Tool generates /create-pr skill defining: branch creation, commit structure, PR description, reviewer assignment, Jira linking
+- [x] **SKIL-05**: Tool generates /review-pr skill defining: code review checklist, security checks, convention adherence, feedback format
+- [x] **SKIL-06**: Tool generates /document-changes skill defining: changelog format, ADR creation, inline comments, PR descriptions, Jira updates
 - [ ] **SKIL-07**: Tool generates /spec skill defining: behavioral spec creation (inputs, outputs, edge cases, failure modes) before implementation
-- [ ] **SKIL-08**: Tool generates /health skill that validates MCP connections, map freshness, permission config, and agent consistency
+- [x] **SKIL-08**: Tool generates /health skill that validates MCP connections, map freshness, permission config, and agent consistency
 - [x] **SKIL-09**: All generated skills are project-specific (reference actual test framework, actual file paths, actual conventions)
 - [ ] **SKIL-10**: Tool generates runbook (human-readable process doc) alongside each skill file
 
@@ -225,11 +225,11 @@ Requirements for initial release. Each maps to roadmap phases.
 | SKIL-01 | Phase 3 | Pending |
 | SKIL-02 | Phase 3 | Pending |
 | SKIL-03 | Phase 3 | Pending |
-| SKIL-04 | Phase 3 | Pending |
-| SKIL-05 | Phase 3 | Pending |
-| SKIL-06 | Phase 3 | Pending |
+| SKIL-04 | Phase 3 | Complete |
+| SKIL-05 | Phase 3 | Complete |
+| SKIL-06 | Phase 3 | Complete |
 | SKIL-07 | Phase 3 | Pending |
-| SKIL-08 | Phase 3 | Pending |
+| SKIL-08 | Phase 3 | Complete |
 | SKIL-09 | Phase 3 | Complete |
 | SKIL-10 | Phase 3 | Pending |
 | METH-01 | Phase 3 | Pending |
