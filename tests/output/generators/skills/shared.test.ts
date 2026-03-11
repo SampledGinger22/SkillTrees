@@ -347,12 +347,13 @@ describe('SKILL_GENERATORS registry', () => {
     }
   });
 
-  it('remaining placeholder generators return empty arrays', () => {
+  it('all generators return GeneratedFile arrays with content', () => {
     const wt = makeWalkthrough();
     const disc = makeDiscussion();
-    const placeholders: SkillName[] = ['fix-bug', 'add-feature', 'add-integration', 'spec'];
-    for (const name of placeholders) {
-      expect(SKILL_GENERATORS[name](wt, disc)).toEqual([]);
+    for (const gen of Object.values(SKILL_GENERATORS)) {
+      const result = gen(wt, disc);
+      expect(Array.isArray(result)).toBe(true);
+      expect(result.length).toBeGreaterThan(0);
     }
   });
 });

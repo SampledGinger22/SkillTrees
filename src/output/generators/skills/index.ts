@@ -2,17 +2,20 @@
  * Skill generator registry and dispatch.
  *
  * Maps all 8 skill names to their generator functions.
- * Placeholder generators return empty arrays -- replaced by actual
- * generators in plans 02 and 03.
+ * All generators are now implemented -- no more placeholders.
  */
 
 import type { WalkthroughResult } from '../../../prompts/walkthrough.js';
 import type { DiscussionResult } from '../../../prompts/discussion/types.js';
 import type { SkillName } from '../../../shared/types.js';
 import type { GeneratedFile } from './shared.js';
+import { generateFixBugSkill } from './fix-bug.js';
+import { generateAddFeatureSkill } from './add-feature.js';
+import { generateAddIntegrationSkill } from './add-integration.js';
 import { generateCreatePrSkill } from './create-pr.js';
 import { generateReviewPrSkill } from './review-pr.js';
 import { generateDocumentChangesSkill } from './document-changes.js';
+import { generateSpecSkill } from './spec.js';
 import { generateHealthSkill } from './health.js';
 
 export type SkillGenerator = (
@@ -22,16 +25,15 @@ export type SkillGenerator = (
 
 /**
  * Registry mapping all 8 skill names to their generator functions.
- * Placeholder generators return empty arrays until replaced by actual implementations.
  */
 export const SKILL_GENERATORS: Record<SkillName, SkillGenerator> = {
-  'fix-bug': () => [],
-  'add-feature': () => [],
-  'add-integration': () => [],
+  'fix-bug': generateFixBugSkill,
+  'add-feature': generateAddFeatureSkill,
+  'add-integration': generateAddIntegrationSkill,
   'create-pr': generateCreatePrSkill,
   'review-pr': generateReviewPrSkill,
   'document-changes': generateDocumentChangesSkill,
-  'spec': () => [],
+  'spec': generateSpecSkill,
   'health': generateHealthSkill,
 };
 
