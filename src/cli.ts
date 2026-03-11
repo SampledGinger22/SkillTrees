@@ -1,5 +1,7 @@
 import { Command } from 'commander';
-import { resolve } from 'node:path';
+import { resolve, join } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import * as p from '@clack/prompts';
 import { ScannerRegistry } from './scanners/registry.js';
 import { createScanContext } from './pipeline/context.js';
 import { runPipeline } from './pipeline/runner.js';
@@ -19,9 +21,13 @@ import { WorkflowScanner } from './scanners/workflows/detector.js';
 import { DependencyGraphScanner } from './scanners/dependencies/graph.js';
 import { PurityScanner } from './scanners/purity/classifier.js';
 
-// Import walkthrough and output
+// Import walkthrough, discussion, permissions, and output
 import { runWalkthrough } from './prompts/walkthrough.js';
+import { runDiscussion } from './prompts/discussion/index.js';
+import { reviewPermissions } from './prompts/discussion/categories/permissions.js';
+import { buildPermissions } from './shared/permissions.js';
 import { writeOutputFiles } from './output/writer.js';
+import { loadState } from './state/store.js';
 
 const program = new Command();
 
@@ -86,11 +92,88 @@ program
         return;
       }
 
-      // Write output files (or preview in dry-run)
+      // --- Phase 2: Re-run detection (UX-04) ---
+      const existingState = await loadState(repoRoot);
+      let existingFiles: { claudeMd?: string; settingsJson?: string } | undefined;
+
+      // Check for existing config files
+      let existingClaudeMd: string | undefined;
+      let existingSettingsJson: string | undefined;
+
+      try {
+        existingClaudeMd = await readFile(join(repoRoot, 'CLAUDE.md'), 'utf-8');
+      } catch {
+        // No existing CLAUDE.md
+      }
+
+      try {
+        existingSettingsJson = await readFile(
+          join(repoRoot, '.claude/settings.json'),
+          'utf-8',
+        );
+      } catch {
+        // No existing settings.json
+      }
+
+      const hasExistingConfig = existingState || existingClaudeMd || existingSettingsJson;
+
+      if (hasExistingConfig) {
+        const rerunChoice = await p.select({
+          message:
+            'I found existing SkillTrees configuration. How do you want to proceed?',
+          options: [
+            {
+              value: 'merge',
+              label: 'Merge -- update existing files, preserving your customizations',
+            },
+            {
+              value: 'fresh',
+              label: 'Fresh -- start clean, overwrite everything',
+            },
+          ],
+        });
+
+        if (p.isCancel(rerunChoice)) {
+          p.cancel('Operation cancelled.');
+          process.exit(0);
+        }
+
+        if (rerunChoice === 'merge') {
+          existingFiles = {
+            claudeMd: existingClaudeMd,
+            settingsJson: existingSettingsJson,
+          };
+        }
+        // If 'fresh', existingFiles stays undefined (no merge)
+      }
+
+      // --- Phase 2: Run discussion ---
+      const discussion = await runDiscussion(
+        walkthroughResult,
+        hasExistingConfig ? existingState : null,
+      );
+
+      // --- Phase 2: Build initial permissions ---
+      const initialPerms = buildPermissions(
+        walkthroughResult,
+        discussion.autonomy.trustLevel,
+        { allow: [], remove: [] },
+      );
+
+      // --- Phase 2: Permission review (PERM-05) ---
+      const overrides = await reviewPermissions(initialPerms);
+
+      // --- Phase 2: Generate and write ---
       const writerResult = await writeOutputFiles(
         walkthroughResult,
+        discussion,
+        {
+          trustLevel: discussion.autonomy.trustLevel,
+          ...overrides,
+        },
         repoRoot,
         options.dryRun,
+        existingFiles,
       );
 
       if (writerResult.dryRun) {
@@ -99,6 +182,11 @@ program
         log.step(
           `Done! ${writerResult.filesWritten.length} file(s) generated.`,
         );
+      }
+
+      // Show onboarding summary (if not dry-run and summary available)
+      if (!writerResult.dryRun && writerResult.onboardingSummary) {
+        p.log.info(writerResult.onboardingSummary);
       }
     } catch (error) {
       if (error instanceof Error) {

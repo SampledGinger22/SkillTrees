@@ -13,6 +13,44 @@ vi.mock('@clack/prompts', () => ({
 
 import { writeOutputFiles, type WriterResult } from '../../src/output/writer.js';
 import type { WalkthroughResult } from '../../src/prompts/walkthrough.js';
+import type { DiscussionResult } from '../../src/prompts/discussion/types.js';
+
+function createMockDiscussion(): DiscussionResult {
+  return {
+    workflow: {
+      codeReviewProcess: 'PR required',
+      deploymentCadence: ['weekly'],
+      testingCycle: 'CI tests',
+      bugFixProcess: 'branch and fix',
+      featureProcess: 'branch and implement',
+      incidentProcess: 'hotfix',
+    },
+    conventions: {
+      approvalProcess: '1 reviewer',
+      ticketWorkflow: 'Jira',
+      namingStandards: 'camelCase',
+      additionalConventions: '',
+    },
+    autonomy: {
+      shouldDo: ['Write tests'],
+      shouldNotDo: ['Push to main'],
+      trustLevel: 'standard',
+      customBoundaries: '',
+    },
+    tribal: {
+      undocumentedPatterns: '',
+      gotchas: '',
+      historicalContext: '',
+    },
+    compliance: {
+      frameworks: [],
+      consequences: [],
+      customRequirements: '',
+    },
+  };
+}
+
+const DEFAULT_PERMS = { trustLevel: 'standard' as const, allow: [] as string[], remove: [] as string[] };
 
 function createMockWalkthroughResult(opts?: { hasPatterns?: boolean }): WalkthroughResult {
   const hasPatterns = opts?.hasPatterns ?? true;
@@ -95,7 +133,7 @@ describe('writeOutputFiles', () => {
 
   it('in normal mode creates state file on disk', async () => {
     const context = createMockWalkthroughResult();
-    const result = await writeOutputFiles(context, tempDir, false);
+    const result = await writeOutputFiles(context, createMockDiscussion(), DEFAULT_PERMS, tempDir, false);
 
     expect(result.dryRun).toBe(false);
     expect(result.filesWritten.length).toBeGreaterThan(0);
@@ -110,7 +148,7 @@ describe('writeOutputFiles', () => {
 
   it('in dry-run mode creates NO files but returns what would be created', async () => {
     const context = createMockWalkthroughResult();
-    const result = await writeOutputFiles(context, tempDir, true);
+    const result = await writeOutputFiles(context, createMockDiscussion(), DEFAULT_PERMS, tempDir, true);
 
     expect(result.dryRun).toBe(true);
     expect(result.filesWritten.length).toBe(0);
@@ -124,7 +162,7 @@ describe('writeOutputFiles', () => {
 
   it('creates cleanup-tasks.md when patterns are adopted', async () => {
     const context = createMockWalkthroughResult({ hasPatterns: true });
-    const result = await writeOutputFiles(context, tempDir, false);
+    const result = await writeOutputFiles(context, createMockDiscussion(), DEFAULT_PERMS, tempDir, false);
 
     const cleanupPath = join(tempDir, '.claude', 'cleanup-tasks.md');
     expect(existsSync(cleanupPath)).toBe(true);
@@ -136,7 +174,7 @@ describe('writeOutputFiles', () => {
 
   it('creates cleanup skill when patterns are adopted', async () => {
     const context = createMockWalkthroughResult({ hasPatterns: true });
-    await writeOutputFiles(context, tempDir, false);
+    await writeOutputFiles(context, createMockDiscussion(), DEFAULT_PERMS, tempDir, false);
 
     const skillPath = join(tempDir, 'skills', 'st-cleanup', 'SKILL.md');
     expect(existsSync(skillPath)).toBe(true);
@@ -147,7 +185,7 @@ describe('writeOutputFiles', () => {
 
   it('does not create cleanup files when no patterns adopted', async () => {
     const context = createMockWalkthroughResult({ hasPatterns: false });
-    await writeOutputFiles(context, tempDir, false);
+    await writeOutputFiles(context, createMockDiscussion(), DEFAULT_PERMS, tempDir, false);
 
     const cleanupPath = join(tempDir, '.claude', 'cleanup-tasks.md');
     expect(existsSync(cleanupPath)).toBe(false);
