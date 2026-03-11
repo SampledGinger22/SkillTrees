@@ -38,7 +38,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DISC-04**: Tool asks how the developer currently handles bug fixes, feature implementation, and incidents
 - [x] **DISC-05**: Tool asks what Claude should and shouldn't do autonomously (boundaries of autonomous action)
 - [x] **DISC-06**: Tool captures tribal knowledge (undocumented patterns, gotchas, historical context)
-- [ ] **DISC-07**: Tool incorporates discussion answers into generated CLAUDE.md, skills, and agent configs
+- [x] **DISC-07**: Tool incorporates discussion answers into generated CLAUDE.md, skills, and agent configs
 - [x] **DISC-08**: Tool asks about compliance and regulatory requirements (HIPAA, SOC2 Type 2, PCI-DSS, GDPR, etc.) and incorporates into security agent config and code review rules
 
 ### MCP Discovery & Setup
@@ -51,11 +51,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### CLAUDE.md Generation
 
-- [ ] **CLMD-01**: Tool generates project-specific CLAUDE.md with rules, conventions, and constraints
-- [ ] **CLMD-02**: Generated CLAUDE.md stays under 200 lines / 2,000 tokens (overflow goes to skill files and reference docs)
-- [ ] **CLMD-03**: CLAUDE.md includes project overview, build/test commands, code conventions, directory structure, key constraints
-- [ ] **CLMD-04**: CLAUDE.md references skill files and agent configs by path for on-demand loading
-- [ ] **CLMD-05**: CLAUDE.md includes detected branch naming and commit message conventions as enforced rules
+- [x] **CLMD-01**: Tool generates project-specific CLAUDE.md with rules, conventions, and constraints
+- [x] **CLMD-02**: Generated CLAUDE.md stays under 200 lines / 2,000 tokens (overflow goes to skill files and reference docs)
+- [x] **CLMD-03**: CLAUDE.md includes project overview, build/test commands, code conventions, directory structure, key constraints
+- [x] **CLMD-04**: CLAUDE.md references skill files and agent configs by path for on-demand loading
+- [x] **CLMD-05**: CLAUDE.md includes detected branch naming and commit message conventions as enforced rules
 
 ### Skill Generation
 
@@ -208,13 +208,13 @@ Requirements for initial release. Each maps to roadmap phases.
 | DISC-04 | Phase 2 | Complete |
 | DISC-05 | Phase 2 | Complete |
 | DISC-06 | Phase 2 | Complete |
-| DISC-07 | Phase 2 | Pending |
+| DISC-07 | Phase 2 | Complete |
 | DISC-08 | Phase 2 | Complete |
-| CLMD-01 | Phase 2 | Pending |
-| CLMD-02 | Phase 2 | Pending |
-| CLMD-03 | Phase 2 | Pending |
-| CLMD-04 | Phase 2 | Pending |
-| CLMD-05 | Phase 2 | Pending |
+| CLMD-01 | Phase 2 | Complete |
+| CLMD-02 | Phase 2 | Complete |
+| CLMD-03 | Phase 2 | Complete |
+| CLMD-04 | Phase 2 | Complete |
+| CLMD-05 | Phase 2 | Complete |
 | PERM-01 | Phase 2 | Complete |
 | PERM-02 | Phase 2 | Complete |
 | PERM-03 | Phase 2 | Complete |
