@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: CLI Foundation & Stack Detection** - Scanning engine that auto-detects stack, conventions, and structure from any repo (completed 2026-03-06)
 - [x] **Phase 2: Context Gathering & Config Generation** - Interactive discussion, CLAUDE.md generation, permissions, and UX polish (completed 2026-03-11)
-- [ ] **Phase 3: Skill Generation** - Project-specific slash-command skill files for all core workflows
+- [x] **Phase 3: Skill Generation** - Project-specific slash-command skill files for all core workflows (completed 2026-03-11)
 - [ ] **Phase 4: Agent Generation** - Multi-agent team configs tailored to the scanned codebase
 - [ ] **Phase 5: Deep Analysis & Auto-Refresh** - Schema/workflow maps, hooks for auto-refresh, and operational tooling
 - [ ] **Phase 6: Integrations & MCP** - GitHub, Jira, CodeRabbit integration via MCP server configuration
@@ -138,7 +138,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. CLI Foundation & Stack Detection | 5/5 | Complete   | 2026-03-06 |
 | 2. Context Gathering & Config Generation | 5/5 | Complete   | 2026-03-11 |
-| 3. Skill Generation | 2/4 | In Progress|  |
+| 3. Skill Generation | 4/4 | Complete   | 2026-03-11 |
 | 4. Agent Generation | 0/3 | Not started | - |
 | 5. Deep Analysis & Auto-Refresh | 0/3 | Not started | - |
 | 6. Integrations & MCP | 0/3 | Not started | - |

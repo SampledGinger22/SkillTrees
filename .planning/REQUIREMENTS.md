@@ -124,7 +124,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **METH-03**: Convergence criteria: "done" defined as "no reviewer can find meaningful issues" not "tasks completed"
 - [ ] **METH-04**: Feedback integration: reviewer findings route to correct phase (spec flaw returns to spec, test gap to tests, code bug to implementation)
 - [x] **METH-05**: Structural strategy enforcement: SOLID, clean code, DRY, separation of concerns checked during review
-- [ ] **METH-06**: Best practices document generated for the detected tech stack
+- [x] **METH-06**: Best practices document generated for the detected tech stack
 - [x] **METH-07**: Mutation testing suggestions included in test agent's workflow
 
 ### Operations
@@ -234,7 +234,7 @@ Requirements for initial release. Each maps to roadmap phases.
 | SKIL-10 | Phase 3 | Complete |
 | METH-01 | Phase 3 | Complete |
 | METH-05 | Phase 3 | Complete |
-| METH-06 | Phase 3 | Pending |
+| METH-06 | Phase 3 | Complete |
 | METH-07 | Phase 3 | Complete |
 | AGNT-01 | Phase 4 | Pending |
 | AGNT-02 | Phase 4 | Pending |
