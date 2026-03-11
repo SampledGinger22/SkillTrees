@@ -52,12 +52,14 @@ Plans:
   3. Tool generates .claude/settings.json with stack-aware conservative permissions that deny destructive operations and sensitive file access by default
   4. Discussion answers are incorporated into generated CLAUDE.md and will flow into skill/agent configs in later phases
   5. Re-running the tool on an already-configured repo merges intelligently without clobbering manual edits, and generates a post-init onboarding summary
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md — Discussion types and interactive question categories (workflow, conventions, autonomy, tribal knowledge, compliance)
+- [ ] 02-02-PLAN.md — Permission rule builder, sensitive file patterns, and idempotent merge logic
+- [ ] 02-03-PLAN.md — CLAUDE.md generator with line budgets, reference docs, and scoped rule files
+- [ ] 02-04-PLAN.md — settings.json generator with permission review UX and onboarding summary
+- [ ] 02-05-PLAN.md — CLI wiring, re-run detection, state extension, and end-to-end integration
 
 ### Phase 3: Skill Generation
 **Goal**: User gets a complete set of project-specific slash-command skill files that define structured workflows for bug fixes, features, integrations, PRs, reviews, documentation, specs, and health checks
@@ -134,7 +136,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. CLI Foundation & Stack Detection | 5/5 | Complete   | 2026-03-06 |
-| 2. Context Gathering & Config Generation | 0/3 | Not started | - |
+| 2. Context Gathering & Config Generation | 0/5 | Not started | - |
 | 3. Skill Generation | 0/3 | Not started | - |
 | 4. Agent Generation | 0/3 | Not started | - |
 | 5. Deep Analysis & Auto-Refresh | 0/3 | Not started | - |
