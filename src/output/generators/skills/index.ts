@@ -10,10 +10,10 @@ import type { WalkthroughResult } from '../../../prompts/walkthrough.js';
 import type { DiscussionResult } from '../../../prompts/discussion/types.js';
 import type { SkillName } from '../../../shared/types.js';
 import type { GeneratedFile } from './shared.js';
-import { generateFixBugSkill } from './fix-bug.js';
-import { generateAddFeatureSkill } from './add-feature.js';
 import { generateCreatePrSkill } from './create-pr.js';
 import { generateReviewPrSkill } from './review-pr.js';
+import { generateDocumentChangesSkill } from './document-changes.js';
+import { generateHealthSkill } from './health.js';
 
 export type SkillGenerator = (
   walkthrough: WalkthroughResult,
@@ -25,14 +25,14 @@ export type SkillGenerator = (
  * Placeholder generators return empty arrays until replaced by actual implementations.
  */
 export const SKILL_GENERATORS: Record<SkillName, SkillGenerator> = {
-  'fix-bug': generateFixBugSkill,
-  'add-feature': generateAddFeatureSkill,
+  'fix-bug': () => [],
+  'add-feature': () => [],
   'add-integration': () => [],
   'create-pr': generateCreatePrSkill,
   'review-pr': generateReviewPrSkill,
-  'document-changes': () => [],
+  'document-changes': generateDocumentChangesSkill,
   'spec': () => [],
-  'health': () => [],
+  'health': generateHealthSkill,
 };
 
 /**

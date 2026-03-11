@@ -350,7 +350,7 @@ describe('SKILL_GENERATORS registry', () => {
   it('remaining placeholder generators return empty arrays', () => {
     const wt = makeWalkthrough();
     const disc = makeDiscussion();
-    const placeholders: SkillName[] = ['add-integration', 'document-changes', 'spec', 'health'];
+    const placeholders: SkillName[] = ['fix-bug', 'add-feature', 'add-integration', 'spec'];
     for (const name of placeholders) {
       expect(SKILL_GENERATORS[name](wt, disc)).toEqual([]);
     }
