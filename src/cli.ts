@@ -96,7 +96,7 @@ program
 
       // --- Phase 2: Re-run detection (UX-04) ---
       const existingState = await loadState(repoRoot);
-      let existingFiles: { claudeMd?: string; settingsJson?: string } | undefined;
+      let existingFiles: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string> } | undefined;
 
       // Check for existing config files
       let existingClaudeMd: string | undefined;
@@ -141,9 +141,20 @@ program
         }
 
         if (rerunChoice === 'merge') {
+          const skillFileMap: Record<string, string> = {};
+          if (existingState?.generatedFiles) {
+            for (const fp of existingState.generatedFiles) {
+              if (fp.startsWith('skills/') || fp.startsWith('.claude/docs/best-practices/')) {
+                try {
+                  skillFileMap[fp] = await readFile(join(repoRoot, fp), 'utf-8');
+                } catch { /* file may not exist yet */ }
+              }
+            }
+          }
           existingFiles = {
             claudeMd: existingClaudeMd,
             settingsJson: existingSettingsJson,
+            skillFiles: Object.keys(skillFileMap).length > 0 ? skillFileMap : undefined,
           };
         }
         // If 'fresh', existingFiles stays undefined (no merge)

@@ -13,7 +13,7 @@ import { generateSettingsJson } from './generators/settings-json.js';
 import { generateReferenceDocs } from './generators/reference-docs.js';
 import { generateScopedRules } from './generators/scoped-rules.js';
 import { generateOnboardingSummary } from './generators/onboarding.js';
-import { mergeMarkedContent } from './merge.js';
+import { mergeMarkedContent, MARKER_START, MARKER_END } from './merge.js';
 import { generateSelectedSkills } from './generators/skills/index.js';
 import { generateBestPractices } from './generators/best-practices/index.js';
 
@@ -43,7 +43,7 @@ export async function writeOutputFiles(
   permissionOverrides: { trustLevel: TrustLevel; allow: string[]; remove: string[] },
   repoRoot: string,
   dryRun: boolean,
-  existingFiles?: { claudeMd?: string; settingsJson?: string },
+  existingFiles?: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string> },
   selectedSkills?: string[],
 ): Promise<WriterResult> {
   const hasAdoptedPatterns = walkthrough.patterns.adoptedPatterns.length > 0;
@@ -136,9 +136,14 @@ export async function writeOutputFiles(
   if (selectedSkills && selectedSkills.length > 0) {
     const skillFiles = generateSelectedSkills(selectedSkills, walkthrough, discussion);
     for (const sf of skillFiles) {
+      const wrapped = `${MARKER_START}\n${sf.content}\n${MARKER_END}`;
+      const existingContent = existingFiles?.skillFiles?.[sf.path];
+      const finalContent = existingContent
+        ? mergeMarkedContent(existingContent, sf.content)
+        : wrapped;
       filesToWrite.push({
         path: sf.path,
-        content: sf.content,
+        content: finalContent,
         description: sf.description,
       });
     }
@@ -147,9 +152,14 @@ export async function writeOutputFiles(
   // 9. Best practices documents
   const bpFiles = generateBestPractices(walkthrough, discussion);
   for (const bp of bpFiles) {
+    const wrapped = `${MARKER_START}\n${bp.content}\n${MARKER_END}`;
+    const existingContent = existingFiles?.skillFiles?.[bp.path];
+    const finalContent = existingContent
+      ? mergeMarkedContent(existingContent, bp.content)
+      : wrapped;
     filesToWrite.push({
       path: bp.path,
-      content: bp.content,
+      content: finalContent,
       description: bp.description,
     });
   }
