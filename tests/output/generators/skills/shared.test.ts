@@ -347,11 +347,12 @@ describe('SKILL_GENERATORS registry', () => {
     }
   });
 
-  it('placeholder generators return empty arrays', () => {
+  it('remaining placeholder generators return empty arrays', () => {
     const wt = makeWalkthrough();
     const disc = makeDiscussion();
-    for (const gen of Object.values(SKILL_GENERATORS)) {
-      expect(gen(wt, disc)).toEqual([]);
+    const placeholders: SkillName[] = ['add-integration', 'document-changes', 'spec', 'health'];
+    for (const name of placeholders) {
+      expect(SKILL_GENERATORS[name](wt, disc)).toEqual([]);
     }
   });
 });
