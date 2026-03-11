@@ -87,9 +87,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Permissions & Safety
 
 - [ ] **PERM-01**: Tool generates .claude/settings.json with safe default permissions (conservative deny rules)
-- [ ] **PERM-02**: Permissions are stack-aware (allow legitimate build commands for detected stack)
-- [ ] **PERM-03**: Tool denies destructive operations by default (rm -rf, force push, drop tables)
-- [ ] **PERM-04**: Tool denies reading sensitive files by default (.env, *.pem, *.key, secrets/)
+- [x] **PERM-02**: Permissions are stack-aware (allow legitimate build commands for detected stack)
+- [x] **PERM-03**: Tool denies destructive operations by default (rm -rf, force push, drop tables)
+- [x] **PERM-04**: Tool denies reading sensitive files by default (.env, *.pem, *.key, secrets/)
 - [ ] **PERM-05**: User can override any permission during interactive confirmation
 
 ### Deep Analysis
@@ -141,7 +141,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **UX-01**: Tool installs globally as a Claude Code skill (available in any repo via /claude-a-repo or similar)
 - [x] **UX-02**: User invokes the skill from within any repo to init that project
 - [x] **UX-03**: Dry-run / preview mode shows all files that will be generated before writing
-- [ ] **UX-04**: Idempotent re-runs detect existing configs and merge intelligently without clobbering manual edits
+- [x] **UX-04**: Idempotent re-runs detect existing configs and merge intelligently without clobbering manual edits
 - [ ] **UX-05**: Post-init onboarding summary markdown doc summarizing everything configured
 - [x] **UX-06**: User can add custom skills, agents, or hooks during init based on project-specific needs
 - [x] **UX-07**: Global install via npm (npm install -g claude-a-repo) that registers skill in ~/.claude/
@@ -216,11 +216,11 @@ Requirements for initial release. Each maps to roadmap phases.
 | CLMD-04 | Phase 2 | Pending |
 | CLMD-05 | Phase 2 | Pending |
 | PERM-01 | Phase 2 | Pending |
-| PERM-02 | Phase 2 | Pending |
-| PERM-03 | Phase 2 | Pending |
-| PERM-04 | Phase 2 | Pending |
+| PERM-02 | Phase 2 | Complete |
+| PERM-03 | Phase 2 | Complete |
+| PERM-04 | Phase 2 | Complete |
 | PERM-05 | Phase 2 | Pending |
-| UX-04 | Phase 2 | Pending |
+| UX-04 | Phase 2 | Complete |
 | UX-05 | Phase 2 | Pending |
 | SKIL-01 | Phase 3 | Pending |
 | SKIL-02 | Phase 3 | Pending |
