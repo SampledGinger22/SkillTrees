@@ -71,12 +71,13 @@ Plans:
   3. Tool generates a human-readable runbook alongside each skill file and a best-practices document for the detected tech stack
   4. Skills enforce structural strategies (SOLID, DRY, separation of concerns) and include mutation testing suggestions in test-related workflows
   5. All generated skill artifacts include frontmatter metadata for machine-parseable tracking
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md — Shared skill types, scaffold functions (buildSkillFile, buildRunbook), registry pattern, skill selection UX, state extension
+- [ ] 03-02-PLAN.md — Implementation skill generators: /fix-bug, /add-feature, /add-integration, /spec
+- [ ] 03-03-PLAN.md — Process skill generators: /create-pr, /review-pr, /document-changes, /health
+- [ ] 03-04-PLAN.md — Best practices document generator, writer pipeline integration, CLI wiring, integration tests
 
 ### Phase 4: Agent Generation
 **Goal**: User gets a multi-agent team (engineer, tester, QA, security, TPM, support, PR reviewer, adversarial reviewer) where each agent is tailored to the scanned project with explicit hierarchy and conflict resolution
@@ -137,7 +138,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. CLI Foundation & Stack Detection | 5/5 | Complete   | 2026-03-06 |
 | 2. Context Gathering & Config Generation | 5/5 | Complete   | 2026-03-11 |
-| 3. Skill Generation | 0/3 | Not started | - |
+| 3. Skill Generation | 0/4 | Not started | - |
 | 4. Agent Generation | 0/3 | Not started | - |
 | 5. Deep Analysis & Auto-Refresh | 0/3 | Not started | - |
 | 6. Integrations & MCP | 0/3 | Not started | - |
