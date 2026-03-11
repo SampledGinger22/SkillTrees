@@ -10,6 +10,8 @@ import type { WalkthroughResult } from '../../../prompts/walkthrough.js';
 import type { DiscussionResult } from '../../../prompts/discussion/types.js';
 import type { SkillName } from '../../../shared/types.js';
 import type { GeneratedFile } from './shared.js';
+import { generateCreatePrSkill } from './create-pr.js';
+import { generateReviewPrSkill } from './review-pr.js';
 
 export type SkillGenerator = (
   walkthrough: WalkthroughResult,
@@ -24,8 +26,8 @@ export const SKILL_GENERATORS: Record<SkillName, SkillGenerator> = {
   'fix-bug': () => [],
   'add-feature': () => [],
   'add-integration': () => [],
-  'create-pr': () => [],
-  'review-pr': () => [],
+  'create-pr': generateCreatePrSkill,
+  'review-pr': generateReviewPrSkill,
   'document-changes': () => [],
   'spec': () => [],
   'health': () => [],
