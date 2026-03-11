@@ -67,7 +67,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SKIL-06**: Tool generates /document-changes skill defining: changelog format, ADR creation, inline comments, PR descriptions, Jira updates
 - [ ] **SKIL-07**: Tool generates /spec skill defining: behavioral spec creation (inputs, outputs, edge cases, failure modes) before implementation
 - [ ] **SKIL-08**: Tool generates /health skill that validates MCP connections, map freshness, permission config, and agent consistency
-- [ ] **SKIL-09**: All generated skills are project-specific (reference actual test framework, actual file paths, actual conventions)
+- [x] **SKIL-09**: All generated skills are project-specific (reference actual test framework, actual file paths, actual conventions)
 - [ ] **SKIL-10**: Tool generates runbook (human-readable process doc) alongside each skill file
 
 ### Agent Generation
@@ -123,7 +123,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **METH-02**: Adversarial review: dedicated agent reviews with "find the flaw" mindset after implementation
 - [ ] **METH-03**: Convergence criteria: "done" defined as "no reviewer can find meaningful issues" not "tasks completed"
 - [ ] **METH-04**: Feedback integration: reviewer findings route to correct phase (spec flaw returns to spec, test gap to tests, code bug to implementation)
-- [ ] **METH-05**: Structural strategy enforcement: SOLID, clean code, DRY, separation of concerns checked during review
+- [x] **METH-05**: Structural strategy enforcement: SOLID, clean code, DRY, separation of concerns checked during review
 - [ ] **METH-06**: Best practices document generated for the detected tech stack
 - [ ] **METH-07**: Mutation testing suggestions included in test agent's workflow
 
@@ -230,10 +230,10 @@ Requirements for initial release. Each maps to roadmap phases.
 | SKIL-06 | Phase 3 | Pending |
 | SKIL-07 | Phase 3 | Pending |
 | SKIL-08 | Phase 3 | Pending |
-| SKIL-09 | Phase 3 | Pending |
+| SKIL-09 | Phase 3 | Complete |
 | SKIL-10 | Phase 3 | Pending |
 | METH-01 | Phase 3 | Pending |
-| METH-05 | Phase 3 | Pending |
+| METH-05 | Phase 3 | Complete |
 | METH-06 | Phase 3 | Pending |
 | METH-07 | Phase 3 | Pending |
 | AGNT-01 | Phase 4 | Pending |
