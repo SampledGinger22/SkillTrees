@@ -24,9 +24,7 @@ function getExistingAnswers(
   state: PersistedState | null,
 ): DiscussionResult | null {
   if (!state) return null;
-  const answers = (state as Record<string, unknown>).discussionAnswers as
-    | DiscussionResult
-    | undefined;
+  const answers = state.discussionAnswers;
   if (!answers) return null;
   // Validate that all 5 categories are present
   if (

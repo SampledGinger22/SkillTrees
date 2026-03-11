@@ -9,10 +9,9 @@ import type { ProjectType } from '../../../shared/types.js';
  * Falls back to 'unknown' if not determinable.
  */
 function inferProjectType(walkthrough: WalkthroughResult): ProjectType {
-  const stack = walkthrough.stack as Record<string, unknown>;
-  if (stack.projectType) return stack.projectType as ProjectType;
+  if (walkthrough.stack.projectType) return walkthrough.stack.projectType;
   // Heuristic: check framework names
-  const fw = (stack.framework as string)?.toLowerCase() ?? '';
+  const fw = walkthrough.stack.framework?.toLowerCase() ?? '';
   if (fw.includes('express') || fw.includes('fastify') || fw.includes('koa') || fw.includes('django') || fw.includes('flask') || fw.includes('rails')) return 'api';
   if (fw.includes('next') || fw.includes('react') || fw.includes('vue') || fw.includes('angular') || fw.includes('svelte')) return 'ui-app';
   return 'unknown';

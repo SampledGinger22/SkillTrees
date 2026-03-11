@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import type { Confidence, ScanCategory } from '../../shared/types.js';
+import type { Confidence, ProjectType, ScanCategory } from '../../shared/types.js';
 import type { ScanContext } from '../../pipeline/context.js';
 import type { Scanner, ScanResult } from '../types.js';
 import { discoverFiles, readFileContent } from '../../shared/fs.js';
@@ -22,6 +22,7 @@ export interface StackResult {
   framework?: string;
   runtime: string;
   packageManager?: string;
+  projectType?: ProjectType;
   testCommand?: string;
   lintCommand?: string;
   buildCommand?: string;
