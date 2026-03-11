@@ -28,6 +28,8 @@ import { reviewPermissions } from './prompts/discussion/categories/permissions.j
 import { buildPermissions } from './shared/permissions.js';
 import { writeOutputFiles } from './output/writer.js';
 import { loadState } from './state/store.js';
+import { inferProjectType } from './output/generators/skills/shared.js';
+import { selectSkills } from './prompts/skill-selection.js';
 
 const program = new Command();
 
@@ -163,7 +165,11 @@ program
       // --- Phase 2: Permission review (PERM-05) ---
       const overrides = await reviewPermissions(initialPerms);
 
-      // --- Phase 2: Generate and write ---
+      // --- Phase 3: Skill selection ---
+      const projectType = inferProjectType(walkthroughResult);
+      const selectedSkills = await selectSkills(projectType);
+
+      // --- Generate and write ---
       const writerResult = await writeOutputFiles(
         walkthroughResult,
         discussion,
@@ -174,6 +180,7 @@ program
         repoRoot,
         options.dryRun,
         existingFiles,
+        selectedSkills,
       );
 
       if (writerResult.dryRun) {

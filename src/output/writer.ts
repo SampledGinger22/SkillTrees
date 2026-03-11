@@ -14,6 +14,8 @@ import { generateReferenceDocs } from './generators/reference-docs.js';
 import { generateScopedRules } from './generators/scoped-rules.js';
 import { generateOnboardingSummary } from './generators/onboarding.js';
 import { mergeMarkedContent } from './merge.js';
+import { generateSelectedSkills } from './generators/skills/index.js';
+import { generateBestPractices } from './generators/best-practices/index.js';
 
 export interface FilePreview {
   path: string;
@@ -42,6 +44,7 @@ export async function writeOutputFiles(
   repoRoot: string,
   dryRun: boolean,
   existingFiles?: { claudeMd?: string; settingsJson?: string },
+  selectedSkills?: string[],
 ): Promise<WriterResult> {
   const hasAdoptedPatterns = walkthrough.patterns.adoptedPatterns.length > 0;
 
@@ -129,7 +132,29 @@ export async function writeOutputFiles(
     description: 'Post-init onboarding summary',
   });
 
-  // 8. State file (always last -- includes generated file list)
+  // 8. Skill files (if selectedSkills provided)
+  if (selectedSkills && selectedSkills.length > 0) {
+    const skillFiles = generateSelectedSkills(selectedSkills, walkthrough, discussion);
+    for (const sf of skillFiles) {
+      filesToWrite.push({
+        path: sf.path,
+        content: sf.content,
+        description: sf.description,
+      });
+    }
+  }
+
+  // 9. Best practices documents
+  const bpFiles = generateBestPractices(walkthrough, discussion);
+  for (const bp of bpFiles) {
+    filesToWrite.push({
+      path: bp.path,
+      content: bp.content,
+      description: bp.description,
+    });
+  }
+
+  // 10. State file (always last -- includes generated file list)
   const state: PersistedState = {
     version: '1.0.0',
     timestamp: new Date().toISOString(),
@@ -151,6 +176,7 @@ export async function writeOutputFiles(
       userOverrides: { allow: permissionOverrides.allow, remove: permissionOverrides.remove },
     },
     generatedFiles: filesToWrite.map((f) => f.path),
+    selectedSkills: selectedSkills ?? [],
   };
 
   filesToWrite.push({
