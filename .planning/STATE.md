@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 03-04-PLAN.md
-last_updated: "2026-03-11T20:55:05.000Z"
+status: completed
+stopped_at: Completed 03-05-PLAN.md
+last_updated: "2026-03-11T22:00:03.872Z"
 last_activity: 2026-03-11 -- Completed 03-04-PLAN.md
 progress:
   total_phases: 6
   completed_phases: 3
-  total_plans: 14
-  completed_plans: 14
+  total_plans: 15
+  completed_plans: 15
   percent: 100
 ---
 
@@ -63,6 +63,7 @@ Progress: [██████████] 100%
 | Phase 03 P03 | 5min | 2 tasks | 10 files |
 | Phase 03 P02 | 6min | 2 tasks | 10 files |
 | Phase 03 P04 | 5min | 2 tasks | 11 files |
+| Phase 03 P05 | 2min | 1 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -116,6 +117,8 @@ Recent decisions affecting current work:
 - [Phase 03]: [03-04]: Generic best-practices only generated when no specific techs detected
 - [Phase 03]: [03-04]: Writer selectedSkills parameter is optional last arg for backward compatibility
 - [Phase 03]: [03-04]: Best practices always generated; skill files conditional on selectedSkills
+- [Phase 03]: Pass raw content to mergeMarkedContent; only pre-wrap with markers for fresh writes
+- [Phase 03]: Shared skillFiles map in existingFiles serves both skill files and best-practices files
 
 ### Pending Todos
 
@@ -129,6 +132,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-11T20:55:05.000Z
-Stopped at: Completed 03-04-PLAN.md
+Last session: 2026-03-11T22:00:03.867Z
+Stopped at: Completed 03-05-PLAN.md
 Resume file: None
