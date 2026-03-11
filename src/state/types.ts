@@ -13,6 +13,8 @@ export interface PersistedState {
     userOverrides: { allow: string[]; remove: string[] };
   };
   generatedFiles?: string[];
+  trustLevel?: 'interactive' | 'auto';
+  selectedSkills?: string[];
 }
 
 export const STATE_FILE = '.claude/skilltrees-state.json';
