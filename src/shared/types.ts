@@ -26,6 +26,16 @@ export interface ScanWarning {
   message: string;
 }
 
+export type SkillName =
+  | 'fix-bug'
+  | 'add-feature'
+  | 'add-integration'
+  | 'create-pr'
+  | 'review-pr'
+  | 'document-changes'
+  | 'spec'
+  | 'health';
+
 export interface PartialPattern {
   name: string;
   description: string;
