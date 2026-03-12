@@ -72,14 +72,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Agent Generation
 
-- [ ] **AGNT-01**: Tool generates principal engineer agent config (implementation, architecture decisions, code quality)
+- [x] **AGNT-01**: Tool generates principal engineer agent config (implementation, architecture decisions, code quality)
 - [ ] **AGNT-02**: Tool generates tester agent config (test writing, coverage analysis, test strategy)
 - [ ] **AGNT-03**: Tool generates QA agent config (acceptance testing, edge case validation, regression checking)
-- [ ] **AGNT-04**: Tool generates security agent config (OWASP code review, dependency audit, secrets detection, infrastructure checks)
+- [x] **AGNT-04**: Tool generates security agent config (OWASP code review, dependency audit, secrets detection, infrastructure checks)
 - [ ] **AGNT-05**: Tool generates TPM agent config (ticket management, priority assessment, scope tracking, Jira integration)
 - [ ] **AGNT-06**: Tool generates customer support agent config (issue triage, reproduction, user communication)
-- [ ] **AGNT-07**: Tool generates PR reviewer agent config (code review, convention checking, CR feedback response)
-- [ ] **AGNT-08**: Tool generates adversarial review agent config (dedicated "find the flaw" reviewer, separate from implementation)
+- [x] **AGNT-07**: Tool generates PR reviewer agent config (code review, convention checking, CR feedback response)
+- [x] **AGNT-08**: Tool generates adversarial review agent config (dedicated "find the flaw" reviewer, separate from implementation)
 - [x] **AGNT-09**: All agent configs are project-specific (reference actual dependencies, test framework, Jira project, conventions)
 - [x] **AGNT-10**: Agent configs define explicit hierarchy and shared ground truth to prevent conflicts between agents
 - [x] **AGNT-11**: Each agent config specifies which model profile tier to use (quality/balanced/budget)
@@ -120,7 +120,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Methodology & Workflow
 
 - [x] **METH-01**: Spec crystallization: /spec skill writes behavioral spec before any feature implementation begins
-- [ ] **METH-02**: Adversarial review: dedicated agent reviews with "find the flaw" mindset after implementation
+- [x] **METH-02**: Adversarial review: dedicated agent reviews with "find the flaw" mindset after implementation
 - [x] **METH-03**: Convergence criteria: "done" defined as "no reviewer can find meaningful issues" not "tasks completed"
 - [x] **METH-04**: Feedback integration: reviewer findings route to correct phase (spec flaw returns to spec, test gap to tests, code bug to implementation)
 - [x] **METH-05**: Structural strategy enforcement: SOLID, clean code, DRY, separation of concerns checked during review
@@ -236,18 +236,18 @@ Requirements for initial release. Each maps to roadmap phases.
 | METH-05 | Phase 3 | Complete |
 | METH-06 | Phase 3 | Complete |
 | METH-07 | Phase 3 | Complete |
-| AGNT-01 | Phase 4 | Pending |
+| AGNT-01 | Phase 4 | Complete |
 | AGNT-02 | Phase 4 | Pending |
 | AGNT-03 | Phase 4 | Pending |
-| AGNT-04 | Phase 4 | Pending |
+| AGNT-04 | Phase 4 | Complete |
 | AGNT-05 | Phase 4 | Pending |
 | AGNT-06 | Phase 4 | Pending |
-| AGNT-07 | Phase 4 | Pending |
-| AGNT-08 | Phase 4 | Pending |
+| AGNT-07 | Phase 4 | Complete |
+| AGNT-08 | Phase 4 | Complete |
 | AGNT-09 | Phase 4 | Complete |
 | AGNT-10 | Phase 4 | Complete |
 | AGNT-11 | Phase 4 | Complete |
-| METH-02 | Phase 4 | Pending |
+| METH-02 | Phase 4 | Complete |
 | METH-03 | Phase 4 | Complete |
 | METH-04 | Phase 4 | Complete |
 | OPS-03 | Phase 4 | Complete |
