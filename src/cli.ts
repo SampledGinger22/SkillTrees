@@ -96,7 +96,7 @@ program
 
       // --- Phase 2: Re-run detection (UX-04) ---
       const existingState = await loadState(repoRoot);
-      let existingFiles: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string> } | undefined;
+      let existingFiles: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string> } | undefined;
 
       // Check for existing config files
       let existingClaudeMd: string | undefined;
@@ -151,10 +151,19 @@ program
               }
             }
           }
+          const agentFileMap: Record<string, string> = {};
+          if (existingState?.generatedAgents) {
+            for (const fp of existingState.generatedAgents) {
+              try {
+                agentFileMap[fp] = await readFile(join(repoRoot, fp), 'utf-8');
+              } catch { /* file may not exist yet */ }
+            }
+          }
           existingFiles = {
             claudeMd: existingClaudeMd,
             settingsJson: existingSettingsJson,
             skillFiles: Object.keys(skillFileMap).length > 0 ? skillFileMap : undefined,
+            agentFiles: Object.keys(agentFileMap).length > 0 ? agentFileMap : undefined,
           };
         }
         // If 'fresh', existingFiles stays undefined (no merge)

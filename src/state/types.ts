@@ -13,6 +13,7 @@ export interface PersistedState {
     userOverrides: { allow: string[]; remove: string[] };
   };
   generatedFiles?: string[];
+  generatedAgents?: string[];
   trustLevel?: 'interactive' | 'auto';
   selectedSkills?: string[];
 }

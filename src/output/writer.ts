@@ -16,6 +16,7 @@ import { generateOnboardingSummary } from './generators/onboarding.js';
 import { mergeMarkedContent, MARKER_START, MARKER_END } from './merge.js';
 import { generateSelectedSkills } from './generators/skills/index.js';
 import { generateBestPractices } from './generators/best-practices/index.js';
+import { generateAllAgents } from './generators/agents/index.js';
 
 export interface FilePreview {
   path: string;
@@ -43,7 +44,7 @@ export async function writeOutputFiles(
   permissionOverrides: { trustLevel: TrustLevel; allow: string[]; remove: string[] },
   repoRoot: string,
   dryRun: boolean,
-  existingFiles?: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string> },
+  existingFiles?: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string> },
   selectedSkills?: string[],
 ): Promise<WriterResult> {
   const hasAdoptedPatterns = walkthrough.patterns.adoptedPatterns.length > 0;
@@ -164,7 +165,22 @@ export async function writeOutputFiles(
     });
   }
 
-  // 10. State file (always last -- includes generated file list)
+  // 10. Agent files (always generated -- no selection)
+  const agentFiles = generateAllAgents(walkthrough, discussion);
+  for (const af of agentFiles) {
+    const wrapped = `${MARKER_START}\n${af.content}\n${MARKER_END}`;
+    const existingContent = existingFiles?.agentFiles?.[af.path];
+    const finalContent = existingContent
+      ? mergeMarkedContent(existingContent, af.content)
+      : wrapped;
+    filesToWrite.push({
+      path: af.path,
+      content: finalContent,
+      description: af.description,
+    });
+  }
+
+  // 11. State file (always last -- includes generated file list)
   const state: PersistedState = {
     version: '1.0.0',
     timestamp: new Date().toISOString(),
@@ -186,6 +202,7 @@ export async function writeOutputFiles(
       userOverrides: { allow: permissionOverrides.allow, remove: permissionOverrides.remove },
     },
     generatedFiles: filesToWrite.map((f) => f.path),
+    generatedAgents: agentFiles.map((f) => f.path),
     selectedSkills: selectedSkills ?? [],
   };
 
