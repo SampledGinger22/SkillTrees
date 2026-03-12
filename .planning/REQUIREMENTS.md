@@ -73,11 +73,11 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Agent Generation
 
 - [x] **AGNT-01**: Tool generates principal engineer agent config (implementation, architecture decisions, code quality)
-- [ ] **AGNT-02**: Tool generates tester agent config (test writing, coverage analysis, test strategy)
-- [ ] **AGNT-03**: Tool generates QA agent config (acceptance testing, edge case validation, regression checking)
+- [x] **AGNT-02**: Tool generates tester agent config (test writing, coverage analysis, test strategy)
+- [x] **AGNT-03**: Tool generates QA agent config (acceptance testing, edge case validation, regression checking)
 - [x] **AGNT-04**: Tool generates security agent config (OWASP code review, dependency audit, secrets detection, infrastructure checks)
-- [ ] **AGNT-05**: Tool generates TPM agent config (ticket management, priority assessment, scope tracking, Jira integration)
-- [ ] **AGNT-06**: Tool generates customer support agent config (issue triage, reproduction, user communication)
+- [x] **AGNT-05**: Tool generates TPM agent config (ticket management, priority assessment, scope tracking, Jira integration)
+- [x] **AGNT-06**: Tool generates customer support agent config (issue triage, reproduction, user communication)
 - [x] **AGNT-07**: Tool generates PR reviewer agent config (code review, convention checking, CR feedback response)
 - [x] **AGNT-08**: Tool generates adversarial review agent config (dedicated "find the flaw" reviewer, separate from implementation)
 - [x] **AGNT-09**: All agent configs are project-specific (reference actual dependencies, test framework, Jira project, conventions)
@@ -237,11 +237,11 @@ Requirements for initial release. Each maps to roadmap phases.
 | METH-06 | Phase 3 | Complete |
 | METH-07 | Phase 3 | Complete |
 | AGNT-01 | Phase 4 | Complete |
-| AGNT-02 | Phase 4 | Pending |
-| AGNT-03 | Phase 4 | Pending |
+| AGNT-02 | Phase 4 | Complete |
+| AGNT-03 | Phase 4 | Complete |
 | AGNT-04 | Phase 4 | Complete |
-| AGNT-05 | Phase 4 | Pending |
-| AGNT-06 | Phase 4 | Pending |
+| AGNT-05 | Phase 4 | Complete |
+| AGNT-06 | Phase 4 | Complete |
 | AGNT-07 | Phase 4 | Complete |
 | AGNT-08 | Phase 4 | Complete |
 | AGNT-09 | Phase 4 | Complete |
