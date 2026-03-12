@@ -90,12 +90,13 @@ Plans:
   3. Adversarial review agent operates with a dedicated "find the flaw" mindset and routes findings to the correct phase (spec, test, or implementation)
   4. Each agent config specifies a model profile tier (quality/balanced/budget) and convergence criteria where "done" means no reviewer finds meaningful issues
   5. All agent artifacts include frontmatter metadata for machine-parseable tracking
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
-- [ ] 04-03: TBD
+- [ ] 04-01-PLAN.md — Shared agent types (AgentName, ModelTier, ReviewSettings), AgentDefinition builder, tool allowlists, domain authority helper, review settings generator
+- [ ] 04-02-PLAN.md — Quality-tier agent generators: principal engineer, security analyst, PR reviewer, adversarial reviewer
+- [ ] 04-03-PLAN.md — Balanced and budget-tier agent generators: tester, QA, TPM, customer support
+- [ ] 04-04-PLAN.md — Agent registry (generateAllAgents), GUIDE.md, writer pipeline integration, state extension, CLI wiring
 
 ### Phase 5: Deep Analysis & Auto-Refresh
 **Goal**: User gets rich analysis maps (schema, workflows, dependencies, purity) that auto-refresh via hooks, plus operational tooling for session continuity, decision tracking, atomic commits, and CLI state management
@@ -140,6 +141,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. CLI Foundation & Stack Detection | 5/5 | Complete   | 2026-03-06 |
 | 2. Context Gathering & Config Generation | 5/5 | Complete   | 2026-03-11 |
 | 3. Skill Generation | 4/5 | Gap closure   | 2026-03-11 |
-| 4. Agent Generation | 0/3 | Not started | - |
+| 4. Agent Generation | 0/4 | Not started | - |
 | 5. Deep Analysis & Auto-Refresh | 0/3 | Not started | - |
 | 6. Integrations & MCP | 0/3 | Not started | - |
