@@ -43,3 +43,23 @@ export interface PartialPattern {
   adherentFiles: string[];
   nonAdherentFiles: string[];
 }
+
+export type AgentName =
+  | 'engineer'
+  | 'tester'
+  | 'qa'
+  | 'security'
+  | 'tpm'
+  | 'support'
+  | 'pr-reviewer'
+  | 'adversarial';
+
+export type ModelTier = 'quality' | 'balanced' | 'budget';
+
+export interface ReviewSettings {
+  convergenceSeverity: 'critical' | 'high' | 'medium' | 'low';
+  maxInternalRounds: number;
+  maxExternalRounds: number;
+  autoRouteFindings: boolean;
+  findingCategories: string[];
+}
