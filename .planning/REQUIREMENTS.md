@@ -80,9 +80,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **AGNT-06**: Tool generates customer support agent config (issue triage, reproduction, user communication)
 - [ ] **AGNT-07**: Tool generates PR reviewer agent config (code review, convention checking, CR feedback response)
 - [ ] **AGNT-08**: Tool generates adversarial review agent config (dedicated "find the flaw" reviewer, separate from implementation)
-- [ ] **AGNT-09**: All agent configs are project-specific (reference actual dependencies, test framework, Jira project, conventions)
-- [ ] **AGNT-10**: Agent configs define explicit hierarchy and shared ground truth to prevent conflicts between agents
-- [ ] **AGNT-11**: Each agent config specifies which model profile tier to use (quality/balanced/budget)
+- [x] **AGNT-09**: All agent configs are project-specific (reference actual dependencies, test framework, Jira project, conventions)
+- [x] **AGNT-10**: Agent configs define explicit hierarchy and shared ground truth to prevent conflicts between agents
+- [x] **AGNT-11**: Each agent config specifies which model profile tier to use (quality/balanced/budget)
 
 ### Permissions & Safety
 
@@ -121,8 +121,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **METH-01**: Spec crystallization: /spec skill writes behavioral spec before any feature implementation begins
 - [ ] **METH-02**: Adversarial review: dedicated agent reviews with "find the flaw" mindset after implementation
-- [ ] **METH-03**: Convergence criteria: "done" defined as "no reviewer can find meaningful issues" not "tasks completed"
-- [ ] **METH-04**: Feedback integration: reviewer findings route to correct phase (spec flaw returns to spec, test gap to tests, code bug to implementation)
+- [x] **METH-03**: Convergence criteria: "done" defined as "no reviewer can find meaningful issues" not "tasks completed"
+- [x] **METH-04**: Feedback integration: reviewer findings route to correct phase (spec flaw returns to spec, test gap to tests, code bug to implementation)
 - [x] **METH-05**: Structural strategy enforcement: SOLID, clean code, DRY, separation of concerns checked during review
 - [x] **METH-06**: Best practices document generated for the detected tech stack
 - [x] **METH-07**: Mutation testing suggestions included in test agent's workflow
@@ -131,7 +131,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **OPS-01**: Wave-based parallel execution runs independent agent tasks simultaneously based on dependency graphs
 - [ ] **OPS-02**: Session pause/resume generates context handoff files for resuming work across sessions
-- [ ] **OPS-03**: Model profile system allows quality/balanced/budget assignment per agent role
+- [x] **OPS-03**: Model profile system allows quality/balanced/budget assignment per agent role
 - [ ] **OPS-04**: Decision journal tracks architectural decisions with rationale (ADR pattern)
 - [ ] **OPS-05**: Atomic git commits per task (each discrete change = one commit for bisect/revert)
 - [ ] **OPS-06**: Central CLI utility for state management, config resolution, scaffolding, and validation
@@ -244,13 +244,13 @@ Requirements for initial release. Each maps to roadmap phases.
 | AGNT-06 | Phase 4 | Pending |
 | AGNT-07 | Phase 4 | Pending |
 | AGNT-08 | Phase 4 | Pending |
-| AGNT-09 | Phase 4 | Pending |
-| AGNT-10 | Phase 4 | Pending |
-| AGNT-11 | Phase 4 | Pending |
+| AGNT-09 | Phase 4 | Complete |
+| AGNT-10 | Phase 4 | Complete |
+| AGNT-11 | Phase 4 | Complete |
 | METH-02 | Phase 4 | Pending |
-| METH-03 | Phase 4 | Pending |
-| METH-04 | Phase 4 | Pending |
-| OPS-03 | Phase 4 | Pending |
+| METH-03 | Phase 4 | Complete |
+| METH-04 | Phase 4 | Complete |
+| OPS-03 | Phase 4 | Complete |
 | DEEP-01 | Phase 5 | Pending |
 | DEEP-02 | Phase 5 | Pending |
 | DEEP-03 | Phase 5 | Pending |
