@@ -1,4 +1,4 @@
-import simpleGit from 'simple-git';
+import { simpleGit } from 'simple-git';
 import type { GeneratedFile } from '../output/generators/skills/shared.js';
 import { ScannerRegistry } from '../scanners/registry.js';
 import { SchemaScanner } from '../scanners/schema/detector.js';
@@ -76,7 +76,7 @@ export async function getAffectedDomains(
 ): Promise<{ changedFiles: string[]; domains: Set<string> }> {
   const git = simpleGit(repoRoot);
   const diff = await git.diffSummary(['HEAD']);
-  const changedFiles = diff.files.map((f) => f.file);
+  const changedFiles = diff.files.map((f: { file: string }) => f.file);
 
   const domains = new Set<string>();
   for (const file of changedFiles) {

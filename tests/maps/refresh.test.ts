@@ -4,7 +4,7 @@ import { getAffectedDomains } from '../../src/maps/refresh.js';
 // Mock simple-git
 vi.mock('simple-git', () => {
   return {
-    default: vi.fn(() => ({
+    simpleGit: vi.fn(() => ({
       diffSummary: vi.fn(async () => ({
         files: [
           { file: 'prisma/schema.prisma' },
