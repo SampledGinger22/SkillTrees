@@ -107,13 +107,14 @@ Plans:
   2. Hooks detect file changes and trigger targeted, incremental map updates (not full re-scans) using diff-based comparison against previous state
   3. Convention drift detection alerts user when new code diverges from established conventions
   4. Tool provides session pause/resume with context handoff files, decision journal (ADR pattern), atomic git commit enforcement, and a central CLI utility for state management
-**Plans**: 4 plans
+**Plans**: 5 plans
 
 Plans:
 - [ ] 05-01-PLAN.md — Deepen scanner types (schema, workflow, dependency, purity) with rich analysis fields and shared map frontmatter builder
 - [ ] 05-02-PLAN.md — Operational tooling generators: decision template (ADR), session continuity, commitlint template
 - [ ] 05-03-PLAN.md — Map generators (4 domains), convention drift detection, refresh orchestration (full + incremental)
 - [ ] 05-04-PLAN.md — CLI commands (status, refresh, journal), writer pipeline integration, state extension, CLAUDE.md session continuity
+- [ ] 05-05-PLAN.md — Skill refresh instructions: add task-start and pre-push map refresh to skill generators
 
 ### Phase 6: Integrations & MCP
 **Goal**: User gets working GitHub, Jira, and CodeRabbit integrations via auto-configured MCP servers, with a background agent that monitors and responds to CodeRabbit feedback
@@ -143,5 +144,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Context Gathering & Config Generation | 5/5 | Complete   | 2026-03-11 |
 | 3. Skill Generation | 4/5 | Gap closure   | 2026-03-11 |
 | 4. Agent Generation | 0/4 | Not started | - |
-| 5. Deep Analysis & Auto-Refresh | 0/4 | Not started | - |
+| 5. Deep Analysis & Auto-Refresh | 0/5 | Not started | - |
 | 6. Integrations & MCP | 0/3 | Not started | - |
