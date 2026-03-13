@@ -16,6 +16,8 @@ export interface PersistedState {
   generatedAgents?: string[];
   trustLevel?: 'interactive' | 'auto';
   selectedSkills?: string[];
+  lastMapRefresh?: string;
+  generatedMaps?: string[];
 }
 
 export const STATE_FILE = '.claude/skilltrees-state.json';

@@ -30,6 +30,9 @@ import { writeOutputFiles } from './output/writer.js';
 import { loadState } from './state/store.js';
 import { inferProjectType } from './output/generators/skills/shared.js';
 import { selectSkills } from './prompts/skill-selection.js';
+import { statusCommand } from './cli/status.js';
+import { refreshCommand } from './cli/refresh.js';
+import { journalCommand } from './cli/journal.js';
 
 const program = new Command();
 
@@ -215,6 +218,57 @@ program
       if (!writerResult.dryRun && writerResult.onboardingSummary) {
         p.log.info(writerResult.onboardingSummary);
       }
+    } catch (error) {
+      if (error instanceof Error) {
+        log.error(error.message);
+      } else {
+        log.error(String(error));
+      }
+      process.exit(1);
+    }
+  });
+
+program
+  .command('status')
+  .description('Show SkillTrees project status')
+  .option('--cwd <path>', 'Working directory', '.')
+  .action(async (options: { cwd: string }) => {
+    try {
+      await statusCommand(resolve(options.cwd));
+    } catch (error) {
+      if (error instanceof Error) {
+        log.error(error.message);
+      } else {
+        log.error(String(error));
+      }
+      process.exit(1);
+    }
+  });
+
+program
+  .command('refresh')
+  .description('Re-run map generation from current working tree')
+  .option('--cwd <path>', 'Working directory', '.')
+  .action(async (options: { cwd: string }) => {
+    try {
+      await refreshCommand(resolve(options.cwd));
+    } catch (error) {
+      if (error instanceof Error) {
+        log.error(error.message);
+      } else {
+        log.error(String(error));
+      }
+      process.exit(1);
+    }
+  });
+
+program
+  .command('journal')
+  .description('Display decision log')
+  .option('--cwd <path>', 'Working directory', '.')
+  .action(async (options: { cwd: string }) => {
+    try {
+      await journalCommand(resolve(options.cwd));
     } catch (error) {
       if (error instanceof Error) {
         log.error(error.message);
