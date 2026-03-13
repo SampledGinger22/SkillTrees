@@ -79,6 +79,7 @@ export function generateCreatePrSkill(
         name: 'Submit',
         goal: 'Push branch and create the pull request',
         instructions: [
+          'Run `skilltrees refresh` to update analysis maps with your branch changes before pushing',
           'Push branch to remote',
           'Create PR targeting the correct base branch',
           'Assign reviewers if configured in project settings',
@@ -95,7 +96,10 @@ export function generateCreatePrSkill(
     projectType: inferProjectType(walkthrough),
     stack: buildStackArray(walkthrough),
     requires: ['git-conventions'],
-    knowledgeValidation: ['.claude/docs/conventions/'],
+    knowledgeValidation: [
+      '.claude/docs/conventions/',
+      '.claude/maps/ — if maps are missing or stale, run `skilltrees refresh` first',
+    ],
   };
 
   return [

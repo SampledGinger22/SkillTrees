@@ -67,4 +67,39 @@ describe('generateCreatePrSkill', () => {
     const skill = files.find((f) => f.path === 'skills/st-create-pr/SKILL.md')!;
     expect(skill.content).toContain('requires: [git-conventions]');
   });
+
+  it('includes .claude/maps/ refresh instruction in knowledgeValidation', () => {
+    const files = generateCreatePrSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files.find((f) => f.path === 'skills/st-create-pr/SKILL.md')!;
+    expect(skill.content).toContain('.claude/maps/');
+    expect(skill.content).toContain('skilltrees refresh');
+  });
+
+  it('Submit phase includes pre-push skilltrees refresh instruction', () => {
+    const files = generateCreatePrSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files.find((f) => f.path === 'skills/st-create-pr/SKILL.md')!;
+    // The refresh instruction should appear in the Submit phase
+    const submitIdx = skill.content.indexOf('## Phase: Submit');
+    const submitSection = skill.content.slice(submitIdx);
+    expect(submitSection).toContain('skilltrees refresh');
+  });
+
+  it('pre-push refresh appears before Push branch to remote instruction in Submit phase', () => {
+    const files = generateCreatePrSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files.find((f) => f.path === 'skills/st-create-pr/SKILL.md')!;
+    const submitIdx = skill.content.indexOf('## Phase: Submit');
+    const submitSection = skill.content.slice(submitIdx);
+    const refreshPos = submitSection.indexOf('skilltrees refresh');
+    const pushPos = submitSection.indexOf('Push branch to remote');
+    expect(refreshPos).toBeGreaterThan(-1);
+    expect(pushPos).toBeGreaterThan(-1);
+    expect(refreshPos).toBeLessThan(pushPos);
+  });
+
+  it('gate count remains 1 and phase count remains 4', () => {
+    const files = generateCreatePrSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files.find((f) => f.path === 'skills/st-create-pr/SKILL.md')!;
+    expect(skill.content).toContain('gate-count: 1');
+    expect(skill.content).toContain('phase-count: 4');
+  });
 });
