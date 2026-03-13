@@ -94,11 +94,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Deep Analysis
 
-- [ ] **DEEP-01**: Database schema maps include table definitions, column types, relationships (FK/joins), indexes, and constraints
-- [ ] **DEEP-02**: Workflow maps trace full request lifecycle (HTTP route to handler to service to DB call to response)
-- [ ] **DEEP-03**: Dependency impact maps show for any function/file: direct callers, transitive consumers, test coverage
-- [ ] **DEEP-04**: Purity boundary maps classify modules as pure (safe to refactor) or effectful (side effects, external I/O)
-- [ ] **DEEP-05**: All maps include freshness timestamps for staleness detection
+- [x] **DEEP-01**: Database schema maps include table definitions, column types, relationships (FK/joins), indexes, and constraints
+- [x] **DEEP-02**: Workflow maps trace full request lifecycle (HTTP route to handler to service to DB call to response)
+- [x] **DEEP-03**: Dependency impact maps show for any function/file: direct callers, transitive consumers, test coverage
+- [x] **DEEP-04**: Purity boundary maps classify modules as pure (safe to refactor) or effectful (side effects, external I/O)
+- [x] **DEEP-05**: All maps include freshness timestamps for staleness detection
 
 ### Integrations
 
@@ -251,11 +251,11 @@ Requirements for initial release. Each maps to roadmap phases.
 | METH-03 | Phase 4 | Complete |
 | METH-04 | Phase 4 | Complete |
 | OPS-03 | Phase 4 | Complete |
-| DEEP-01 | Phase 5 | Pending |
-| DEEP-02 | Phase 5 | Pending |
-| DEEP-03 | Phase 5 | Pending |
-| DEEP-04 | Phase 5 | Pending |
-| DEEP-05 | Phase 5 | Pending |
+| DEEP-01 | Phase 5 | Complete |
+| DEEP-02 | Phase 5 | Complete |
+| DEEP-03 | Phase 5 | Complete |
+| DEEP-04 | Phase 5 | Complete |
+| DEEP-05 | Phase 5 | Complete |
 | HOOK-01 | Phase 5 | Pending |
 | HOOK-02 | Phase 5 | Pending |
 | HOOK-03 | Phase 5 | Pending |
