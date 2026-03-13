@@ -17,6 +17,11 @@ import { mergeMarkedContent, MARKER_START, MARKER_END } from './merge.js';
 import { generateSelectedSkills } from './generators/skills/index.js';
 import { generateBestPractices } from './generators/best-practices/index.js';
 import { generateAllAgents } from './generators/agents/index.js';
+import { generateAllMaps } from '../maps/generator.js';
+import { generateDecisionTemplate } from './generators/decision-template.js';
+import { generateCommitlintTemplate } from './generators/commitlint-template.js';
+import type { PipelineResult } from '../pipeline/context.js';
+import { readFile } from 'node:fs/promises';
 
 export interface FilePreview {
   path: string;
@@ -46,6 +51,7 @@ export async function writeOutputFiles(
   dryRun: boolean,
   existingFiles?: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string> },
   selectedSkills?: string[],
+  pipelineResults?: PipelineResult[],
 ): Promise<WriterResult> {
   const hasAdoptedPatterns = walkthrough.patterns.adoptedPatterns.length > 0;
 
@@ -180,7 +186,59 @@ export async function writeOutputFiles(
     });
   }
 
-  // 11. State file (always last -- includes generated file list)
+  // 11. Map files (gitignored, written to .claude/maps/)
+  let mapFiles: { path: string; content: string; description: string }[] = [];
+  if (pipelineResults) {
+    mapFiles = generateAllMaps(
+      pipelineResults,
+      'skilltrees scan',
+      walkthrough.patterns.adoptedPatterns.map((p) => p.name),
+    );
+    for (const mf of mapFiles) {
+      filesToWrite.push(mf);
+    }
+  }
+
+  // 12. Decision template
+  const decisionTemplate = generateDecisionTemplate();
+  filesToWrite.push({
+    path: decisionTemplate.path,
+    content: decisionTemplate.content,
+    description: decisionTemplate.description,
+  });
+
+  // 13. Commitlint template (conditional on compliance frameworks)
+  const commitlintFiles = generateCommitlintTemplate(discussion.compliance.frameworks);
+  for (const cf of commitlintFiles) {
+    filesToWrite.push({
+      path: cf.path,
+      content: cf.content,
+      description: cf.description,
+    });
+  }
+
+  // 14. Update .gitignore for .claude/maps/
+  try {
+    const gitignorePath = join(repoRoot, '.gitignore');
+    let gitignoreContent = '';
+    try {
+      gitignoreContent = await readFile(gitignorePath, 'utf-8');
+    } catch {
+      // No existing .gitignore
+    }
+    if (!gitignoreContent.includes('.claude/maps/')) {
+      const appendContent = '\n# SkillTrees generated maps (local only)\n.claude/maps/\n';
+      filesToWrite.push({
+        path: '.gitignore',
+        content: gitignoreContent + appendContent,
+        description: '.gitignore updated for .claude/maps/',
+      });
+    }
+  } catch {
+    // Unable to read .gitignore, skip
+  }
+
+  // 15. State file (always last -- includes generated file list)
   const state: PersistedState = {
     version: '1.0.0',
     timestamp: new Date().toISOString(),
@@ -204,6 +262,10 @@ export async function writeOutputFiles(
     generatedFiles: filesToWrite.map((f) => f.path),
     generatedAgents: agentFiles.map((f) => f.path),
     selectedSkills: selectedSkills ?? [],
+    ...(mapFiles.length > 0 && {
+      lastMapRefresh: new Date().toISOString(),
+      generatedMaps: mapFiles.map((f) => f.path),
+    }),
   };
 
   filesToWrite.push({

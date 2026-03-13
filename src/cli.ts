@@ -204,6 +204,7 @@ program
         options.dryRun,
         existingFiles,
         selectedSkills,
+        result.results,
       );
 
       if (writerResult.dryRun) {

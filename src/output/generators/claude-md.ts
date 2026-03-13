@@ -8,6 +8,7 @@
 import type { WalkthroughResult } from '../../prompts/walkthrough.js';
 import type { DiscussionResult } from '../../prompts/discussion/types.js';
 import { MARKER_START, MARKER_END } from '../merge.js';
+import { generateSessionContinuitySection } from './session-continuity.js';
 
 interface SectionBudget {
   name: string;
@@ -270,6 +271,16 @@ export function generateClaudeMd(
           }
         }
         return lines;
+      },
+    },
+
+    // 9. Session Continuity
+    {
+      name: 'session-continuity',
+      maxLines: 12,
+      generate: () => {
+        const section = generateSessionContinuitySection();
+        return ['', ...section.split('\n')];
       },
     },
   ];
