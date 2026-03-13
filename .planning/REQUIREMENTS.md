@@ -134,7 +134,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **OPS-03**: Model profile system allows quality/balanced/budget assignment per agent role
 - [x] **OPS-04**: Decision journal tracks architectural decisions with rationale (ADR pattern)
 - [x] **OPS-05**: Atomic git commits per task (each discrete change = one commit for bisect/revert)
-- [ ] **OPS-06**: Central CLI utility for state management, config resolution, scaffolding, and validation
+- [x] **OPS-06**: Central CLI utility for state management, config resolution, scaffolding, and validation
 
 ### UX & Distribution
 
@@ -263,7 +263,7 @@ Requirements for initial release. Each maps to roadmap phases.
 | OPS-02 | Phase 5 | Complete |
 | OPS-04 | Phase 5 | Complete |
 | OPS-05 | Phase 5 | Complete |
-| OPS-06 | Phase 5 | Pending |
+| OPS-06 | Phase 5 | Complete |
 | INTG-01 | Phase 6 | Pending |
 | INTG-02 | Phase 6 | Pending |
 | INTG-03 | Phase 6 | Pending |
