@@ -117,21 +117,23 @@ Plans:
 - [ ] 05-05-PLAN.md — Skill refresh instructions: add task-start and pre-push map refresh to skill generators
 
 ### Phase 6: Integrations & MCP
-**Goal**: User gets working GitHub, Jira, and CodeRabbit integrations via auto-configured MCP servers, with a background agent that monitors and responds to CodeRabbit feedback
+**Goal**: User gets working Git platform, ticketing, and review tool integrations via auto-configured MCP servers, with a platform-agnostic PR feedback agent that monitors and responds to any reviewer comments, plus instruction-driven wave-based parallelism
 **Depends on**: Phase 5
 **Requirements**: INTG-01, INTG-02, INTG-03, INTG-04, INTG-05, INTG-06, INTG-07, MCP-01, MCP-02, MCP-03, MCP-04, MCP-05, OPS-01
 **Success Criteria** (what must be TRUE):
   1. Tool detects which MCP servers would be useful (GitHub from remote, Jira from ticket references, etc.), suggests additional ones based on project type, and walks user through connecting each with auth tokens and project IDs
-  2. Tool generates working MCP server configs in .claude/settings.json and tests each connection before proceeding
+  2. Tool generates working MCP server configs in .mcp.json and tests each connection before proceeding
   3. Tool generates skills that use Jira MCP to read/update tickets and GitHub MCP to create branches, open PRs, and respond to reviews
-  4. Tool deploys a background CodeRabbit monitoring agent (hooks + polling) with circuit breaker, max retries, timeout, and exponential backoff that auto-addresses CR feedback
+  4. Tool deploys a background PR feedback monitoring agent (hooks + polling) with circuit breaker, max retries, timeout, and exponential backoff that auto-addresses any reviewer feedback
   5. Wave-based parallel execution runs independent agent tasks simultaneously based on dependency graphs
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
-- [ ] 06-03: TBD
+- [ ] 06-01-PLAN.md — Integration types, MCP server auto-detection, curated server list
+- [ ] 06-02-PLAN.md — Integration discussion category, .mcp.json generator, connection testing
+- [ ] 06-03-PLAN.md — PR feedback monitoring agent, Claude Code hook config for git push trigger
+- [ ] 06-04-PLAN.md — Extend skill and agent generators with conditional MCP tool references
+- [ ] 06-05-PLAN.md — Wave parallelism docs, writer pipeline integration, CLI wiring, state extension
 
 ## Progress
 
@@ -145,4 +147,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 3. Skill Generation | 4/5 | Gap closure   | 2026-03-11 |
 | 4. Agent Generation | 0/4 | Not started | - |
 | 5. Deep Analysis & Auto-Refresh | 4/5 | In Progress|  |
-| 6. Integrations & MCP | 0/3 | Not started | - |
+| 6. Integrations & MCP | 0/5 | Not started | - |
