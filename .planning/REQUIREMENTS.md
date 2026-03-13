@@ -130,10 +130,10 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Operations
 
 - [ ] **OPS-01**: Wave-based parallel execution runs independent agent tasks simultaneously based on dependency graphs
-- [ ] **OPS-02**: Session pause/resume generates context handoff files for resuming work across sessions
+- [x] **OPS-02**: Session pause/resume generates context handoff files for resuming work across sessions
 - [x] **OPS-03**: Model profile system allows quality/balanced/budget assignment per agent role
-- [ ] **OPS-04**: Decision journal tracks architectural decisions with rationale (ADR pattern)
-- [ ] **OPS-05**: Atomic git commits per task (each discrete change = one commit for bisect/revert)
+- [x] **OPS-04**: Decision journal tracks architectural decisions with rationale (ADR pattern)
+- [x] **OPS-05**: Atomic git commits per task (each discrete change = one commit for bisect/revert)
 - [ ] **OPS-06**: Central CLI utility for state management, config resolution, scaffolding, and validation
 
 ### UX & Distribution
@@ -260,9 +260,9 @@ Requirements for initial release. Each maps to roadmap phases.
 | HOOK-02 | Phase 5 | Pending |
 | HOOK-03 | Phase 5 | Pending |
 | HOOK-04 | Phase 5 | Pending |
-| OPS-02 | Phase 5 | Pending |
-| OPS-04 | Phase 5 | Pending |
-| OPS-05 | Phase 5 | Pending |
+| OPS-02 | Phase 5 | Complete |
+| OPS-04 | Phase 5 | Complete |
+| OPS-05 | Phase 5 | Complete |
 | OPS-06 | Phase 5 | Pending |
 | INTG-01 | Phase 6 | Pending |
 | INTG-02 | Phase 6 | Pending |
