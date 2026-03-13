@@ -134,6 +134,7 @@ export function generateFixBugSkill(
     knowledgeValidation: [
       '.claude/docs/architecture/',
       '.claude/docs/conventions/code-style.md',
+      '.claude/maps/ — if maps are missing or stale, run `skilltrees refresh` first',
     ],
   };
 

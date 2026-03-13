@@ -73,4 +73,19 @@ describe('generateAddIntegrationSkill', () => {
     expect(skill).toContain('request');
     expect(skill).toContain('response');
   });
+
+  it('includes .claude/maps/ refresh instruction in knowledgeValidation', () => {
+    const files = generateAddIntegrationSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files[0].content;
+    expect(skill).toContain('.claude/maps/');
+    expect(skill).toContain('skilltrees refresh');
+  });
+
+  it('.claude/maps/ item appears after existing knowledgeValidation items', () => {
+    const files = generateAddIntegrationSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files[0].content;
+    const conventionsPos = skill.indexOf('.claude/docs/conventions/');
+    const mapsPos = skill.indexOf('.claude/maps/');
+    expect(mapsPos).toBeGreaterThan(conventionsPos);
+  });
 });

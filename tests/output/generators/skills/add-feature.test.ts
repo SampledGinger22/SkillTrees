@@ -103,4 +103,19 @@ describe('generateAddFeatureSkill', () => {
     expect(skill.toLowerCase()).toContain('output');
     expect(skill.toLowerCase()).toContain('edge case');
   });
+
+  it('includes .claude/maps/ refresh instruction in knowledgeValidation', () => {
+    const files = generateAddFeatureSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files[0].content;
+    expect(skill).toContain('.claude/maps/');
+    expect(skill).toContain('skilltrees refresh');
+  });
+
+  it('.claude/maps/ item appears after existing knowledgeValidation items', () => {
+    const files = generateAddFeatureSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files[0].content;
+    const bestPracticesPos = skill.indexOf('.claude/docs/best-practices/');
+    const mapsPos = skill.indexOf('.claude/maps/');
+    expect(mapsPos).toBeGreaterThan(bestPracticesPos);
+  });
 });

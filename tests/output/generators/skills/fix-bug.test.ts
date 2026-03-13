@@ -135,4 +135,19 @@ describe('generateFixBugSkill', () => {
     expect(skill).toContain('.claude/docs/architecture/');
     expect(skill).toContain('.claude/docs/conventions/code-style.md');
   });
+
+  it('includes .claude/maps/ refresh instruction in knowledgeValidation', () => {
+    const files = generateFixBugSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files[0].content;
+    expect(skill).toContain('.claude/maps/');
+    expect(skill).toContain('skilltrees refresh');
+  });
+
+  it('.claude/maps/ item appears after existing knowledgeValidation items', () => {
+    const files = generateFixBugSkill(makeWalkthrough(), makeDiscussion());
+    const skill = files[0].content;
+    const architecturePos = skill.indexOf('.claude/docs/architecture/');
+    const mapsPos = skill.indexOf('.claude/maps/');
+    expect(mapsPos).toBeGreaterThan(architecturePos);
+  });
 });

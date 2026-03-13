@@ -103,6 +103,7 @@ export function generateSpecSkill(
     requires: ['stack', 'discussion.workflow'],
     knowledgeValidation: [
       '.claude/docs/architecture/',
+      '.claude/maps/ — if maps are missing or stale, run `skilltrees refresh` first',
     ],
   };
 

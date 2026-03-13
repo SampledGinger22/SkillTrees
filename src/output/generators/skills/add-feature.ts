@@ -138,6 +138,7 @@ export function generateAddFeatureSkill(
     knowledgeValidation: [
       '.claude/docs/architecture/',
       '.claude/docs/best-practices/',
+      '.claude/maps/ — if maps are missing or stale, run `skilltrees refresh` first',
     ],
   };
 

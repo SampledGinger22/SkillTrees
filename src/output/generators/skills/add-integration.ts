@@ -129,6 +129,7 @@ export function generateAddIntegrationSkill(
     knowledgeValidation: [
       '.claude/docs/architecture/',
       '.claude/docs/conventions/',
+      '.claude/maps/ — if maps are missing or stale, run `skilltrees refresh` first',
     ],
   };
 
