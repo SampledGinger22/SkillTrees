@@ -3,10 +3,44 @@ import type { Scanner, ScanResult } from '../types.js';
 import type { ScanContext } from '../../pipeline/context.js';
 import { discoverFiles, readFileContent, fileExists } from '../../shared/fs.js';
 
+export interface SchemaField {
+  name: string;
+  type: string;
+  columnType?: string;
+  nullable?: boolean;
+  defaultValue?: string;
+  unique?: boolean;
+}
+
+export interface SchemaIndex {
+  columns: string[];
+  unique: boolean;
+  name?: string;
+}
+
+export interface SchemaConstraint {
+  type: string;
+  columns: string[];
+  expression?: string;
+}
+
+export interface SchemaValidator {
+  field: string;
+  rule: string;
+}
+
 export interface SchemaModel {
   name: string;
-  fields: Array<{ name: string; type: string }>;
-  relationships: Array<{ target: string; type: 'one-to-one' | 'one-to-many' | 'many-to-many' }>;
+  fields: SchemaField[];
+  relationships: Array<{
+    target: string;
+    type: 'one-to-one' | 'one-to-many' | 'many-to-many';
+    cascadeDelete?: string;
+    cascadeUpdate?: string;
+  }>;
+  indexes?: SchemaIndex[];
+  constraints?: SchemaConstraint[];
+  validators?: SchemaValidator[];
 }
 
 export interface SchemaResult {
@@ -25,26 +59,83 @@ function parsePrismaSchema(content: string): SchemaModel[] {
   while ((match = modelRegex.exec(content)) !== null) {
     const modelName = match[1];
     const body = match[2];
-    const fields: Array<{ name: string; type: string }> = [];
-    const relationships: Array<{ target: string; type: 'one-to-one' | 'one-to-many' | 'many-to-many' }> = [];
+    const fields: SchemaField[] = [];
+    const relationships: SchemaModel['relationships'] = [];
+    const indexes: SchemaIndex[] = [];
 
     const lines = body.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//'));
 
     for (const line of lines) {
-      const fieldMatch = line.match(/^(\w+)\s+(\w+)(\[\])?\s*/);
+      // Parse @@index and @@unique directives
+      const indexMatch = line.match(/@@(index|unique)\(\[([^\]]+)\]/);
+      if (indexMatch) {
+        const cols = indexMatch[2].split(',').map((c) => c.trim());
+        indexes.push({ columns: cols, unique: indexMatch[1] === 'unique' });
+        continue;
+      }
+
+      const fieldMatch = line.match(/^(\w+)\s+(\w+)(\?)?\s*(\[\])?\s*/);
       if (!fieldMatch) continue;
 
-      const [, fieldName, fieldType, isArray] = fieldMatch;
+      const [, fieldName, fieldType, isOptional, isArray] = fieldMatch;
 
       // Skip Prisma directives that aren't real fields
       if (fieldName.startsWith('@') || fieldName.startsWith('@@')) continue;
 
-      fields.push({ name: fieldName, type: isArray ? `${fieldType}[]` : fieldType });
+      const field: SchemaField = {
+        name: fieldName,
+        type: isArray ? `${fieldType}[]` : fieldType,
+      };
+
+      // Detect nullable (? suffix on type)
+      if (isOptional) {
+        field.nullable = true;
+      }
+
+      // Detect @unique
+      if (line.includes('@unique')) {
+        field.unique = true;
+      }
+
+      // Detect @default(...) - handle nested parens like autoincrement()
+      const defaultIdx = line.indexOf('@default(');
+      let defaultMatch: string | null = null;
+      if (defaultIdx !== -1) {
+        let depth = 0;
+        let start = defaultIdx + '@default('.length;
+        for (let i = start; i < line.length; i++) {
+          if (line[i] === '(') depth++;
+          else if (line[i] === ')') {
+            if (depth === 0) {
+              defaultMatch = line.slice(start, i);
+              break;
+            }
+            depth--;
+          }
+        }
+      }
+      if (defaultMatch !== null) {
+        field.defaultValue = defaultMatch;
+      }
+
+      fields.push(field);
 
       // Check for @relation directive
       if (line.includes('@relation')) {
         const relType = isArray ? 'one-to-many' : 'one-to-one';
-        relationships.push({ target: fieldType, type: relType });
+        const rel: SchemaModel['relationships'][0] = { target: fieldType, type: relType };
+
+        // Detect cascade rules
+        const onDeleteMatch = line.match(/onDelete:\s*(\w+)/);
+        if (onDeleteMatch) {
+          rel.cascadeDelete = onDeleteMatch[1];
+        }
+        const onUpdateMatch = line.match(/onUpdate:\s*(\w+)/);
+        if (onUpdateMatch) {
+          rel.cascadeUpdate = onUpdateMatch[1];
+        }
+
+        relationships.push(rel);
       } else if (isArray) {
         // Array type without explicit @relation is still a relationship
         // Only if the type starts with uppercase (model reference, not scalar)
@@ -54,7 +145,11 @@ function parsePrismaSchema(content: string): SchemaModel[] {
       }
     }
 
-    models.push({ name: modelName, fields, relationships });
+    const model: SchemaModel = { name: modelName, fields, relationships };
+    if (indexes.length > 0) {
+      model.indexes = indexes;
+    }
+    models.push(model);
   }
 
   return models;
@@ -63,13 +158,26 @@ function parsePrismaSchema(content: string): SchemaModel[] {
 /**
  * Parse TypeORM entity files to extract class names and basic fields.
  */
-function parseTypeORMEntity(content: string, fileName: string): SchemaModel | null {
-  const entityMatch = content.match(/@Entity\(\)\s*\n\s*export\s+class\s+(\w+)/);
+function parseTypeORMEntity(content: string, _fileName: string): SchemaModel | null {
+  const entityMatch = content.match(/@Entity\(\)\s*\n/);
   if (!entityMatch) return null;
 
-  const modelName = entityMatch[1];
-  const fields: Array<{ name: string; type: string }> = [];
-  const relationships: Array<{ target: string; type: 'one-to-one' | 'one-to-many' | 'many-to-many' }> = [];
+  // Extract class name after @Entity() and possible decorators
+  const classMatch = content.match(/@Entity\(\)[\s\S]*?export\s+class\s+(\w+)/);
+  if (!classMatch) return null;
+
+  const modelName = classMatch[1];
+  const fields: SchemaField[] = [];
+  const relationships: SchemaModel['relationships'] = [];
+  const indexes: SchemaIndex[] = [];
+
+  // Extract @Index decorators (class-level)
+  const indexRegex = /@Index\(\[([^\]]+)\]\)/g;
+  let idxMatch;
+  while ((idxMatch = indexRegex.exec(content)) !== null) {
+    const cols = idxMatch[1].split(',').map((c) => c.trim().replace(/['"]/g, ''));
+    indexes.push({ columns: cols, unique: false });
+  }
 
   // Extract @Column fields
   const columnRegex = /@(?:Column|PrimaryGeneratedColumn|PrimaryColumn)\([^)]*\)\s*\n?\s*(\w+)\s*:\s*(\w+)/g;
@@ -94,7 +202,11 @@ function parseTypeORMEntity(content: string, fileName: string): SchemaModel | nu
     });
   }
 
-  return { name: modelName, fields, relationships };
+  const model: SchemaModel = { name: modelName, fields, relationships };
+  if (indexes.length > 0) {
+    model.indexes = indexes;
+  }
+  return model;
 }
 
 /**
@@ -111,8 +223,8 @@ function parseDjangoModels(content: string): SchemaModel[] {
     const bodyStart = classMatch.index! + classMatch[0].length;
     const bodyEnd = i + 1 < classStarts.length ? classStarts[i + 1].index! : content.length;
     const body = content.slice(bodyStart, bodyEnd);
-    const fields: Array<{ name: string; type: string }> = [];
-    const relationships: Array<{ target: string; type: 'one-to-one' | 'one-to-many' | 'many-to-many' }> = [];
+    const fields: SchemaField[] = [];
+    const relationships: SchemaModel['relationships'] = [];
 
     const lines = body.split('\n').map((l) => l.trim()).filter((l) => l);
 
@@ -121,7 +233,21 @@ function parseDjangoModels(content: string): SchemaModel[] {
       if (!fieldMatch) continue;
 
       const [, fieldName, fieldType] = fieldMatch;
-      fields.push({ name: fieldName, type: fieldType });
+      const field: SchemaField = { name: fieldName, type: fieldType };
+
+      // Extract kwargs
+      if (/null\s*=\s*True/.test(line)) {
+        field.nullable = true;
+      }
+      if (/unique\s*=\s*True/.test(line)) {
+        field.unique = true;
+      }
+      const defaultKwarg = line.match(/default\s*=\s*([^,)]+)/);
+      if (defaultKwarg) {
+        field.defaultValue = defaultKwarg[1].trim();
+      }
+
+      fields.push(field);
 
       if (fieldType === 'ForeignKey' || fieldType === 'OneToOneField') {
         const targetMatch = line.match(/models\.\w+\((\w+)/);

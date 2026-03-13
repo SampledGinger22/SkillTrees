@@ -8,6 +8,8 @@ export interface DependencyGraphResult {
   highFanIn: Array<{ file: string; importers: number }>;
   highFanOut: Array<{ file: string; imports: number }>;
   potentialCircular: Array<[string, string]>;
+  transitiveConsumers?: Record<string, string[]>;
+  testCoverage?: Record<string, boolean>;
 }
 
 const MAX_FILES = 200;
@@ -154,8 +156,54 @@ export class DependencyGraphScanner implements Scanner<DependencyGraphResult> {
       }
     }
 
+    // Compute transitive consumers (2 levels deep)
+    // For each file, find who imports it (level 1), then who imports those (level 2)
+    const transitiveConsumers: Record<string, string[]> = {};
+    for (const file of sampled) {
+      const directImporters = importedBy.get(file);
+      if (!directImporters || directImporters.size === 0) continue;
+
+      const level2 = new Set<string>();
+      for (const importer of directImporters) {
+        const secondLevel = importedBy.get(importer);
+        if (secondLevel) {
+          for (const s of secondLevel) {
+            if (s !== file && !directImporters.has(s)) {
+              level2.add(s);
+            }
+          }
+        }
+      }
+
+      if (level2.size > 0) {
+        transitiveConsumers[file] = Array.from(level2);
+      }
+    }
+
+    // Compute test coverage using basename matching
+    const testCoverage: Record<string, boolean> = {};
+    const testFileBasenames = new Set<string>();
+
+    for (const file of sampled) {
+      if (/\.(test|spec)\.\w+$/.test(file) || file.includes('__tests__/')) {
+        // Extract the base name the test covers
+        const basename = file
+          .replace(/.*[/\\]/, '') // get filename
+          .replace(/\.(test|spec)\./, '.'); // remove .test. or .spec.
+        testFileBasenames.add(basename.replace(/\.\w+$/, '')); // remove extension
+      }
+    }
+
+    for (const file of sampled) {
+      // Skip test files themselves
+      if (/\.(test|spec)\.\w+$/.test(file) || file.includes('__tests__/')) continue;
+
+      const basename = file.replace(/.*[/\\]/, '').replace(/\.\w+$/, '');
+      testCoverage[file] = testFileBasenames.has(basename);
+    }
+
     return {
-      data: { graph, highFanIn, highFanOut, potentialCircular },
+      data: { graph, highFanIn, highFanOut, potentialCircular, transitiveConsumers, testCoverage },
       confidence: 'MEDIUM',
       warnings: [],
       errors: [],

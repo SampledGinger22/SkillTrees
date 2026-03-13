@@ -8,6 +8,10 @@ export interface RouteInfo {
   path: string;
   handler: string;
   file: string;
+  middleware?: string[];
+  hasAuth?: boolean;
+  hasValidation?: boolean;
+  errorHandler?: string;
 }
 
 export interface WorkflowResult {
@@ -51,24 +55,45 @@ async function detectFramework(repoRoot: string): Promise<FrameworkType> {
   return 'unknown';
 }
 
+const AUTH_PATTERN = /auth|protect|guard|jwt|session/i;
+const VALIDATION_PATTERN = /valid|schema|body|param/i;
+
 function parseExpressRoutes(content: string, file: string): RouteInfo[] {
   const routes: RouteInfo[] = [];
   const methods = ['get', 'post', 'put', 'delete', 'patch'];
 
   for (const method of methods) {
-    // Match patterns like app.get('/path', handler) or router.get('/path', handler)
+    // Match patterns like app.get('/path', mw1, mw2, handler) or router.get('/path', handler)
+    // Capture the full arguments after the path string
     const regex = new RegExp(
-      `(?:app|router)\\.${method}\\(\\s*['"\`]([^'"\`]+)['"\`]\\s*,\\s*(\\w+)`,
+      `(?:app|router)\\.${method}\\(\\s*['"\`]([^'"\`]+)['"\`]\\s*,\\s*([^)]+)\\)`,
       'g',
     );
     let match;
     while ((match = regex.exec(content)) !== null) {
-      routes.push({
+      const path = match[1];
+      const argsStr = match[2].trim();
+      // Split args by comma, trim each
+      const args = argsStr.split(',').map((a) => a.trim()).filter((a) => a.length > 0);
+
+      // Last arg is the handler, everything before is middleware
+      const handler = args[args.length - 1];
+      const middlewareArgs = args.slice(0, -1);
+
+      const route: RouteInfo = {
         method: method.toUpperCase(),
-        path: match[1],
-        handler: match[2],
+        path,
+        handler,
         file,
-      });
+      };
+
+      if (middlewareArgs.length > 0) {
+        route.middleware = middlewareArgs;
+        route.hasAuth = middlewareArgs.some((mw) => AUTH_PATTERN.test(mw));
+        route.hasValidation = middlewareArgs.some((mw) => VALIDATION_PATTERN.test(mw));
+      }
+
+      routes.push(route);
     }
   }
 
