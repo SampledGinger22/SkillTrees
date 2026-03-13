@@ -112,10 +112,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Auto-Refresh & Hooks
 
-- [ ] **HOOK-01**: Tool generates hooks that detect file changes and trigger targeted map updates (not full re-scans)
-- [ ] **HOOK-02**: Hook-triggered updates use incremental diffing against previous scan state
-- [ ] **HOOK-03**: Convention drift detection alerts user when new code diverges from established conventions
-- [ ] **HOOK-04**: All hooks include freshness timestamps on updated artifacts
+- [x] **HOOK-01**: Tool generates hooks that detect file changes and trigger targeted map updates (not full re-scans)
+- [x] **HOOK-02**: Hook-triggered updates use incremental diffing against previous scan state
+- [x] **HOOK-03**: Convention drift detection alerts user when new code diverges from established conventions
+- [x] **HOOK-04**: All hooks include freshness timestamps on updated artifacts
 
 ### Methodology & Workflow
 
@@ -256,10 +256,10 @@ Requirements for initial release. Each maps to roadmap phases.
 | DEEP-03 | Phase 5 | Complete |
 | DEEP-04 | Phase 5 | Complete |
 | DEEP-05 | Phase 5 | Complete |
-| HOOK-01 | Phase 5 | Pending |
-| HOOK-02 | Phase 5 | Pending |
-| HOOK-03 | Phase 5 | Pending |
-| HOOK-04 | Phase 5 | Pending |
+| HOOK-01 | Phase 5 | Complete |
+| HOOK-02 | Phase 5 | Complete |
+| HOOK-03 | Phase 5 | Complete |
+| HOOK-04 | Phase 5 | Complete |
 | OPS-02 | Phase 5 | Complete |
 | OPS-04 | Phase 5 | Complete |
 | OPS-05 | Phase 5 | Complete |

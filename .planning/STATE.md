@@ -10,8 +10,8 @@ progress:
   total_phases: 6
   completed_phases: 4
   total_plans: 24
-  completed_plans: 21
-  percent: 80
+  completed_plans: 23
+  percent: 84
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-03-06)
 ## Current Position
 
 Phase: 5 of 6 (Deep Analysis Auto-Refresh)
-Plan: 1 of 5 in current phase
+Plan: 3 of 5 in current phase
 Status: In Progress
-Last activity: 2026-03-13 -- Completed 05-01-PLAN.md
+Last activity: 2026-03-13 -- Completed 05-03-PLAN.md
 
-Progress: [████████░░] 80%
+Progress: [████████░░] 84%
 
 ## Performance Metrics
 
@@ -70,6 +70,7 @@ Progress: [████████░░] 80%
 | Phase 04 P04 | 4min | 2 tasks | 7 files |
 | Phase 05 P02 | 3min | 2 tasks | 6 files |
 | Phase 05 P01 | 7min | 2 tasks | 10 files |
+| Phase 05 P03 | 8min | 3 tasks | 14 files |
 
 ## Accumulated Context
 
@@ -143,6 +144,10 @@ Recent decisions affecting current work:
 - [Phase 05]: [05-01]: All deep scanner fields use optional ? suffix for zero breaking changes
 - [Phase 05]: [05-01]: Effect categories (io, network, database, state-mutation) mapped from EFFECTFUL_IMPORTS patterns
 - [Phase 05]: [05-01]: Map frontmatter domain field unquoted; string fields double-quoted per YAML convention
+- [Phase 05]: [05-03]: Directional cross-links only: workflow->schema, dependency->purity (no bidirectional)
+- [Phase 05]: [05-03]: Generator maps scanner names to domains via SCANNER_MAP lookup (avoids category ambiguity)
+- [Phase 05]: [05-03]: Default fan-out threshold 10 when no max-fan-out pattern adopted
+- [Phase 05]: [05-03]: Incremental refresh provides changedFiles hint; scanners gracefully ignore if unsupported
 
 ### Pending Todos
 
@@ -156,6 +161,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-13T19:42:00Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-13T19:53:40Z
+Stopped at: Completed 05-03-PLAN.md
 Resume file: None
