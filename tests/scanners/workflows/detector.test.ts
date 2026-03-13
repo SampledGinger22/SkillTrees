@@ -69,6 +69,46 @@ export async function DELETE() { return Response.json({}); }
     expect(paths).toContain('/api/posts/[id]');
   });
 
+  it('captures middleware, hasAuth, and hasValidation from Express routes', async () => {
+    repoDir = createTempRepo({
+      'src/routes/users.ts': `
+import { Router } from 'express';
+const router = Router();
+
+router.get('/users', authGuard, getUsers);
+router.post('/users', authGuard, validateBody, createUser);
+router.get('/public', getPublic);
+
+export default router;
+`,
+      'package.json': '{"dependencies":{"express":"^4.0.0"}}',
+    });
+
+    const scanner = new WorkflowScanner();
+    const ctx = createScanContext(repoDir);
+    const result = await scanner.scan(repoDir, ctx);
+
+    const authRoute = result.data.routes.find(
+      (r) => r.path === '/users' && r.method === 'GET',
+    );
+    expect(authRoute).toBeDefined();
+    expect(authRoute!.middleware).toContain('authGuard');
+    expect(authRoute!.hasAuth).toBe(true);
+
+    const postRoute = result.data.routes.find(
+      (r) => r.path === '/users' && r.method === 'POST',
+    );
+    expect(postRoute).toBeDefined();
+    expect(postRoute!.middleware).toContain('authGuard');
+    expect(postRoute!.middleware).toContain('validateBody');
+    expect(postRoute!.hasAuth).toBe(true);
+    expect(postRoute!.hasValidation).toBe(true);
+
+    const publicRoute = result.data.routes.find((r) => r.path === '/public');
+    expect(publicRoute).toBeDefined();
+    expect(publicRoute!.hasAuth).toBeFalsy();
+  });
+
   it('returns false from appliesTo when no framework detected', async () => {
     repoDir = createTempRepo({
       'src/index.ts': 'console.log("hello");',

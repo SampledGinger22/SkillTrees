@@ -140,6 +140,126 @@ model Post {
     expect(postModel?.relationships[0].target).toBe('User');
   });
 
+  it('extracts deep fields from Prisma schema (nullable, unique, default, indexes, cascade)', async () => {
+    repoDir = createTempRepo({
+      'prisma/schema.prisma': `
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  role      String   @default("user")
+  posts     Post[]
+
+  @@index([email])
+  @@unique([name, role])
+}
+
+model Post {
+  id       Int    @id @default(autoincrement())
+  title    String
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId Int
+}
+`,
+    });
+
+    const scanner = new SchemaScanner();
+    const ctx = createScanContext(repoDir);
+    const result = await scanner.scan(repoDir, ctx);
+
+    const userModel = result.data.models.find((m) => m.name === 'User');
+    expect(userModel).toBeDefined();
+
+    // nullable detection
+    const nameField = userModel!.fields.find((f) => f.name === 'name');
+    expect(nameField?.nullable).toBe(true);
+
+    // unique detection
+    const emailField = userModel!.fields.find((f) => f.name === 'email');
+    expect(emailField?.unique).toBe(true);
+
+    // default value detection
+    const idField = userModel!.fields.find((f) => f.name === 'id');
+    expect(idField?.defaultValue).toBe('autoincrement()');
+    const roleField = userModel!.fields.find((f) => f.name === 'role');
+    expect(roleField?.defaultValue).toBe('"user"');
+
+    // indexes
+    expect(userModel!.indexes).toBeDefined();
+    expect(userModel!.indexes!.length).toBeGreaterThanOrEqual(1);
+    const emailIndex = userModel!.indexes!.find((idx) => idx.columns.includes('email'));
+    expect(emailIndex).toBeDefined();
+    expect(emailIndex!.unique).toBe(false);
+    const uniqueIndex = userModel!.indexes!.find((idx) => idx.unique === true);
+    expect(uniqueIndex).toBeDefined();
+    expect(uniqueIndex!.columns).toEqual(['name', 'role']);
+
+    // cascade rules
+    const postModel = result.data.models.find((m) => m.name === 'Post');
+    const authorRel = postModel!.relationships.find((r) => r.target === 'User');
+    expect(authorRel?.cascadeDelete).toBe('Cascade');
+  });
+
+  it('extracts @Index decorators from TypeORM entities', async () => {
+    repoDir = createTempRepo({
+      'src/entities/user.entity.ts': `
+import { Entity, Column, PrimaryGeneratedColumn, Index } from 'typeorm';
+
+@Entity()
+@Index(['email'])
+export class User {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column()
+  name: string;
+
+  @Column()
+  email: string;
+}
+`,
+    });
+
+    const scanner = new SchemaScanner();
+    const ctx = createScanContext(repoDir);
+    const result = await scanner.scan(repoDir, ctx);
+
+    const userModel = result.data.models.find((m) => m.name === 'User');
+    expect(userModel).toBeDefined();
+    expect(userModel!.indexes).toBeDefined();
+    expect(userModel!.indexes!.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('extracts field kwargs from Django models', async () => {
+    repoDir = createTempRepo({
+      'app/models.py': `
+from django.db import models
+
+class User(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField(unique=True)
+    bio = models.TextField(null=True)
+    role = models.CharField(max_length=50, default='member')
+`,
+    });
+
+    const scanner = new SchemaScanner();
+    const ctx = createScanContext(repoDir);
+    const result = await scanner.scan(repoDir, ctx);
+
+    const userModel = result.data.models.find((m) => m.name === 'User');
+    expect(userModel).toBeDefined();
+
+    const emailField = userModel!.fields.find((f) => f.name === 'email');
+    expect(emailField?.unique).toBe(true);
+
+    const bioField = userModel!.fields.find((f) => f.name === 'bio');
+    expect(bioField?.nullable).toBe(true);
+
+    const roleField = userModel!.fields.find((f) => f.name === 'role');
+    expect(roleField?.defaultValue).toBe("'member'");
+  });
+
   it('returns false from appliesTo when no schema files found', async () => {
     repoDir = createTempRepo({
       'src/index.ts': 'export {};',

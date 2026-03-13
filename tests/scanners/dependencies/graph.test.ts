@@ -71,6 +71,41 @@ export const db = {};
     expect(result.data.potentialCircular.length).toBeGreaterThan(0);
   });
 
+  it('computes transitiveConsumers two levels deep', async () => {
+    repoDir = createTempRepo({
+      'src/utils.ts': 'export const x = 1;',
+      'src/service.ts': "import { x } from './utils';",
+      'src/controller.ts': "import { s } from './service';",
+      'src/app.ts': "import { c } from './controller';",
+    });
+
+    const scanner = new DependencyGraphScanner();
+    const ctx = createScanContext(repoDir);
+    const result = await scanner.scan(repoDir, ctx);
+
+    expect(result.data.transitiveConsumers).toBeDefined();
+    // utils is imported by service (level 1), controller imports service (level 2)
+    const utilsConsumers = result.data.transitiveConsumers!['src/utils.ts'];
+    expect(utilsConsumers).toBeDefined();
+    expect(utilsConsumers).toContain('src/controller.ts');
+  });
+
+  it('computes testCoverage mapping test files to source files', async () => {
+    repoDir = createTempRepo({
+      'src/utils.ts': 'export const x = 1;',
+      'src/service.ts': "import { x } from './utils';",
+      'tests/utils.test.ts': "import { x } from '../src/utils';",
+    });
+
+    const scanner = new DependencyGraphScanner();
+    const ctx = createScanContext(repoDir);
+    const result = await scanner.scan(repoDir, ctx);
+
+    expect(result.data.testCoverage).toBeDefined();
+    expect(result.data.testCoverage!['src/utils.ts']).toBe(true);
+    expect(result.data.testCoverage!['src/service.ts']).toBe(false);
+  });
+
   it('always applies (appliesTo returns true)', async () => {
     repoDir = createTempRepo({ 'file.txt': 'hi' });
     const scanner = new DependencyGraphScanner();
