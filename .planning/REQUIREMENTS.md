@@ -129,7 +129,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Operations
 
-- [ ] **OPS-01**: Wave-based parallel execution runs independent agent tasks simultaneously based on dependency graphs
+- [x] **OPS-01**: Wave-based parallel execution runs independent agent tasks simultaneously based on dependency graphs
 - [x] **OPS-02**: Session pause/resume generates context handoff files for resuming work across sessions
 - [x] **OPS-03**: Model profile system allows quality/balanced/budget assignment per agent role
 - [x] **OPS-04**: Decision journal tracks architectural decisions with rationale (ADR pattern)
@@ -276,7 +276,7 @@ Requirements for initial release. Each maps to roadmap phases.
 | MCP-03 | Phase 6 | Complete |
 | MCP-04 | Phase 6 | Complete |
 | MCP-05 | Phase 6 | Complete |
-| OPS-01 | Phase 6 | Pending |
+| OPS-01 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 100 total

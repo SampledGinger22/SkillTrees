@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-02-PLAN.md
-last_updated: "2026-03-14T18:26:38.804Z"
-last_activity: 2026-03-14 -- Completed 06-02-PLAN.md
+stopped_at: Completed 06-05-PLAN.md
+last_updated: "2026-03-14T18:33:11.000Z"
+last_activity: 2026-03-14 -- Completed 06-05-PLAN.md
 progress:
   total_phases: 6
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 29
-  completed_plans: 28
-  percent: 90
+  completed_plans: 29
+  percent: 100
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-03-06)
 ## Current Position
 
 Phase: 6 of 6 (Integrations MCP)
-Plan: 2 of 5 in current phase
-Status: In Progress
-Last activity: 2026-03-14 -- Completed 06-02-PLAN.md
+Plan: 5 of 5 in current phase
+Status: Complete
+Last activity: 2026-03-14 -- Completed 06-05-PLAN.md
 
-Progress: [█████████░] 90%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -77,6 +77,7 @@ Progress: [█████████░] 90%
 | Phase 06 P01 | 4min | 2 tasks | 5 files |
 | Phase 06 P04 | 5min | 2 tasks | 12 files |
 | Phase 06 P02 | 6min | 2 tasks | 9 files |
+| Phase 06 P05 | 5min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -171,6 +172,9 @@ Recent decisions affecting current work:
 - [Phase 06]: Ticketing URL prompted for jira and other types only; linear/shortcut use fixed endpoints
 - [Phase 06]: Additional servers use multiselect from curated list, not free-text input
 - [Phase 06]: stdio server validation is lightweight non-empty check; full spawn validation deferred
+- [Phase 06]: Wave parallelism is instruction-driven documentation only, no custom task runner
+- [Phase 06]: Settings.json adds enableAllProjectMcpServers and hooks as separate top-level keys
+- [Phase 06]: MCP configured check: any non-none integration selection triggers enableAllProjectMcpServers
 
 ### Pending Todos
 
@@ -184,6 +188,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T18:26:31.783Z
-Stopped at: Completed 06-02-PLAN.md
+Last session: 2026-03-14T18:33:11.000Z
+Stopped at: Completed 06-05-PLAN.md
 Resume file: None
