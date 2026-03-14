@@ -106,9 +106,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **INTG-02**: Tool detects Jira project references and configures Atlassian MCP server connection
 - [ ] **INTG-03**: Tool generates skills that use Jira MCP to read tickets, update status, add comments, link PRs
 - [ ] **INTG-04**: Tool generates skills that use GitHub MCP to create branches, open PRs, respond to reviews
-- [ ] **INTG-05**: Tool deploys background agent (hooks + polling) that monitors PRs for CodeRabbit comments
-- [ ] **INTG-06**: CodeRabbit agent auto-addresses CR feedback until CR completes without comments or drops its comments
-- [ ] **INTG-07**: CodeRabbit agent has circuit breaker (max retries, timeout, exponential backoff)
+- [x] **INTG-05**: Tool deploys background agent (hooks + polling) that monitors PRs for CodeRabbit comments
+- [x] **INTG-06**: CodeRabbit agent auto-addresses CR feedback until CR completes without comments or drops its comments
+- [x] **INTG-07**: CodeRabbit agent has circuit breaker (max retries, timeout, exponential backoff)
 
 ### Auto-Refresh & Hooks
 
@@ -268,9 +268,9 @@ Requirements for initial release. Each maps to roadmap phases.
 | INTG-02 | Phase 6 | Pending |
 | INTG-03 | Phase 6 | Pending |
 | INTG-04 | Phase 6 | Pending |
-| INTG-05 | Phase 6 | Pending |
-| INTG-06 | Phase 6 | Pending |
-| INTG-07 | Phase 6 | Pending |
+| INTG-05 | Phase 6 | Complete |
+| INTG-06 | Phase 6 | Complete |
+| INTG-07 | Phase 6 | Complete |
 | MCP-01 | Phase 6 | Pending |
 | MCP-02 | Phase 6 | Pending |
 | MCP-03 | Phase 6 | Pending |
