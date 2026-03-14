@@ -18,8 +18,9 @@ import {
 
 export function generateDocumentChangesSkill(
   walkthrough: WalkthroughResult,
-  _discussion: DiscussionResult,
+  discussion: DiscussionResult,
 ): GeneratedFile[] {
+  const integrations = discussion.integrations;
   const def: SkillDefinition = {
     name: 'document-changes',
     description: 'Document code changes across all relevant artifacts',
@@ -76,6 +77,9 @@ export function generateDocumentChangesSkill(
         instructions: [
           'Commit documentation changes with appropriate commit message',
           'Update Jira ticket if referenced in the changes',
+          ...(integrations?.ticketingSystem === 'jira'
+            ? ['Use Jira MCP to update the ticket with documentation changes. Call `add_comment` with summary of documentation updates.']
+            : []),
           'Verify all documentation files are properly formatted',
         ],
         successCriteria: [

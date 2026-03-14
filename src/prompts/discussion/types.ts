@@ -44,6 +44,8 @@ export interface DiscussionResult {
   autonomy: AutonomyAnswers;
   tribal: TribalAnswers;
   compliance: ComplianceAnswers;
+  /** Optional integration answers -- only present when integrations phase has run. */
+  integrations?: import('../../output/generators/integrations/types.js').IntegrationAnswers;
 }
 
 export type DiscussionCategory = 'workflow' | 'conventions' | 'autonomy' | 'tribal' | 'compliance';
