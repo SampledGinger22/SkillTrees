@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-03-PLAN.md
-last_updated: "2026-03-14T18:16:15.391Z"
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-03-14T18:16:34.340Z"
 last_activity: 2026-03-14 -- Completed 06-01-PLAN.md
 progress:
   total_phases: 6
@@ -162,6 +162,8 @@ Recent decisions affecting current work:
 - [Phase 06]: Agent outputs to .agents/pr-feedback/AGENT.md (not .claude/agents/) for clear separation
 - [Phase 06]: Hook config returns typed object for merging into settings.json, not a GeneratedFile
 - [Phase 06]: detectGitPlatform accepts raw URL string since GitConventionResult lacks remoteUrl field
+- [Phase 06]: Postgres detection checks allDetections framework field for prisma/typeorm/sequelize/knex/pg keywords
+- [Phase 06]: Self-hosted GitLab detected by hostname containing gitlab substring
 
 ### Pending Todos
 
@@ -175,6 +177,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T18:15:54.028Z
-Stopped at: Completed 06-03-PLAN.md
+Last session: 2026-03-14T18:16:34.334Z
+Stopped at: Completed 06-01-PLAN.md
 Resume file: None

@@ -43,8 +43,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### MCP Discovery & Setup
 
-- [ ] **MCP-01**: Tool detects which MCP servers would be useful based on scan results (Atlassian if Jira refs found, GitHub if remote detected, etc.)
-- [ ] **MCP-02**: Tool suggests additional MCP servers based on project type and workflow (database, Slack, Gmail, Google Drive, etc.)
+- [x] **MCP-01**: Tool detects which MCP servers would be useful based on scan results (Atlassian if Jira refs found, GitHub if remote detected, etc.)
+- [x] **MCP-02**: Tool suggests additional MCP servers based on project type and workflow (database, Slack, Gmail, Google Drive, etc.)
 - [ ] **MCP-03**: Tool walks user through connecting each MCP server (auth tokens, project IDs, workspace URLs)
 - [ ] **MCP-04**: Tool generates MCP server configs in .claude/settings.json
 - [ ] **MCP-05**: Tool tests each MCP connection to verify it works before proceeding
@@ -102,8 +102,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Integrations
 
-- [ ] **INTG-01**: Tool auto-detects GitHub remote and configures GitHub MCP server connection
-- [ ] **INTG-02**: Tool detects Jira project references and configures Atlassian MCP server connection
+- [x] **INTG-01**: Tool auto-detects GitHub remote and configures GitHub MCP server connection
+- [x] **INTG-02**: Tool detects Jira project references and configures Atlassian MCP server connection
 - [ ] **INTG-03**: Tool generates skills that use Jira MCP to read tickets, update status, add comments, link PRs
 - [ ] **INTG-04**: Tool generates skills that use GitHub MCP to create branches, open PRs, respond to reviews
 - [x] **INTG-05**: Tool deploys background agent (hooks + polling) that monitors PRs for CodeRabbit comments
@@ -264,15 +264,15 @@ Requirements for initial release. Each maps to roadmap phases.
 | OPS-04 | Phase 5 | Complete |
 | OPS-05 | Phase 5 | Complete |
 | OPS-06 | Phase 5 | Complete |
-| INTG-01 | Phase 6 | Pending |
-| INTG-02 | Phase 6 | Pending |
+| INTG-01 | Phase 6 | Complete |
+| INTG-02 | Phase 6 | Complete |
 | INTG-03 | Phase 6 | Pending |
 | INTG-04 | Phase 6 | Pending |
 | INTG-05 | Phase 6 | Complete |
 | INTG-06 | Phase 6 | Complete |
 | INTG-07 | Phase 6 | Complete |
-| MCP-01 | Phase 6 | Pending |
-| MCP-02 | Phase 6 | Pending |
+| MCP-01 | Phase 6 | Complete |
+| MCP-02 | Phase 6 | Complete |
 | MCP-03 | Phase 6 | Pending |
 | MCP-04 | Phase 6 | Pending |
 | MCP-05 | Phase 6 | Pending |
