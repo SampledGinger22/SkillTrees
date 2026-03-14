@@ -32,6 +32,9 @@ vi.mock('../../../src/prompts/discussion/categories/tribal.js', () => ({
 vi.mock('../../../src/prompts/discussion/categories/compliance.js', () => ({
   askCompliance: vi.fn(),
 }));
+vi.mock('../../../src/prompts/discussion/categories/integrations.js', () => ({
+  askIntegrations: vi.fn(),
+}));
 
 import * as p from '@clack/prompts';
 import { runDiscussion } from '../../../src/prompts/discussion/index.js';
@@ -40,9 +43,11 @@ import { askConventions } from '../../../src/prompts/discussion/categories/conve
 import { askAutonomy } from '../../../src/prompts/discussion/categories/autonomy.js';
 import { askTribal } from '../../../src/prompts/discussion/categories/tribal.js';
 import { askCompliance } from '../../../src/prompts/discussion/categories/compliance.js';
+import { askIntegrations } from '../../../src/prompts/discussion/categories/integrations.js';
 import type { WalkthroughResult } from '../../../src/prompts/walkthrough.js';
 import type { PersistedState } from '../../../src/state/types.js';
 import type { WorkflowAnswers, ConventionAnswers, AutonomyAnswers, TribalAnswers, ComplianceAnswers } from '../../../src/prompts/discussion/types.js';
+import type { IntegrationAnswers } from '../../../src/output/generators/integrations/types.js';
 
 const mockWorkflow: WorkflowAnswers = {
   codeReviewProcess: 'pr-required',
@@ -77,6 +82,14 @@ const mockCompliance: ComplianceAnswers = {
   frameworks: ['hipaa'],
   consequences: ['No PHI in logs'],
   customRequirements: '',
+};
+
+const mockIntegrations: IntegrationAnswers = {
+  gitPlatform: 'github',
+  ticketingSystem: 'jira',
+  reviewTools: ['coderabbit'],
+  additionalServers: [],
+  prFeedbackEnabled: true,
 };
 
 function createMockWalkthrough(): WalkthroughResult {
@@ -121,6 +134,7 @@ describe('runDiscussion', () => {
     vi.mocked(askAutonomy).mockResolvedValue(mockAutonomy);
     vi.mocked(askTribal).mockResolvedValue(mockTribal);
     vi.mocked(askCompliance).mockResolvedValue(mockCompliance);
+    vi.mocked(askIntegrations).mockResolvedValue(mockIntegrations);
   });
 
   it('fresh run calls all 5 category functions', async () => {

@@ -3,6 +3,10 @@
  * Pure type exports -- no runtime code.
  */
 
+import type { IntegrationAnswers } from '../../output/generators/integrations/types.js';
+
+export type { IntegrationAnswers };
+
 export interface WorkflowAnswers {
   codeReviewProcess: string;
   deploymentCadence: string[];
@@ -45,7 +49,7 @@ export interface DiscussionResult {
   tribal: TribalAnswers;
   compliance: ComplianceAnswers;
   /** Optional integration answers -- only present when integrations phase has run. */
-  integrations?: import('../../output/generators/integrations/types.js').IntegrationAnswers;
+  integrations?: IntegrationAnswers;
 }
 
-export type DiscussionCategory = 'workflow' | 'conventions' | 'autonomy' | 'tribal' | 'compliance';
+export type DiscussionCategory = 'workflow' | 'conventions' | 'autonomy' | 'tribal' | 'compliance' | 'integrations';

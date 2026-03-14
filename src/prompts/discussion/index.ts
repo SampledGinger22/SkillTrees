@@ -8,6 +8,7 @@ import { askConventions } from './categories/conventions.js';
 import { askAutonomy } from './categories/autonomy.js';
 import { askTribal } from './categories/tribal.js';
 import { askCompliance } from './categories/compliance.js';
+import { askIntegrations } from './categories/integrations.js';
 
 const CATEGORY_LABELS: Record<DiscussionCategory, string> = {
   workflow: 'Workflow & Dev Process',
@@ -15,6 +16,7 @@ const CATEGORY_LABELS: Record<DiscussionCategory, string> = {
   autonomy: 'Autonomy Boundaries',
   tribal: 'Tribal Knowledge',
   compliance: 'Compliance & Regulatory',
+  integrations: 'External Integrations',
 };
 
 /**
@@ -103,15 +105,20 @@ export async function runDiscussion(
       ? await askCompliance()
       : existing.compliance;
 
-    return { workflow, conventions, autonomy, tribal, compliance };
+    const integrations = selected.has('integrations')
+      ? await askIntegrations(walkthrough)
+      : existing.integrations;
+
+    return { workflow, conventions, autonomy, tribal, compliance, integrations };
   }
 
-  // Fresh run: call all 5 categories in order
+  // Fresh run: call all 6 categories in order
   const workflow = await askWorkflow(walkthrough);
   const conventions = await askConventions(walkthrough);
   const autonomy = await askAutonomy();
   const tribal = await askTribal();
   const compliance = await askCompliance();
+  const integrations = await askIntegrations(walkthrough);
 
-  return { workflow, conventions, autonomy, tribal, compliance };
+  return { workflow, conventions, autonomy, tribal, compliance, integrations };
 }
