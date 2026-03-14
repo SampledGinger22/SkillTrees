@@ -45,9 +45,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **MCP-01**: Tool detects which MCP servers would be useful based on scan results (Atlassian if Jira refs found, GitHub if remote detected, etc.)
 - [x] **MCP-02**: Tool suggests additional MCP servers based on project type and workflow (database, Slack, Gmail, Google Drive, etc.)
-- [ ] **MCP-03**: Tool walks user through connecting each MCP server (auth tokens, project IDs, workspace URLs)
-- [ ] **MCP-04**: Tool generates MCP server configs in .claude/settings.json
-- [ ] **MCP-05**: Tool tests each MCP connection to verify it works before proceeding
+- [x] **MCP-03**: Tool walks user through connecting each MCP server (auth tokens, project IDs, workspace URLs)
+- [x] **MCP-04**: Tool generates MCP server configs in .claude/settings.json
+- [x] **MCP-05**: Tool tests each MCP connection to verify it works before proceeding
 
 ### CLAUDE.md Generation
 
@@ -273,9 +273,9 @@ Requirements for initial release. Each maps to roadmap phases.
 | INTG-07 | Phase 6 | Complete |
 | MCP-01 | Phase 6 | Complete |
 | MCP-02 | Phase 6 | Complete |
-| MCP-03 | Phase 6 | Pending |
-| MCP-04 | Phase 6 | Pending |
-| MCP-05 | Phase 6 | Pending |
+| MCP-03 | Phase 6 | Complete |
+| MCP-04 | Phase 6 | Complete |
+| MCP-05 | Phase 6 | Complete |
 | OPS-01 | Phase 6 | Pending |
 
 **Coverage:**
