@@ -109,6 +109,8 @@ export function domainAuthoritySection(agentName: AgentName): string {
       'Code review standards, convention adherence, cross-file impact. You decide if code meets standards.',
     'adversarial':
       'Finding flaws, edge cases, failure modes. You decide if implementation is robust enough.',
+    'pr-feedback':
+      'PR review comment resolution, code fix implementation. You address reviewer feedback and push fixes.',
   };
 
   const lines: string[] = [];

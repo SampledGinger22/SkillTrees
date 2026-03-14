@@ -29,6 +29,7 @@ export function generatePrReviewerAgent(
   const stack = buildStackArray(walkthrough);
   const projectType = inferProjectType(walkthrough);
   const strategyLines = structuralStrategyLines(walkthrough, discussion);
+  const integrations = discussion.integrations;
 
   const def: AgentDefinition = {
     name: 'pr-reviewer',
@@ -44,7 +45,7 @@ export function generatePrReviewerAgent(
     requires: ['code-conventions', 'git-conventions', 'patterns'],
   };
 
-  const body = buildPrReviewerBody(refs, strategyLines, projectType, stack);
+  const body = buildPrReviewerBody(refs, strategyLines, projectType, stack, integrations);
   return [
     {
       path: '.claude/agents/st-pr-reviewer.md',
@@ -59,6 +60,7 @@ function buildPrReviewerBody(
   strategyLines: string[],
   projectType: string,
   stack: string[],
+  integrations?: import('../../../prompts/discussion/types.js').IntegrationAnswers,
 ): string {
   const lines: string[] = [];
 
@@ -119,6 +121,19 @@ function buildPrReviewerBody(
   lines.push('- **Description:** What is wrong');
   lines.push('- **Suggestion:** How to fix it');
   lines.push('');
+
+  // Git platform MCP integration (conditional)
+  if (integrations?.gitPlatform === 'github') {
+    lines.push('## GitHub Integration');
+    lines.push('');
+    lines.push('Use GitHub MCP to access PR metadata, changed files, and review history for thorough code review.');
+    lines.push('');
+  } else if (integrations?.gitPlatform === 'gitlab') {
+    lines.push('## GitLab Integration');
+    lines.push('');
+    lines.push('Use GitLab MCP to access merge request metadata, changed files, and review history for thorough code review.');
+    lines.push('');
+  }
 
   // Cross-agent awareness
   lines.push('## Cross-Agent Awareness');

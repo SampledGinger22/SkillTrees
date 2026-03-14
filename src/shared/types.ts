@@ -52,7 +52,8 @@ export type AgentName =
   | 'tpm'
   | 'support'
   | 'pr-reviewer'
-  | 'adversarial';
+  | 'adversarial'
+  | 'pr-feedback';
 
 export type ModelTier = 'quality' | 'balanced' | 'budget';
 

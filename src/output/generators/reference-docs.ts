@@ -174,6 +174,62 @@ export function generateReferenceDocs(
     }
   }
 
+  // --- Integration setup docs ---
+  if (discussion.integrations) {
+    const intg = discussion.integrations;
+    const hasNonNone =
+      intg.gitPlatform !== 'none' ||
+      intg.ticketingSystem !== 'none' ||
+      intg.reviewTools.length > 0;
+
+    if (hasNonNone) {
+      const intgLines: string[] = [];
+      intgLines.push('# Integration Setup');
+      intgLines.push('');
+      intgLines.push('Configured MCP servers and integration details for this project.');
+      intgLines.push('');
+
+      if (intg.gitPlatform === 'github') {
+        intgLines.push('## GitHub MCP');
+        intgLines.push('- Server: github');
+        intgLines.push('- Authentication: OAuth via `/mcp` command');
+        intgLines.push('- Capabilities: PR management, issue tracking, branch operations');
+        intgLines.push('');
+      } else if (intg.gitPlatform === 'gitlab') {
+        intgLines.push('## GitLab MCP');
+        intgLines.push('- Server: gitlab');
+        intgLines.push('- Authentication: Personal access token via `GITLAB_TOKEN` env var');
+        intgLines.push('- Capabilities: Merge request management, issue tracking, branch operations');
+        intgLines.push('');
+      } else if (intg.gitPlatform === 'bitbucket') {
+        intgLines.push('## Bitbucket MCP');
+        intgLines.push('- Server: bitbucket');
+        intgLines.push('- Authentication: App password via `BITBUCKET_TOKEN` env var');
+        intgLines.push('- Capabilities: PR management, issue tracking');
+        intgLines.push('');
+      }
+
+      if (intg.ticketingSystem === 'jira') {
+        intgLines.push('## Jira MCP');
+        intgLines.push('- Server: atlassian');
+        intgLines.push('- Authentication: API token via `JIRA_API_TOKEN` env var');
+        intgLines.push('- Capabilities: Issue management, ticket transitions, comments');
+        intgLines.push('');
+      } else if (intg.ticketingSystem === 'linear') {
+        intgLines.push('## Linear MCP');
+        intgLines.push('- Server: linear');
+        intgLines.push('- Authentication: API key via `LINEAR_API_KEY` env var');
+        intgLines.push('- Capabilities: Issue management, cycle tracking, comments');
+        intgLines.push('');
+      }
+
+      files.push({
+        path: '.claude/docs/integrations/setup.md',
+        content: intgLines.join('\n'),
+      });
+    }
+  }
+
   // Filter out any files that would be empty
   return files.filter((f) => f.content.trim().length > 0);
 }

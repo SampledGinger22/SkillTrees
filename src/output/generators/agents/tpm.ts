@@ -76,6 +76,27 @@ function buildTpmBody(
   lines.push('When creating or updating tickets, follow the established workflow above.');
   lines.push('');
 
+  // Jira/Linear MCP integration (conditional)
+  if (discussion.integrations?.ticketingSystem === 'jira') {
+    lines.push('## Jira Integration');
+    lines.push('');
+    lines.push('Use Jira MCP server tools to:');
+    lines.push('- Read ticket details: `get_issue`');
+    lines.push('- Update ticket status: `transition_issue`');
+    lines.push('- Add comments: `add_comment`');
+    lines.push('- Link PRs to tickets: `update_issue`');
+    lines.push('');
+  } else if (discussion.integrations?.ticketingSystem === 'linear') {
+    lines.push('## Linear Integration');
+    lines.push('');
+    lines.push('Use Linear MCP server tools to:');
+    lines.push('- Read issue details: `get_issue`');
+    lines.push('- Update issue status: `update_issue`');
+    lines.push('- Add comments: `create_comment`');
+    lines.push('- Link PRs to issues: `attach_pull_request`');
+    lines.push('');
+  }
+
   // Cross-agent awareness
   lines.push('## Cross-Agent Awareness');
   lines.push('');

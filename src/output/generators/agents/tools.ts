@@ -19,4 +19,5 @@ export const AGENT_TOOLS: Record<AgentName, string[]> = {
   'support': [...READ_ONLY_TOOLS],
   'pr-reviewer': [...READ_ONLY_TOOLS],
   'adversarial': [...READ_ONLY_TOOLS],
+  'pr-feedback': [...FULL_TOOLS],
 };
