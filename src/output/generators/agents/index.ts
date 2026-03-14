@@ -20,6 +20,7 @@ import { generatePrReviewerAgent } from './pr-reviewer.js';
 import { generateAdversarialAgent } from './adversarial.js';
 import { generateReviewSettings } from './review-settings.js';
 import { generateGuide } from './guide.js';
+import { generatePrFeedbackAgent } from './pr-feedback.js';
 
 export type AgentGenerator = (
   walkthrough: WalkthroughResult,
@@ -62,6 +63,11 @@ export function generateAllAgents(
 
   // Add review-settings.json
   files.push(generateReviewSettings(discussion));
+
+  // Conditionally include PR feedback agent (standalone, outside 8-agent registry)
+  if (discussion.integrations?.prFeedbackEnabled) {
+    files.push(...generatePrFeedbackAgent(walkthrough, discussion));
+  }
 
   return files;
 }

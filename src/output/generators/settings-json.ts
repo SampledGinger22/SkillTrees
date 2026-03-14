@@ -14,6 +14,8 @@ export function generateSettingsJson(
   trustLevel: TrustLevel,
   userOverrides: { allow: string[]; remove: string[] },
   existingSettingsJson: string | null,
+  mcpConfigured: boolean = false,
+  hookConfig: Record<string, unknown> | null = null,
 ): string {
   const permissionConfig = buildPermissions(walkthrough, trustLevel, userOverrides);
 
@@ -23,6 +25,14 @@ export function generateSettingsJson(
       deny: permissionConfig.deny,
     },
   };
+
+  if (mcpConfigured) {
+    settingsObj.enableAllProjectMcpServers = true;
+  }
+
+  if (hookConfig !== null) {
+    settingsObj.hooks = hookConfig;
+  }
 
   if (existingSettingsJson !== null) {
     return mergeSettingsJson(existingSettingsJson, settingsObj);

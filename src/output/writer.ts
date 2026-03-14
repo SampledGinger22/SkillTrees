@@ -22,6 +22,11 @@ import { generateDecisionTemplate } from './generators/decision-template.js';
 import { generateCommitlintTemplate } from './generators/commitlint-template.js';
 import type { PipelineResult } from '../pipeline/context.js';
 import { readFile } from 'node:fs/promises';
+import { generateMcpJson } from './generators/mcp-json.js';
+import { generatePrFeedbackHook } from './generators/hooks-config.js';
+import { detectMcpServers } from './generators/integrations/detection.js';
+import { generateWaveParallelismDocs } from './generators/wave-parallelism.js';
+import type { McpServerConfig } from './generators/integrations/types.js';
 
 export interface FilePreview {
   path: string;
@@ -49,7 +54,7 @@ export async function writeOutputFiles(
   permissionOverrides: { trustLevel: TrustLevel; allow: string[]; remove: string[] },
   repoRoot: string,
   dryRun: boolean,
-  existingFiles?: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string> },
+  existingFiles?: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string>; existingMcpJson?: string },
   selectedSkills?: string[],
   pipelineResults?: PipelineResult[],
 ): Promise<WriterResult> {
@@ -75,11 +80,18 @@ export async function writeOutputFiles(
   }
 
   // 2. .claude/settings.json
+  const mcpConfigured = discussion.integrations != null &&
+    (discussion.integrations.gitPlatform !== 'none' ||
+     discussion.integrations.ticketingSystem !== 'none' ||
+     discussion.integrations.additionalServers.length > 0);
+  const hookConfig = generatePrFeedbackHook(discussion.integrations?.prFeedbackEnabled ?? false);
   const settingsContent = generateSettingsJson(
     walkthrough,
     permissionOverrides.trustLevel,
     { allow: permissionOverrides.allow, remove: permissionOverrides.remove },
     existingFiles?.settingsJson ?? null,
+    mcpConfigured,
+    hookConfig,
   );
   filesToWrite.push({
     path: '.claude/settings.json',
@@ -238,7 +250,44 @@ export async function writeOutputFiles(
     // Unable to read .gitignore, skip
   }
 
-  // 15. State file (always last -- includes generated file list)
+  // 15. .mcp.json (if integrations configured)
+  let mcpServersRecord: Record<string, McpServerConfig> = {};
+  if (discussion.integrations && mcpConfigured) {
+    const matchedEntries = detectMcpServers(walkthrough, discussion.integrations);
+    for (const entry of matchedEntries) {
+      mcpServersRecord[entry.name.toLowerCase()] = entry.template(discussion.integrations);
+    }
+    // Include user-specified additional servers as placeholder entries
+    if (discussion.integrations.additionalServers) {
+      for (const serverName of discussion.integrations.additionalServers) {
+        const key = serverName.toLowerCase();
+        if (!(key in mcpServersRecord)) {
+          mcpServersRecord[key] = { type: 'http', url: `https://mcp.${key}.com/mcp` };
+        }
+      }
+    }
+    const mcpJsonContent = generateMcpJson(
+      mcpServersRecord,
+      existingFiles?.existingMcpJson ?? null,
+    );
+    filesToWrite.push({
+      path: '.mcp.json',
+      content: mcpJsonContent,
+      description: 'MCP server configuration',
+    });
+  }
+
+  // 16. Wave parallelism docs
+  const waveParallelismDocs = generateWaveParallelismDocs(walkthrough, discussion);
+  for (const doc of waveParallelismDocs) {
+    filesToWrite.push({
+      path: doc.path,
+      content: doc.content,
+      description: doc.description,
+    });
+  }
+
+  // 17. State file (always last -- includes generated file list)
   const state: PersistedState = {
     version: '1.0.0',
     timestamp: new Date().toISOString(),
@@ -265,6 +314,13 @@ export async function writeOutputFiles(
     ...(mapFiles.length > 0 && {
       lastMapRefresh: new Date().toISOString(),
       generatedMaps: mapFiles.map((f) => f.path),
+    }),
+    ...(discussion.integrations && {
+      integrationAnswers: discussion.integrations,
+    }),
+    ...(Object.keys(mcpServersRecord).length > 0 && {
+      mcpServers: mcpServersRecord,
+      generatedMcpJson: true,
     }),
   };
 

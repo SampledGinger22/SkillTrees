@@ -1,5 +1,6 @@
 import type { DiscussionResult } from '../prompts/discussion/types.js';
 import type { TrustLevel } from '../shared/permissions.js';
+import type { IntegrationAnswers } from '../output/generators/integrations/types.js';
 
 export interface PersistedState {
   version: string;
@@ -18,6 +19,9 @@ export interface PersistedState {
   selectedSkills?: string[];
   lastMapRefresh?: string;
   generatedMaps?: string[];
+  mcpServers?: Record<string, unknown>;
+  integrationAnswers?: IntegrationAnswers;
+  generatedMcpJson?: boolean;
 }
 
 export const STATE_FILE = '.claude/skilltrees-state.json';

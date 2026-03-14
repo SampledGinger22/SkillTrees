@@ -30,6 +30,10 @@ import { writeOutputFiles } from './output/writer.js';
 import { loadState } from './state/store.js';
 import { inferProjectType } from './output/generators/skills/shared.js';
 import { selectSkills } from './prompts/skill-selection.js';
+import { askIntegrations } from './prompts/discussion/categories/integrations.js';
+import { runConnectionTestWithRetry } from './output/generators/integrations/connection-test.js';
+import { detectMcpServers } from './output/generators/integrations/detection.js';
+import type { McpServerConfig } from './output/generators/integrations/types.js';
 import { statusCommand } from './cli/status.js';
 import { refreshCommand } from './cli/refresh.js';
 import { journalCommand } from './cli/journal.js';
@@ -99,7 +103,7 @@ program
 
       // --- Phase 2: Re-run detection (UX-04) ---
       const existingState = await loadState(repoRoot);
-      let existingFiles: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string> } | undefined;
+      let existingFiles: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string>; existingMcpJson?: string } | undefined;
 
       // Check for existing config files
       let existingClaudeMd: string | undefined;
@@ -118,6 +122,13 @@ program
         );
       } catch {
         // No existing settings.json
+      }
+
+      let existingMcpJson: string | undefined;
+      try {
+        existingMcpJson = await readFile(join(repoRoot, '.mcp.json'), 'utf-8');
+      } catch {
+        // No existing .mcp.json
       }
 
       const hasExistingConfig = existingState || existingClaudeMd || existingSettingsJson;
@@ -167,6 +178,7 @@ program
             settingsJson: existingSettingsJson,
             skillFiles: Object.keys(skillFileMap).length > 0 ? skillFileMap : undefined,
             agentFiles: Object.keys(agentFileMap).length > 0 ? agentFileMap : undefined,
+            existingMcpJson,
           };
         }
         // If 'fresh', existingFiles stays undefined (no merge)
@@ -177,6 +189,34 @@ program
         walkthroughResult,
         hasExistingConfig ? existingState : null,
       );
+
+      // --- Phase 6: Integration discussion ---
+      const integrations = await askIntegrations(walkthroughResult);
+      discussion.integrations = integrations;
+
+      // Connection testing for configured MCP servers
+      if (integrations.gitPlatform !== 'none' || integrations.ticketingSystem !== 'none' || integrations.additionalServers.length > 0) {
+        const matchedEntries = detectMcpServers(walkthroughResult, integrations);
+        const servers: Record<string, McpServerConfig> = {};
+        for (const entry of matchedEntries) {
+          servers[entry.name.toLowerCase()] = entry.template(integrations);
+        }
+        if (Object.keys(servers).length > 0) {
+          const connectionResults = await runConnectionTestWithRetry(servers, async (failedNames) => {
+            const retry = await p.confirm({
+              message: `Connection test failed for: ${failedNames.join(', ')}. Retry?`,
+            });
+            return !p.isCancel(retry) && retry === true;
+          });
+          const passed = Object.entries(connectionResults).filter(([, r]) => r.success).length;
+          const failed = Object.entries(connectionResults).filter(([, r]) => !r.success).length;
+          if (failed > 0) {
+            log.warn(`MCP connection test: ${passed} passed, ${failed} failed (non-blocking).`);
+          } else {
+            log.step(`MCP connection test: ${passed}/${passed} servers reachable.`);
+          }
+        }
+      }
 
       // --- Phase 2: Build initial permissions ---
       const initialPerms = buildPermissions(
