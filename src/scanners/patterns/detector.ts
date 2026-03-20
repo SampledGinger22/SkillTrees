@@ -33,10 +33,7 @@ export class PatternScanner implements Scanner<PatternResult> {
     return true;
   }
 
-  async scan(
-    repoRoot: string,
-    _context: ScanContext,
-  ): Promise<ScanResult<PatternResult>> {
+  async scan(repoRoot: string, _context: ScanContext): Promise<ScanResult<PatternResult>> {
     const files = await discoverFiles(repoRoot, SOURCE_GLOBS);
 
     if (files.length === 0) {
@@ -85,8 +82,7 @@ export class PatternScanner implements Scanner<PatternResult> {
     // Run through partial analysis
     const patterns = analyzePartialPatterns(detected);
 
-    const confidence: Confidence =
-      patterns.length > 0 ? 'MEDIUM' : 'LOW';
+    const confidence: Confidence = patterns.length > 0 ? 'MEDIUM' : 'LOW';
 
     return {
       data: { patterns },
@@ -108,10 +104,7 @@ function sampleFiles(files: string[], max: number): string[] {
   return result;
 }
 
-function detectBarrelExports(
-  fileContents: Map<string, string>,
-  detected: DetectedPattern[],
-): void {
+function detectBarrelExports(fileContents: Map<string, string>, detected: DetectedPattern[]): void {
   const indexFiles: string[] = [];
   const nonIndexFiles: string[] = [];
   const reExportRegex = /export\s+\{[^}]+\}\s+from\s+['"]/;
@@ -130,9 +123,7 @@ function detectBarrelExports(
   // Only report if there are directories with barrel files
   if (indexFiles.length > 0) {
     // Get directories that have index files
-    const barrelDirs = new Set(
-      indexFiles.map((f) => f.split('/').slice(0, -1).join('/')),
-    );
+    const barrelDirs = new Set(indexFiles.map((f) => f.split('/').slice(0, -1).join('/')));
     const dirsWithoutBarrel: string[] = [];
     const dirsWithBarrel: string[] = [];
 
@@ -203,10 +194,7 @@ function detectExportPatterns(
   }
 }
 
-function detectTryCatch(
-  fileContents: Map<string, string>,
-  detected: DetectedPattern[],
-): void {
+function detectTryCatch(fileContents: Map<string, string>, detected: DetectedPattern[]): void {
   const tryCatchRegex = /try\s*\{[\s\S]*?\}\s*catch/;
   const asyncFnRegex = /async\s+(function\s+\w+|[\w]+\s*=\s*async)/;
 
@@ -242,7 +230,8 @@ function detectFunctionalComponents(
   fileContents: Map<string, string>,
   detected: DetectedPattern[],
 ): void {
-  const functionalRegex = /(?:export\s+)?(?:const|function)\s+\w+.*(?:=>|:)\s*(?:JSX\.Element|React\.FC|ReactNode)/;
+  const functionalRegex =
+    /(?:export\s+)?(?:const|function)\s+\w+.*(?:=>|:)\s*(?:JSX\.Element|React\.FC|ReactNode)/;
   const classComponentRegex = /class\s+\w+\s+extends\s+(?:React\.)?Component/;
 
   const applicableFiles: string[] = [];

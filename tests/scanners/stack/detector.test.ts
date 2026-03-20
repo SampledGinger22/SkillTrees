@@ -1,9 +1,9 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { StackScanner, type StackResult } from '../../../src/scanners/stack/detector.js';
+import { StackScanner } from '../../../src/scanners/stack/detector.js';
 import { createScanContext } from '../../../src/pipeline/context.js';
 import { createTempRepo, cleanupTempRepo } from '../../helpers/fixtures.js';
 
-describe('StackScanner', () => {
+describe('StackScanner', { timeout: 15000 }, () => {
   const scanner = new StackScanner();
   let tempDir: string;
 
@@ -39,7 +39,8 @@ describe('StackScanner', () => {
 
   it('detects Rust + cargo from Cargo.toml', async () => {
     tempDir = createTempRepo({
-      'Cargo.toml': '[package]\nname = "myapp"\nversion = "0.1.0"\nedition = "2021"\n\n[dependencies]\nserde = "1.0"\n',
+      'Cargo.toml':
+        '[package]\nname = "myapp"\nversion = "0.1.0"\nedition = "2021"\n\n[dependencies]\nserde = "1.0"\n',
     });
     const ctx = createScanContext(tempDir);
     const result = await scanner.scan(tempDir, ctx);
@@ -50,7 +51,8 @@ describe('StackScanner', () => {
 
   it('detects Go from go.mod', async () => {
     tempDir = createTempRepo({
-      'go.mod': 'module github.com/user/myapp\n\ngo 1.22\n\nrequire (\n\tgithub.com/gin-gonic/gin v1.9.1\n)\n',
+      'go.mod':
+        'module github.com/user/myapp\n\ngo 1.22\n\nrequire (\n\tgithub.com/gin-gonic/gin v1.9.1\n)\n',
     });
     const ctx = createScanContext(tempDir);
     const result = await scanner.scan(tempDir, ctx);
@@ -60,7 +62,8 @@ describe('StackScanner', () => {
 
   it('detects Python + Poetry from pyproject.toml', async () => {
     tempDir = createTempRepo({
-      'pyproject.toml': '[tool.poetry]\nname = "myapp"\nversion = "0.1.0"\n\n[tool.poetry.dependencies]\npython = "^3.11"\nfastapi = "^0.100"\n',
+      'pyproject.toml':
+        '[tool.poetry]\nname = "myapp"\nversion = "0.1.0"\n\n[tool.poetry.dependencies]\npython = "^3.11"\nfastapi = "^0.100"\n',
     });
     const ctx = createScanContext(tempDir);
     const result = await scanner.scan(tempDir, ctx);
@@ -71,7 +74,8 @@ describe('StackScanner', () => {
 
   it('detects Java + Maven from pom.xml', async () => {
     tempDir = createTempRepo({
-      'pom.xml': '<project><groupId>com.example</groupId><artifactId>myapp</artifactId><dependencies><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter</artifactId></dependency></dependencies></project>',
+      'pom.xml':
+        '<project><groupId>com.example</groupId><artifactId>myapp</artifactId><dependencies><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter</artifactId></dependency></dependencies></project>',
     });
     const ctx = createScanContext(tempDir);
     const result = await scanner.scan(tempDir, ctx);
@@ -82,7 +86,8 @@ describe('StackScanner', () => {
 
   it('detects C#/.NET from .csproj', async () => {
     tempDir = createTempRepo({
-      'MyApp.csproj': '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="Newtonsoft.Json" Version="13.0.1" /></ItemGroup></Project>',
+      'MyApp.csproj':
+        '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="Newtonsoft.Json" Version="13.0.1" /></ItemGroup></Project>',
     });
     const ctx = createScanContext(tempDir);
     const result = await scanner.scan(tempDir, ctx);

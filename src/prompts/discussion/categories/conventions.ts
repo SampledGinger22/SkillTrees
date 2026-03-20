@@ -22,7 +22,8 @@ export async function askConventions(_walkthrough: WalkthroughResult): Promise<C
   handleCancel(ticketWorkflow);
 
   const namingStandards = await p.text({
-    message: 'Any naming standards NOT captured in code? (e.g., DB table naming, API endpoint naming)',
+    message:
+      'Any naming standards NOT captured in code? (e.g., DB table naming, API endpoint naming)',
     placeholder: 'DB tables use snake_case plural, API endpoints use kebab-case',
   });
   handleCancel(namingStandards);

@@ -29,7 +29,11 @@ export interface PurityResult {
  */
 const EFFECTFUL_IMPORTS: Array<{ pattern: RegExp; reason: string; category: EffectCategory }> = [
   // Node.js built-in I/O
-  { pattern: /['"](?:node:)?fs(?:\/promises)?['"]/, reason: 'File system I/O (fs)', category: 'io' },
+  {
+    pattern: /['"](?:node:)?fs(?:\/promises)?['"]/,
+    reason: 'File system I/O (fs)',
+    category: 'io',
+  },
   { pattern: /['"](?:node:)?http['"]/, reason: 'HTTP module', category: 'network' },
   { pattern: /['"](?:node:)?https['"]/, reason: 'HTTPS module', category: 'network' },
   { pattern: /['"](?:node:)?net['"]/, reason: 'Network module', category: 'network' },
@@ -62,7 +66,11 @@ const EFFECTFUL_IMPORTS: Array<{ pattern: RegExp; reason: string; category: Effe
  */
 const EFFECTFUL_CODE: Array<{ pattern: RegExp; reason: string; category: EffectCategory }> = [
   { pattern: /\bprocess\.exit\b/, reason: 'Process exit call', category: 'state-mutation' },
-  { pattern: /\bprocess\.env\b/, reason: 'Environment variable access', category: 'state-mutation' },
+  {
+    pattern: /\bprocess\.env\b/,
+    reason: 'Environment variable access',
+    category: 'state-mutation',
+  },
   { pattern: /\bfetch\s*\(/, reason: 'Global fetch call', category: 'network' },
 ];
 
@@ -112,10 +120,7 @@ export class PurityScanner implements Scanner<PurityResult> {
     return true;
   }
 
-  async scan(
-    repoRoot: string,
-    _context: ScanContext,
-  ): Promise<ScanResult<PurityResult>> {
+  async scan(repoRoot: string, _context: ScanContext): Promise<ScanResult<PurityResult>> {
     const sourceFiles = await discoverFiles(repoRoot, [
       '**/*.ts',
       '**/*.tsx',

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { simpleGit } from 'simple-git';
 import { createMockGitRepo } from '../../helpers/mock-git.js';
@@ -11,9 +11,27 @@ import { createScanContext } from '../../../src/pipeline/context.js';
 describe('bot-filter', () => {
   it('filters out known bot commits', () => {
     const commits: GitCommit[] = [
-      { hash: '1', author_name: 'dependabot[bot]', author_email: 'dep@github.com', message: 'bump lodash', date: '2026-01-01' },
-      { hash: '2', author_name: 'Human Dev', author_email: 'dev@test.com', message: 'feat: add login', date: '2026-01-02' },
-      { hash: '3', author_name: 'renovate[bot]', author_email: 'ren@github.com', message: 'update deps', date: '2026-01-03' },
+      {
+        hash: '1',
+        author_name: 'dependabot[bot]',
+        author_email: 'dep@github.com',
+        message: 'bump lodash',
+        date: '2026-01-01',
+      },
+      {
+        hash: '2',
+        author_name: 'Human Dev',
+        author_email: 'dev@test.com',
+        message: 'feat: add login',
+        date: '2026-01-02',
+      },
+      {
+        hash: '3',
+        author_name: 'renovate[bot]',
+        author_email: 'ren@github.com',
+        message: 'update deps',
+        date: '2026-01-03',
+      },
     ];
     const filtered = filterBotCommits(commits);
     expect(filtered).toHaveLength(1);
@@ -29,7 +47,7 @@ describe('bot-filter', () => {
   });
 });
 
-describe('GitConventionScanner', () => {
+describe('GitConventionScanner', { timeout: 15000 }, () => {
   let scanner: GitConventionScanner;
   let repoDir: string;
 
@@ -39,7 +57,7 @@ describe('GitConventionScanner', () => {
 
   afterEach(() => {
     if (repoDir) {
-      rmSync(repoDir, { recursive: true, force: true });
+      rmSync(repoDir, { recursive: true, force: true, maxRetries: 3 });
     }
   });
 
@@ -145,7 +163,10 @@ describe('GitConventionScanner', () => {
       const fp = join(repoDir, `old-${i}.txt`);
       writeFileSync(fp, `old ${i}`);
       await git.add('.');
-      await git.env('GIT_AUTHOR_DATE', oldDate).env('GIT_COMMITTER_DATE', oldDate).commit(`old freeform commit ${i}`);
+      await git
+        .env('GIT_AUTHOR_DATE', oldDate)
+        .env('GIT_COMMITTER_DATE', oldDate)
+        .commit(`old freeform commit ${i}`);
     }
 
     // Recent commits (last month) -- conventional style (2 of them, but weighted 3x = 6)
@@ -154,7 +175,10 @@ describe('GitConventionScanner', () => {
       const fp = join(repoDir, `recent-${i}.txt`);
       writeFileSync(fp, `recent ${i}`);
       await git.add('.');
-      await git.env('GIT_AUTHOR_DATE', recentDate).env('GIT_COMMITTER_DATE', recentDate).commit(`feat: recent feature ${i}`);
+      await git
+        .env('GIT_AUTHOR_DATE', recentDate)
+        .env('GIT_COMMITTER_DATE', recentDate)
+        .commit(`feat: recent feature ${i}`);
     }
 
     const ctx = createScanContext(repoDir);

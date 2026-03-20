@@ -65,7 +65,9 @@ describe('askCompliance', () => {
     // Should have called p.log.info to display consequences
     expect(p.log.info).toHaveBeenCalled();
     const infoMessages = vi.mocked(p.log.info).mock.calls.map((c) => String(c[0]));
-    const hasConsequence = infoMessages.some((msg) => msg.toLowerCase().includes('hipaa') || msg.toLowerCase().includes('phi'));
+    const hasConsequence = infoMessages.some(
+      (msg) => msg.toLowerCase().includes('hipaa') || msg.toLowerCase().includes('phi'),
+    );
     expect(hasConsequence).toBe(true);
   });
 

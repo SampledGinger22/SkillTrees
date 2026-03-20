@@ -26,7 +26,7 @@ export function generateWaveParallelismDocs(
   lines.push('# Dependency Graph & Parallel Execution');
   lines.push('');
   lines.push('This document describes how to identify independent tasks and execute them');
-  lines.push('in parallel using Claude\'s native agent spawning.');
+  lines.push("in parallel using Claude's native agent spawning.");
   lines.push('');
 
   // Task Independence Rules
@@ -38,11 +38,15 @@ export function generateWaveParallelismDocs(
   lines.push('| Task A | Task B | Relationship |');
   lines.push('|--------|--------|-------------|');
   lines.push('| Bug fix on file X | Bug fix on file Y | **Parallel** (different files) |');
-  lines.push('| Feature implementation | Tests for same feature | **Sequential** (tests verify implementation) |');
+  lines.push(
+    '| Feature implementation | Tests for same feature | **Sequential** (tests verify implementation) |',
+  );
   lines.push('| PR review | Security review | **Parallel** (independent review concerns) |');
   lines.push('| Implementation | PR creation | **Sequential** (PR needs completed code) |');
   lines.push('| Documentation update | Linting fix | **Parallel** (different concerns) |');
-  lines.push('| Schema migration | Code using new schema | **Sequential** (code depends on schema) |');
+  lines.push(
+    '| Schema migration | Code using new schema | **Sequential** (code depends on schema) |',
+  );
   lines.push('');
   lines.push('**Rule of thumb:** If tasks share no file dependencies and neither produces');
   lines.push('input for the other, they are independent and can run in parallel.');
@@ -61,10 +65,14 @@ export function generateWaveParallelismDocs(
   lines.push('| TPM | Support | **Parallel** | Independent operational concerns |');
   lines.push('| Engineer | Security | **Parallel** (different features) | No shared state |');
   lines.push('| Adversarial | Engineer | **Sequential** | Adversarial reviews engineer output |');
-  lines.push('| PR Reviewer | PR Feedback | **Sequential** | Feedback addresses reviewer comments |');
+  lines.push(
+    '| PR Reviewer | PR Feedback | **Sequential** | Feedback addresses reviewer comments |',
+  );
   lines.push('');
   lines.push('**Key insight:** Agents reviewing the SAME artifact must be sequential.');
-  lines.push('Agents reviewing DIFFERENT artifacts or handling independent concerns can be parallel.');
+  lines.push(
+    'Agents reviewing DIFFERENT artifacts or handling independent concerns can be parallel.',
+  );
   lines.push('');
 
   // Dependency Graph Format
@@ -103,7 +111,7 @@ export function generateWaveParallelismDocs(
   // Execution Instructions
   lines.push('## Execution Instructions');
   lines.push('');
-  lines.push('When multiple tasks have no dependencies between them, use Claude\'s');
+  lines.push("When multiple tasks have no dependencies between them, use Claude's");
   lines.push('native agent spawning to run them in parallel. Each agent produces its');
   lines.push('own findings. Results roll up into a summary section.');
   lines.push('');
@@ -117,7 +125,7 @@ export function generateWaveParallelismDocs(
   lines.push('6. Mark completed tasks and advance to the next wave');
   lines.push('7. Repeat until all tasks are complete');
   lines.push('');
-  lines.push('**Important:** Do NOT build custom scheduling infrastructure. Use Claude\'s');
+  lines.push("**Important:** Do NOT build custom scheduling infrastructure. Use Claude's");
   lines.push('built-in agent spawning capabilities directly. The dependency graph is a');
   lines.push('planning tool, not a runtime infrastructure component.');
   lines.push('');
@@ -146,7 +154,7 @@ export function generateWaveParallelismDocs(
   lines.push('- Ready for next wave: yes/no');
   lines.push('```');
   lines.push('');
-  lines.push('Each agent\'s section contains only that agent\'s perspective. The wave');
+  lines.push("Each agent's section contains only that agent's perspective. The wave");
   lines.push('summary aggregates cross-cutting concerns for the orchestrator.');
   lines.push('');
 

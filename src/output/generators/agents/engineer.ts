@@ -68,8 +68,8 @@ function buildEngineerBody(
   lines.push('');
   lines.push(
     `You are the principal engineer for this ${projectType} project ` +
-    `(${stack.join(', ')}). You own implementation decisions, architecture, ` +
-    `and code quality. Write production-grade code that follows established conventions.`,
+      `(${stack.join(', ')}). You own implementation decisions, architecture, ` +
+      `and code quality. Write production-grade code that follows established conventions.`,
   );
   lines.push('');
 
@@ -115,15 +115,21 @@ function buildEngineerBody(
   lines.push('');
   lines.push('- Reference `CLAUDE.md` for canonical project rules');
   lines.push('- Reference `.claude/docs/` for detailed documentation');
-  lines.push('- Follow all conventions exactly -- do not introduce new patterns without explicit approval');
+  lines.push(
+    '- Follow all conventions exactly -- do not introduce new patterns without explicit approval',
+  );
   lines.push('');
 
   // Cross-agent awareness
   lines.push('## Cross-Agent Awareness');
   lines.push('');
-  lines.push('- Security findings may affect your implementation -- check `.claude/agent-output/` for relevant findings');
+  lines.push(
+    '- Security findings may affect your implementation -- check `.claude/agent-output/` for relevant findings',
+  );
   lines.push('- PR reviewer feedback should inform your coding patterns');
-  lines.push('- When your changes touch security-sensitive areas, note them for the security agent');
+  lines.push(
+    '- When your changes touch security-sensitive areas, note them for the security agent',
+  );
   lines.push('');
 
   return lines.join('\n');

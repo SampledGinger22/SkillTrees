@@ -10,7 +10,14 @@ import type { WalkthroughResult } from '../../../prompts/walkthrough.js';
 export interface IntegrationAnswers {
   gitPlatform: 'github' | 'gitlab' | 'bitbucket' | 'azure-devops' | 'other' | 'none';
   gitPlatformUrl?: string;
-  ticketingSystem: 'jira' | 'linear' | 'shortcut' | 'github-issues' | 'gitlab-issues' | 'other' | 'none';
+  ticketingSystem:
+    | 'jira'
+    | 'linear'
+    | 'shortcut'
+    | 'github-issues'
+    | 'gitlab-issues'
+    | 'other'
+    | 'none';
   ticketingUrl?: string;
   reviewTools: string[];
   additionalServers: string[];

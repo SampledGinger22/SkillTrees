@@ -10,10 +10,7 @@ const CAMEL_CASE = /^[a-z][a-zA-Z0-9]*$/;
  * Detect schema naming convention drift.
  * Checks field names against adopted naming pattern (camelCase or snake_case).
  */
-export function detectSchemaDrift(
-  result: SchemaResult,
-  adoptedPatterns: string[],
-): string[] {
+export function detectSchemaDrift(result: SchemaResult, adoptedPatterns: string[]): string[] {
   const findings: string[] = [];
 
   const namingPattern = adoptedPatterns.find((p) => p.startsWith('naming:'));
@@ -29,7 +26,11 @@ export function detectSchemaDrift(
 
       if (convention === 'camelCase' && SNAKE_CASE.test(field.name) && field.name.includes('_')) {
         findings.push(`${model.name}.${field.name} uses snake_case (expected camelCase)`);
-      } else if (convention === 'snake_case' && CAMEL_CASE.test(field.name) && field.name !== field.name.toLowerCase()) {
+      } else if (
+        convention === 'snake_case' &&
+        CAMEL_CASE.test(field.name) &&
+        field.name !== field.name.toLowerCase()
+      ) {
         findings.push(`${model.name}.${field.name} uses camelCase (expected snake_case)`);
       }
     }
@@ -41,10 +42,7 @@ export function detectSchemaDrift(
 /**
  * Detect workflow drift: routes missing auth middleware when auth pattern is adopted.
  */
-export function detectWorkflowDrift(
-  result: WorkflowResult,
-  adoptedPatterns: string[],
-): string[] {
+export function detectWorkflowDrift(result: WorkflowResult, adoptedPatterns: string[]): string[] {
   const findings: string[] = [];
 
   const hasAuthPattern = adoptedPatterns.includes('middleware:auth');
@@ -83,10 +81,7 @@ export function detectDependencyDrift(
 /**
  * Detect purity drift: purity percentage dropping below baseline.
  */
-export function detectPurityDrift(
-  result: PurityResult,
-  adoptedPatterns: string[],
-): string[] {
+export function detectPurityDrift(result: PurityResult, adoptedPatterns: string[]): string[] {
   const findings: string[] = [];
 
   const baselinePattern = adoptedPatterns.find((p) => p.startsWith('purity-baseline:'));

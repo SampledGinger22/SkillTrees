@@ -1,12 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { ScannerRegistry } from '../../src/scanners/registry.js';
 import type { Scanner, ScanResult } from '../../src/scanners/types.js';
-import type { ScanContext } from '../../src/pipeline/context.js';
 
-function createMockScanner(
-  name: string,
-  applies: boolean = true,
-): Scanner<string> {
+function createMockScanner(name: string, applies: boolean = true): Scanner<string> {
   return {
     name,
     category: 'stack',
@@ -46,9 +42,7 @@ describe('ScannerRegistry', () => {
     const registry = new ScannerRegistry();
     registry.register(createMockScanner('dup'));
 
-    expect(() => registry.register(createMockScanner('dup'))).toThrow(
-      /already registered/i,
-    );
+    expect(() => registry.register(createMockScanner('dup'))).toThrow(/already registered/i);
   });
 
   it('getByCategory() returns scanners filtered by category', () => {

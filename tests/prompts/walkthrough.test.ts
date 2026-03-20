@@ -229,9 +229,7 @@ describe('Walkthrough', () => {
 
     it('shows confidence indicators for each field', async () => {
       const context = createMockScanContext();
-      vi.mocked(p.confirm)
-        .mockResolvedValueOnce(false)
-        .mockResolvedValueOnce(true);
+      vi.mocked(p.confirm).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
@@ -247,9 +245,7 @@ describe('Walkthrough', () => {
       const conf = stackData['confidence'] as Record<string, string>;
       conf['lintCommand'] = 'LOW';
       vi.mocked(p.text).mockResolvedValue('eslint .');
-      vi.mocked(p.confirm)
-        .mockResolvedValueOnce(false)
-        .mockResolvedValueOnce(true);
+      vi.mocked(p.confirm).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
@@ -259,9 +255,7 @@ describe('Walkthrough', () => {
     it('shows HIGH/MEDIUM fields as accept/edit choice', async () => {
       const context = createMockScanContext();
       vi.mocked(p.select).mockResolvedValue('accept');
-      vi.mocked(p.confirm)
-        .mockResolvedValueOnce(false)
-        .mockResolvedValueOnce(true);
+      vi.mocked(p.confirm).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
@@ -271,9 +265,7 @@ describe('Walkthrough', () => {
     it('shows partial patterns (40-70%) with adopt/ignore choice', async () => {
       const context = createMockScanContext();
       vi.mocked(p.select).mockResolvedValue('adopt');
-      vi.mocked(p.confirm)
-        .mockResolvedValueOnce(false)
-        .mockResolvedValueOnce(true);
+      vi.mocked(p.confirm).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
@@ -288,24 +280,20 @@ describe('Walkthrough', () => {
     it('shows auto-adopted patterns (>70%) for confirmation', async () => {
       const context = createMockScanContext();
       vi.mocked(p.select).mockResolvedValue('adopt');
-      vi.mocked(p.confirm)
-        .mockResolvedValueOnce(false)
-        .mockResolvedValueOnce(true);
+      vi.mocked(p.confirm).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
       await runWalkthrough(context);
 
       const logInfoCalls = vi.mocked(p.log.info).mock.calls;
-      const adoptedCall = logInfoCalls.find((call) =>
-        String(call[0]).includes('named-exports'),
-      );
+      const adoptedCall = logInfoCalls.find((call) => String(call[0]).includes('named-exports'));
       expect(adoptedCall).toBeDefined();
     });
 
     it('shows final summary with all confirmed values and asks proceed/cancel', async () => {
       const context = createMockScanContext();
       vi.mocked(p.confirm)
-        .mockResolvedValueOnce(false)  // custom skills? no
-        .mockResolvedValueOnce(true);  // proceed? yes
+        .mockResolvedValueOnce(false) // custom skills? no
+        .mockResolvedValueOnce(true); // proceed? yes
 
       const result = await runWalkthrough(context);
 
@@ -333,9 +321,9 @@ describe('Walkthrough', () => {
       vi.mocked(p.select).mockResolvedValue('accept');
       // confirm calls: custom skills? yes, add another? no, proceed? yes
       vi.mocked(p.confirm)
-        .mockResolvedValueOnce(true)   // custom skills? yes
-        .mockResolvedValueOnce(false)  // add another? no
-        .mockResolvedValueOnce(true);  // proceed? yes
+        .mockResolvedValueOnce(true) // custom skills? yes
+        .mockResolvedValueOnce(false) // add another? no
+        .mockResolvedValueOnce(true); // proceed? yes
       vi.mocked(p.text).mockResolvedValue('my-custom-skill');
 
       const result = await runWalkthrough(context);

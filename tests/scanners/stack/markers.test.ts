@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { MARKERS, type StackMarker } from '../../../src/scanners/stack/markers.js';
+import { MARKERS } from '../../../src/scanners/stack/markers.js';
 
 describe('StackMarker database', () => {
   it('should contain markers for at least 6 ecosystems', () => {

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { makeWalkthrough, makeDiscussion } from './fixtures.js';
 
 // Type imports for compile-time checks
-import type { AgentName, ModelTier, ReviewSettings } from '../../../../src/shared/types.js';
+import type { AgentName } from '../../../../src/shared/types.js';
 
 // Implementation imports
 import {
@@ -144,8 +144,14 @@ describe('buildAgentFile', () => {
 
 describe('domainAuthoritySection', () => {
   const allAgents: AgentName[] = [
-    'engineer', 'tester', 'qa', 'security',
-    'tpm', 'support', 'pr-reviewer', 'adversarial',
+    'engineer',
+    'tester',
+    'qa',
+    'security',
+    'tpm',
+    'support',
+    'pr-reviewer',
+    'adversarial',
   ];
 
   it('produces markdown with Authority & Boundaries heading', () => {
@@ -197,7 +203,14 @@ describe('AGENT_TOOLS', () => {
     expect(AGENT_TOOLS.tester).toEqual(['Read', 'Glob', 'Grep', 'Bash', 'Write', 'Edit']);
   });
 
-  const readOnlyAgents: AgentName[] = ['qa', 'security', 'tpm', 'support', 'pr-reviewer', 'adversarial'];
+  const readOnlyAgents: AgentName[] = [
+    'qa',
+    'security',
+    'tpm',
+    'support',
+    'pr-reviewer',
+    'adversarial',
+  ];
 
   for (const agent of readOnlyAgents) {
     it(`gives ${agent} read-only tools (Read, Glob, Grep, Bash)`, () => {

@@ -52,4 +52,10 @@ export interface DiscussionResult {
   integrations?: IntegrationAnswers;
 }
 
-export type DiscussionCategory = 'workflow' | 'conventions' | 'autonomy' | 'tribal' | 'compliance' | 'integrations';
+export type DiscussionCategory =
+  | 'workflow'
+  | 'conventions'
+  | 'autonomy'
+  | 'tribal'
+  | 'compliance'
+  | 'integrations';

@@ -22,7 +22,7 @@ import {
 
 export function generateSpecSkill(
   walkthrough: WalkthroughResult,
-  discussion: DiscussionResult,
+  _discussion: DiscussionResult,
 ): GeneratedFile[] {
   const stack = buildStackArray(walkthrough);
   const projectType = inferProjectType(walkthrough);

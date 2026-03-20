@@ -98,7 +98,7 @@ export async function runConnectionTestWithRetry(
   servers: Record<string, McpServerConfig>,
   askRetry: (failedNames: string[]) => Promise<boolean>,
 ): Promise<Record<string, ConnectionTestResult>> {
-  let results = await testMcpConnections(servers);
+  const results = await testMcpConnections(servers);
   let retryCount = 0;
 
   while (retryCount < MAX_RETRIES) {

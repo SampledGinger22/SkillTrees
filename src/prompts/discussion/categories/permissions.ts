@@ -61,9 +61,7 @@ export async function reviewPermissions(
   }
 
   // Display deny list
-  const denyDisplay = config.deny
-    .map((entry, i) => `  ${pc.red(`${i + 1}.`)} ${entry}`)
-    .join('\n');
+  const denyDisplay = config.deny.map((entry, i) => `  ${pc.red(`${i + 1}.`)} ${entry}`).join('\n');
   p.log.info(`${pc.bold('Denied operations:')}\n${denyDisplay}`);
 
   // Ask if user wants to whitelist any denies

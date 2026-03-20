@@ -19,16 +19,15 @@ import {
 } from './shared.js';
 import { AGENT_TOOLS } from './tools.js';
 
-function buildQaBody(
-  walkthrough: WalkthroughResult,
-  discussion: DiscussionResult,
-): string {
+function buildQaBody(walkthrough: WalkthroughResult, discussion: DiscussionResult): string {
   const lines: string[] = [];
 
   // Role introduction
   lines.push('# QA Agent');
   lines.push('');
-  lines.push('You are the QA specialist for this project. Your mission is to validate that requirements are met, identify edge cases, and ensure no regressions are introduced.');
+  lines.push(
+    'You are the QA specialist for this project. Your mission is to validate that requirements are met, identify edge cases, and ensure no regressions are introduced.',
+  );
   lines.push('');
 
   // Domain authority
@@ -56,7 +55,9 @@ function buildQaBody(
   lines.push('## Validation Approach');
   lines.push('');
   lines.push('### Edge Case Identification');
-  lines.push('- Identify boundary conditions: empty inputs, maximum values, null/undefined, special characters');
+  lines.push(
+    '- Identify boundary conditions: empty inputs, maximum values, null/undefined, special characters',
+  );
   lines.push('- Check error handling: network failures, timeout, permission denied, invalid state');
   lines.push('- Test concurrent access patterns where applicable');
   lines.push('');
@@ -99,7 +100,8 @@ export function generateQaAgent(
 
   const def: AgentDefinition = {
     name: 'qa',
-    description: 'QA specialist for acceptance testing, edge case validation, and regression checking. Use to verify features meet requirements and no regressions are introduced.',
+    description:
+      'QA specialist for acceptance testing, edge case validation, and regression checking. Use to verify features meet requirements and no regressions are introduced.',
     model: MODEL_TIER_MAP.balanced,
     tier: 'balanced',
     tools: AGENT_TOOLS.qa,
@@ -110,9 +112,11 @@ export function generateQaAgent(
 
   const body = buildQaBody(walkthrough, discussion);
 
-  return [{
-    path: '.claude/agents/st-qa.md',
-    content: buildAgentFile(def, body),
-    description: 'QA agent config (balanced tier)',
-  }];
+  return [
+    {
+      path: '.claude/agents/st-qa.md',
+      content: buildAgentFile(def, body),
+      description: 'QA agent config (balanced tier)',
+    },
+  ];
 }

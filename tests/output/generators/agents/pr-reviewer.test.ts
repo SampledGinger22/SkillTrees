@@ -5,9 +5,7 @@ import { generatePrReviewerAgent } from '../../../../src/output/generators/agent
 describe('generatePrReviewerAgent', () => {
   const walkthrough = makeWalkthrough({
     patterns: {
-      adopted: [
-        { name: 'Barrel Exports', description: 'index.ts re-exports', adoptionRate: 0.9 },
-      ],
+      adopted: [{ name: 'Barrel Exports', description: 'index.ts re-exports', adoptionRate: 0.9 }],
       rejected: [],
       confirmed: [],
     },

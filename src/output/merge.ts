@@ -39,10 +39,7 @@ export function mergeMarkedContent(existing: string, generated: string): string 
  * - Returns formatted JSON string with 2-space indent
  * - If existing is empty/invalid: returns just the generated object as JSON
  */
-export function mergeSettingsJson(
-  existing: string,
-  generated: Record<string, unknown>,
-): string {
+export function mergeSettingsJson(existing: string, generated: Record<string, unknown>): string {
   let parsed: Record<string, unknown> = {};
 
   if (existing.trim()) {

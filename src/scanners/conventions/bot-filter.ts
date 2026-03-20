@@ -23,9 +23,7 @@ export function filterBotCommits(commits: GitCommit[]): GitCommit[] {
     const authorLower = commit.author_name.toLowerCase();
     const emailLower = commit.author_email.toLowerCase();
     return !KNOWN_BOTS.some(
-      (bot) =>
-        authorLower.includes(bot.toLowerCase()) ||
-        emailLower.includes(bot.toLowerCase()),
+      (bot) => authorLower.includes(bot.toLowerCase()) || emailLower.includes(bot.toLowerCase()),
     );
   });
 }

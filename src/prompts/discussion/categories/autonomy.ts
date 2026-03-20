@@ -43,7 +43,10 @@ export async function askAutonomy(): Promise<AutonomyAnswers> {
     options: [
       { value: 'strict', label: 'Strict - Only explicitly allowed operations' },
       { value: 'standard', label: 'Standard - Common operations allowed, dangerous denied' },
-      { value: 'permissive', label: 'Permissive - Most operations allowed, only truly destructive denied' },
+      {
+        value: 'permissive',
+        label: 'Permissive - Most operations allowed, only truly destructive denied',
+      },
     ],
   });
   handleCancel(trustLevel);

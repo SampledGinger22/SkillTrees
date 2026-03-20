@@ -20,7 +20,9 @@ export function generateSessionContinuitySection(): string {
   lines.push('');
   lines.push('When starting or resuming work, check these files for project context:');
   lines.push('');
-  lines.push('- **`.claude/skilltrees-state.json`** -- Project state, scan results, and architectural decisions');
+  lines.push(
+    '- **`.claude/skilltrees-state.json`** -- Project state, scan results, and architectural decisions',
+  );
   lines.push('- **`.claude/maps/`** -- Deep analysis maps (schema, workflow, dependency, purity)');
   lines.push('');
   lines.push('Read the state file first to understand project conventions, then consult');

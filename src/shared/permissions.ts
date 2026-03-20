@@ -24,12 +24,7 @@ export const UNIVERSAL_DENY_LIST: string[] = [
 ];
 
 /** Files that should be read-only (deny Edit but allow Read). */
-const READ_ONLY_PATTERNS: string[] = [
-  '*.lock',
-  'docker-compose.yml',
-  'Makefile',
-  '.github/**',
-];
+const READ_ONLY_PATTERNS: string[] = ['*.lock', 'docker-compose.yml', 'Makefile', '.github/**'];
 
 /**
  * Standard trust level additions: safe git read operations and standard dev ops.
@@ -118,9 +113,7 @@ export function buildPermissions(
   }
 
   // Remove matching entries from deny list
-  const filteredDeny = deny.filter(
-    (entry) => !userAdditions.remove.includes(entry),
-  );
+  const filteredDeny = deny.filter((entry) => !userAdditions.remove.includes(entry));
 
   return { allow, deny: filteredDeny };
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { existsSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createTempRepo, cleanupTempRepo } from '../helpers/fixtures.js';
 
@@ -85,9 +85,7 @@ describe('CLI integration', () => {
   it('--dry-run flag propagates through pipeline to writer', async () => {
     // This test validates the flag propagation concept
     // The CLI wires dryRun through the entire pipeline
-    vi.mocked(p.confirm)
-      .mockResolvedValueOnce(false)
-      .mockResolvedValueOnce(true);
+    vi.mocked(p.confirm).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
     // We test that the dryRun option structure is correct
     const { createScanContext } = await import('../../src/pipeline/context.js');

@@ -16,11 +16,7 @@ export async function confirmCodeConventions(
     results.indentation.confidence,
   );
 
-  const quotes = await presentField(
-    'Quotes',
-    results.quotes.value,
-    results.quotes.confidence,
-  );
+  const quotes = await presentField('Quotes', results.quotes.value, results.quotes.confidence);
 
   const naming = await presentField(
     'Naming Style',

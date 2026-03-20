@@ -15,9 +15,7 @@
  * Type is 'agent' which spawns a subagent with full tool access.
  * Timeout is 600 seconds (10 minutes) to accommodate multi-round fix cycle.
  */
-export function generatePrFeedbackHook(
-  prFeedbackEnabled: boolean,
-): Record<string, unknown> | null {
+export function generatePrFeedbackHook(prFeedbackEnabled: boolean): Record<string, unknown> | null {
   if (!prFeedbackEnabled) {
     return null;
   }
@@ -45,8 +43,7 @@ If the command does not contain "git push", exit immediately with no action.`,
             timeout: 600,
           },
         ],
-        description:
-          'PR feedback monitoring agent - auto-addresses review comments after push',
+        description: 'PR feedback monitoring agent - auto-addresses review comments after push',
       },
     ],
   };

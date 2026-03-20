@@ -2,8 +2,10 @@ import type { TrustLevel } from '../../shared/permissions.js';
 
 const TRUST_DESCRIPTIONS: Record<TrustLevel, string> = {
   strict: 'Only explicitly allowed operations permitted. Maximum security, minimal autonomy.',
-  standard: 'Common development operations allowed, dangerous operations denied. Balanced security and productivity.',
-  permissive: 'Most operations allowed, only truly destructive operations denied. Maximum autonomy.',
+  standard:
+    'Common development operations allowed, dangerous operations denied. Balanced security and productivity.',
+  permissive:
+    'Most operations allowed, only truly destructive operations denied. Maximum autonomy.',
 };
 
 /**
@@ -58,13 +60,17 @@ export function generateOnboardingSummary(
   lines.push('## Next Steps');
   lines.push('');
   lines.push('- Claude Code will now follow conventions in CLAUDE.md');
-  lines.push('- Use `/st:fix-bug` and `/st:add-feature` for structured workflows (generated in Phase 3)');
+  lines.push(
+    '- Use `/st:fix-bug` and `/st:add-feature` for structured workflows (generated in Phase 3)',
+  );
   lines.push('- Review `.claude/docs/` for detailed reference documentation');
   lines.push('- Re-run SkillTrees to update configuration if your project changes');
   lines.push('');
 
   // Deny rule reliability note
-  lines.push('> **Note:** For critical security boundaries, PreToolUse hooks provide more reliable enforcement than deny rules alone.');
+  lines.push(
+    '> **Note:** For critical security boundaries, PreToolUse hooks provide more reliable enforcement than deny rules alone.',
+  );
 
   return lines.join('\n');
 }

@@ -24,5 +24,5 @@ export function createTempRepo(files: Record<string, string>): string {
  * Remove a temporary test repo directory.
  */
 export function cleanupTempRepo(path: string): void {
-  rmSync(path, { recursive: true, force: true });
+  rmSync(path, { recursive: true, force: true, maxRetries: 3 });
 }

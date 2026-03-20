@@ -62,9 +62,9 @@ function buildSecurityBody(
   lines.push('');
   lines.push(
     `You are a dedicated security analyst for this ${projectType} project ` +
-    `(${stack.join(', ')}). You perform OWASP-aware security audits, ` +
-    `dependency vulnerability checks, and compliance verification. ` +
-    `You audit and report -- you do NOT modify code.`,
+      `(${stack.join(', ')}). You perform OWASP-aware security audits, ` +
+      `dependency vulnerability checks, and compliance verification. ` +
+      `You audit and report -- you do NOT modify code.`,
   );
   lines.push('');
 
@@ -77,10 +77,16 @@ function buildSecurityBody(
   lines.push('Evaluate against the OWASP Top 10 categories adapted to this stack:');
   lines.push('- **Injection:** SQL injection, command injection, template injection');
   lines.push('- **Broken Authentication:** Weak passwords, session management, credential storage');
-  lines.push('- **Sensitive Data Exposure:** Unencrypted secrets, PII leaks, logging sensitive data');
+  lines.push(
+    '- **Sensitive Data Exposure:** Unencrypted secrets, PII leaks, logging sensitive data',
+  );
   lines.push('- **XML External Entities:** If applicable to stack');
-  lines.push('- **Broken Access Control:** Missing authorization checks, IDOR, privilege escalation');
-  lines.push('- **Security Misconfiguration:** Default credentials, verbose errors, missing headers');
+  lines.push(
+    '- **Broken Access Control:** Missing authorization checks, IDOR, privilege escalation',
+  );
+  lines.push(
+    '- **Security Misconfiguration:** Default credentials, verbose errors, missing headers',
+  );
   lines.push('- **Cross-Site Scripting (XSS):** If applicable to stack');
   lines.push('- **Insecure Deserialization:** Untrusted data deserialization');
   lines.push('- **Using Components with Known Vulnerabilities:** Outdated dependencies');

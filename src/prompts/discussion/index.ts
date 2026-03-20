@@ -22,9 +22,7 @@ const CATEGORY_LABELS: Record<DiscussionCategory, string> = {
 /**
  * Check if persisted state has discussion answers from a previous run.
  */
-function getExistingAnswers(
-  state: PersistedState | null,
-): DiscussionResult | null {
+function getExistingAnswers(state: PersistedState | null): DiscussionResult | null {
   if (!state) return null;
   const answers = state.discussionAnswers;
   if (!answers) return null;
@@ -77,33 +75,25 @@ export async function runDiscussion(
 
     const categoriesToUpdate = await p.multiselect({
       message: 'Which categories do you want to update?',
-      options: (
-        Object.entries(CATEGORY_LABELS) as [DiscussionCategory, string][]
-      ).map(([value, label]) => ({ value, label })),
+      options: (Object.entries(CATEGORY_LABELS) as [DiscussionCategory, string][]).map(
+        ([value, label]) => ({ value, label }),
+      ),
     });
     handleCancel(categoriesToUpdate);
 
     const selected = new Set(categoriesToUpdate as DiscussionCategory[]);
 
-    const workflow = selected.has('workflow')
-      ? await askWorkflow(walkthrough)
-      : existing.workflow;
+    const workflow = selected.has('workflow') ? await askWorkflow(walkthrough) : existing.workflow;
 
     const conventions = selected.has('conventions')
       ? await askConventions(walkthrough)
       : existing.conventions;
 
-    const autonomy = selected.has('autonomy')
-      ? await askAutonomy()
-      : existing.autonomy;
+    const autonomy = selected.has('autonomy') ? await askAutonomy() : existing.autonomy;
 
-    const tribal = selected.has('tribal')
-      ? await askTribal()
-      : existing.tribal;
+    const tribal = selected.has('tribal') ? await askTribal() : existing.tribal;
 
-    const compliance = selected.has('compliance')
-      ? await askCompliance()
-      : existing.compliance;
+    const compliance = selected.has('compliance') ? await askCompliance() : existing.compliance;
 
     const integrations = selected.has('integrations')
       ? await askIntegrations(walkthrough)

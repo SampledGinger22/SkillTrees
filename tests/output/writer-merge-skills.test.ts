@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createTempRepo, cleanupTempRepo } from '../helpers/fixtures.js';
 
@@ -128,15 +128,9 @@ describe('Skill and best-practices merge markers', () => {
     const walkthrough = createMockWalkthroughResult();
     const discussion = createMockDiscussion();
 
-    await writeOutputFiles(
-      walkthrough,
-      discussion,
-      DEFAULT_PERMS,
-      tempDir,
-      false,
-      undefined,
-      ['fix-bug'],
-    );
+    await writeOutputFiles(walkthrough, discussion, DEFAULT_PERMS, tempDir, false, undefined, [
+      'fix-bug',
+    ]);
 
     // Find SKILL.md for fix-bug
     const skillPath = join(tempDir, 'skills', 'st-fix-bug', 'SKILL.md');
@@ -259,15 +253,9 @@ describe('Skill and best-practices merge markers', () => {
     const discussion = createMockDiscussion();
 
     // First run: generates fresh skill file with markers
-    await writeOutputFiles(
-      walkthrough,
-      discussion,
-      DEFAULT_PERMS,
-      tempDir,
-      false,
-      undefined,
-      ['fix-bug'],
-    );
+    await writeOutputFiles(walkthrough, discussion, DEFAULT_PERMS, tempDir, false, undefined, [
+      'fix-bug',
+    ]);
 
     const skillPath = join(tempDir, 'skills', 'st-fix-bug', 'SKILL.md');
     const firstRunContent = readFileSync(skillPath, 'utf-8');

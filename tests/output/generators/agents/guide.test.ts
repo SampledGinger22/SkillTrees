@@ -34,7 +34,16 @@ describe('generateGuide', () => {
 
   it('contains a section for each of the 8 agents in the table', () => {
     const result = generateGuide(walkthrough, discussion);
-    const agentNames = ['engineer', 'tester', 'qa', 'security', 'tpm', 'support', 'pr-reviewer', 'adversarial'];
+    const agentNames = [
+      'engineer',
+      'tester',
+      'qa',
+      'security',
+      'tpm',
+      'support',
+      'pr-reviewer',
+      'adversarial',
+    ];
     for (const name of agentNames) {
       expect(result.content).toContain(`st-${name}`);
     }

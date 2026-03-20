@@ -48,14 +48,10 @@ export function genericTemplate(
 
   const conventions = discussion.conventions.additionalConventions ?? '';
   if (conventions.toLowerCase().includes('solid')) {
-    extendedGuidance.push(
-      'Apply SOLID principles for maintainable architecture',
-    );
+    extendedGuidance.push('Apply SOLID principles for maintainable architecture');
   }
   if (conventions.toLowerCase().includes('dry')) {
-    extendedGuidance.push(
-      'Apply DRY: extract shared logic into reusable modules',
-    );
+    extendedGuidance.push('Apply DRY: extract shared logic into reusable modules');
   }
 
   return { coreRules, thisProject, extendedGuidance };

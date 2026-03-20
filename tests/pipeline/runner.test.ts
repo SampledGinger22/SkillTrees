@@ -62,9 +62,7 @@ describe('runPipeline', () => {
 
   it('skips scanners where appliesTo() returns false', async () => {
     const registry = new ScannerRegistry();
-    registry.register(
-      createMockScanner('skipped', { applies: false }),
-    );
+    registry.register(createMockScanner('skipped', { applies: false }));
     registry.register(createMockScanner('included'));
     const context = createScanContext('/tmp/test', {});
 

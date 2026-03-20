@@ -17,9 +17,7 @@ export interface PartialPatternResult {
   nonAdherentFiles: string[];
 }
 
-export function analyzePartialPatterns(
-  patterns: DetectedPattern[],
-): PartialPatternResult[] {
+export function analyzePartialPatterns(patterns: DetectedPattern[]): PartialPatternResult[] {
   return patterns.map((pattern) => {
     const total = pattern.applicableFiles.length;
     const adherent = pattern.adherentFiles.length;

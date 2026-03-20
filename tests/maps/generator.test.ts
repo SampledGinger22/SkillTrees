@@ -30,9 +30,7 @@ describe('generateAllMaps', () => {
     category: 'workflows',
     data: {
       frameworkType: 'express',
-      routes: [
-        { method: 'GET', path: '/users', handler: 'getUsers', file: 'routes.ts' },
-      ],
+      routes: [{ method: 'GET', path: '/users', handler: 'getUsers', file: 'routes.ts' }],
     },
     confidence: 'MEDIUM',
     warnings: [],
@@ -91,22 +89,14 @@ describe('generateAllMaps', () => {
   });
 
   it('skips schema map when schema scanner result is missing', () => {
-    const maps = generateAllMaps(
-      [workflowResult, depResult, purityResult],
-      'manual',
-      [],
-    );
+    const maps = generateAllMaps([workflowResult, depResult, purityResult], 'manual', []);
     const paths = maps.map((m) => m.path);
     expect(paths).not.toContain('.claude/maps/schema-map.md');
     expect(paths).toContain('.claude/maps/workflow-map.md');
   });
 
   it('skips workflow map when workflow result is missing', () => {
-    const maps = generateAllMaps(
-      [schemaResult, depResult, purityResult],
-      'manual',
-      [],
-    );
+    const maps = generateAllMaps([schemaResult, depResult, purityResult], 'manual', []);
     const paths = maps.map((m) => m.path);
     expect(paths).not.toContain('.claude/maps/workflow-map.md');
     expect(paths).toContain('.claude/maps/schema-map.md');
@@ -118,11 +108,7 @@ describe('generateAllMaps', () => {
   });
 
   it('passes adoptedPatterns to renderers for drift detection', () => {
-    const maps = generateAllMaps(
-      [depResult],
-      'manual',
-      ['max-fan-out:5'],
-    );
+    const maps = generateAllMaps([depResult], 'manual', ['max-fan-out:5']);
     // Since depResult has empty highFanOut, no drift should appear
     expect(maps).toHaveLength(1);
     expect(maps[0].content).not.toContain('## Drift');

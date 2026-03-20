@@ -33,8 +33,7 @@ export async function runPipeline(
         }
       }
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : String(error);
+      const message = error instanceof Error ? error.message : String(error);
       log.warn(`Scanner "${scanner.name}" failed: ${message}`);
       context.warnings.push({
         scanner: scanner.name,

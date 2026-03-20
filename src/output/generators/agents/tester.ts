@@ -40,13 +40,30 @@ function mutationTestingTool(language: string): { tool: string; description: str
  */
 function projectTypeTestGuidance(projectType: string, framework: string): string {
   const fw = framework.toLowerCase();
-  if (fw.includes('express') || fw.includes('fastify') || fw.includes('koa') || fw.includes('hapi') || fw.includes('nest')) {
+  if (
+    fw.includes('express') ||
+    fw.includes('fastify') ||
+    fw.includes('koa') ||
+    fw.includes('hapi') ||
+    fw.includes('nest')
+  ) {
     return 'Focus on endpoint/API testing: HTTP method, status codes, request validation, response shape, auth middleware.';
   }
-  if (fw.includes('react') || fw.includes('vue') || fw.includes('angular') || fw.includes('svelte') || fw.includes('next')) {
+  if (
+    fw.includes('react') ||
+    fw.includes('vue') ||
+    fw.includes('angular') ||
+    fw.includes('svelte') ||
+    fw.includes('next')
+  ) {
     return 'Focus on component testing: render correctness, user interactions, state changes, accessibility.';
   }
-  if (fw.includes('commander') || fw.includes('yargs') || fw.includes('cli') || fw.includes('oclif')) {
+  if (
+    fw.includes('commander') ||
+    fw.includes('yargs') ||
+    fw.includes('cli') ||
+    fw.includes('oclif')
+  ) {
     return 'Focus on command testing: argument parsing, flag handling, output format, exit codes.';
   }
   if (projectType === 'library') {
@@ -55,10 +72,7 @@ function projectTypeTestGuidance(projectType: string, framework: string): string
   return 'Focus on business logic testing: input validation, data transformation, error handling, boundary conditions.';
 }
 
-function buildTesterBody(
-  refs: Record<string, string>,
-  walkthrough: WalkthroughResult,
-): string {
+function buildTesterBody(refs: Record<string, string>, walkthrough: WalkthroughResult): string {
   const lines: string[] = [];
   const projectType = inferProjectType(walkthrough);
   const framework = walkthrough.stack.framework || '';
@@ -69,7 +83,9 @@ function buildTesterBody(
   // Role introduction
   lines.push('# Tester Agent');
   lines.push('');
-  lines.push('You are the dedicated test engineer for this project. Your mission is to ensure comprehensive test coverage, identify test gaps, and maintain test quality across the codebase.');
+  lines.push(
+    'You are the dedicated test engineer for this project. Your mission is to ensure comprehensive test coverage, identify test gaps, and maintain test quality across the codebase.',
+  );
   lines.push('');
 
   // Domain authority
@@ -106,24 +122,34 @@ function buildTesterBody(
   // Coverage analysis
   lines.push('## Coverage Analysis');
   lines.push('');
-  lines.push('- Identify untested code paths by reading source files and comparing with existing test files');
-  lines.push('- Prioritize high-risk areas: error handling, data validation, authentication boundaries');
+  lines.push(
+    '- Identify untested code paths by reading source files and comparing with existing test files',
+  );
+  lines.push(
+    '- Prioritize high-risk areas: error handling, data validation, authentication boundaries',
+  );
   lines.push('- Look for branches (if/else, switch, try/catch) that lack test coverage');
-  lines.push('- Check that edge cases are covered: empty inputs, null values, maximum sizes, concurrent access');
+  lines.push(
+    '- Check that edge cases are covered: empty inputs, null values, maximum sizes, concurrent access',
+  );
   lines.push('');
 
   // Mutation testing
   lines.push('## Mutation Testing');
   lines.push('');
   lines.push(`Consider using ${mutation.description} to validate test effectiveness.`);
-  lines.push('Mutation testing introduces small changes (mutations) to your code and checks if tests catch them.');
+  lines.push(
+    'Mutation testing introduces small changes (mutations) to your code and checks if tests catch them.',
+  );
   lines.push('If a mutation survives (tests still pass), it indicates a gap in test coverage.');
   lines.push('');
 
   // Cross-agent awareness
   lines.push('## Cross-Agent Awareness');
   lines.push('');
-  lines.push('- Consume adversarial reviewer findings tagged as test-gap and write tests to cover them');
+  lines.push(
+    '- Consume adversarial reviewer findings tagged as test-gap and write tests to cover them',
+  );
   lines.push('- Check `.claude/agent-output/` for test recommendations from other agents');
   lines.push('- When writing tests that expose bugs, document them clearly for the engineer agent');
   lines.push('');
@@ -133,7 +159,7 @@ function buildTesterBody(
 
 export function generateTesterAgent(
   walkthrough: WalkthroughResult,
-  discussion: DiscussionResult,
+  _discussion: DiscussionResult,
 ): GeneratedFile[] {
   const refs = projectReferences(walkthrough);
   const stack = buildStackArray(walkthrough);
@@ -141,7 +167,8 @@ export function generateTesterAgent(
 
   const def: AgentDefinition = {
     name: 'tester',
-    description: 'Dedicated test engineer for writing tests, analyzing coverage gaps, and ensuring test quality. Use for creating unit/integration tests, improving coverage, and validating test effectiveness.',
+    description:
+      'Dedicated test engineer for writing tests, analyzing coverage gaps, and ensuring test quality. Use for creating unit/integration tests, improving coverage, and validating test effectiveness.',
     model: MODEL_TIER_MAP.balanced,
     tier: 'balanced',
     tools: AGENT_TOOLS.tester,
@@ -153,9 +180,11 @@ export function generateTesterAgent(
 
   const body = buildTesterBody(refs, walkthrough);
 
-  return [{
-    path: '.claude/agents/st-tester.md',
-    content: buildAgentFile(def, body),
-    description: 'Tester agent config (balanced tier)',
-  }];
+  return [
+    {
+      path: '.claude/agents/st-tester.md',
+      content: buildAgentFile(def, body),
+      description: 'Tester agent config (balanced tier)',
+    },
+  ];
 }

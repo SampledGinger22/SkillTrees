@@ -17,7 +17,10 @@ import { pythonTemplate } from './templates/python.js';
 import { genericTemplate } from './templates/generic.js';
 
 type TechDetector = (walkthrough: WalkthroughResult) => boolean;
-type TechTemplate = (walkthrough: WalkthroughResult, discussion: DiscussionResult) => BestPracticesTier;
+type TechTemplate = (
+  walkthrough: WalkthroughResult,
+  discussion: DiscussionResult,
+) => BestPracticesTier;
 
 interface TechEntry {
   detect: TechDetector;

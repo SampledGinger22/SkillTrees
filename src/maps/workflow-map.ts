@@ -15,9 +15,10 @@ function extractEntityHints(routes: RouteInfo[]): string[] {
       // Capitalize first letter to match model names
       const capitalized = seg.charAt(0).toUpperCase() + seg.slice(1);
       // Remove trailing 's' for basic pluralization
-      const singular = capitalized.endsWith('s') && capitalized.length > 2
-        ? capitalized.slice(0, -1)
-        : capitalized;
+      const singular =
+        capitalized.endsWith('s') && capitalized.length > 2
+          ? capitalized.slice(0, -1)
+          : capitalized;
       hints.add(singular);
     }
   }
@@ -36,11 +37,13 @@ export function renderWorkflowMap(
   const lines: string[] = [];
 
   // Frontmatter
-  lines.push(buildMapFrontmatter({
-    domain: 'workflow',
-    triggeredBy,
-    scannerVersion: '1.0.0',
-  }));
+  lines.push(
+    buildMapFrontmatter({
+      domain: 'workflow',
+      triggeredBy,
+      scannerVersion: '1.0.0',
+    }),
+  );
   lines.push('');
 
   // Title
@@ -66,15 +69,18 @@ export function renderWorkflowMap(
       lines.push('');
 
       for (const route of routes) {
-        const middlewareStr = route.middleware && route.middleware.length > 0
-          ? ` [${route.middleware.join(', ')}]`
-          : '';
+        const middlewareStr =
+          route.middleware && route.middleware.length > 0
+            ? ` [${route.middleware.join(', ')}]`
+            : '';
         const indicators: string[] = [];
         if (route.hasAuth) indicators.push('{auth}');
         if (route.hasValidation) indicators.push('{validated}');
         const indicatorStr = indicators.length > 0 ? ' ' + indicators.join(' ') : '';
 
-        lines.push(`- \`${route.method} ${route.path}\` -> ${route.handler}${middlewareStr}${indicatorStr}`);
+        lines.push(
+          `- \`${route.method} ${route.path}\` -> ${route.handler}${middlewareStr}${indicatorStr}`,
+        );
       }
       lines.push('');
     }

@@ -57,10 +57,14 @@ export function generateReviewPrSkill(
           'Identify the scope of changes -- which files and subsystems are affected',
           'Note the expected behavior changes',
           ...(integrations?.gitPlatform === 'github'
-            ? ['Use GitHub MCP to fetch PR details, changed files, and existing review comments via `get_pull_request` and `list_pull_request_files`.']
+            ? [
+                'Use GitHub MCP to fetch PR details, changed files, and existing review comments via `get_pull_request` and `list_pull_request_files`.',
+              ]
             : []),
           ...(integrations?.gitPlatform === 'gitlab'
-            ? ['Use GitLab MCP to fetch merge request details, changed files, and existing comments via `get_merge_request` and `list_merge_request_changes`.']
+            ? [
+                'Use GitLab MCP to fetch merge request details, changed files, and existing comments via `get_merge_request` and `list_merge_request_changes`.',
+              ]
             : []),
         ],
         successCriteria: [
@@ -77,12 +81,8 @@ export function generateReviewPrSkill(
           'Code quality issues identified',
           'Security concerns flagged',
           'Convention violations noted',
-          ...(strategyLines.length > 0
-            ? ['Structural strategy compliance verified']
-            : []),
-          ...(complianceFrameworks.length > 0
-            ? ['Compliance framework requirements checked']
-            : []),
+          ...(strategyLines.length > 0 ? ['Structural strategy compliance verified'] : []),
+          ...(complianceFrameworks.length > 0 ? ['Compliance framework requirements checked'] : []),
         ],
       },
       {

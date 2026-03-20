@@ -78,7 +78,9 @@ export function generateDocumentChangesSkill(
           'Commit documentation changes with appropriate commit message',
           'Update Jira ticket if referenced in the changes',
           ...(integrations?.ticketingSystem === 'jira'
-            ? ['Use Jira MCP to update the ticket with documentation changes. Call `add_comment` with summary of documentation updates.']
+            ? [
+                'Use Jira MCP to update the ticket with documentation changes. Call `add_comment` with summary of documentation updates.',
+              ]
             : []),
           'Verify all documentation files are properly formatted',
         ],

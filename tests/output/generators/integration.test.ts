@@ -287,9 +287,7 @@ describe('writeOutputFiles integration', () => {
       true,
     );
 
-    const stateFile = result.wouldCreate!.find(
-      (f) => f.path === '.claude/skilltrees-state.json',
-    );
+    const stateFile = result.wouldCreate!.find((f) => f.path === '.claude/skilltrees-state.json');
     expect(stateFile).toBeDefined();
 
     // All preview paths should be in the generated list

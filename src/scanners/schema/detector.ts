@@ -63,7 +63,10 @@ function parsePrismaSchema(content: string): SchemaModel[] {
     const relationships: SchemaModel['relationships'] = [];
     const indexes: SchemaIndex[] = [];
 
-    const lines = body.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//'));
+    const lines = body
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('//'));
 
     for (const line of lines) {
       // Parse @@index and @@unique directives
@@ -102,7 +105,7 @@ function parsePrismaSchema(content: string): SchemaModel[] {
       let defaultMatch: string | null = null;
       if (defaultIdx !== -1) {
         let depth = 0;
-        let start = defaultIdx + '@default('.length;
+        const start = defaultIdx + '@default('.length;
         for (let i = start; i < line.length; i++) {
           if (line[i] === '(') depth++;
           else if (line[i] === ')') {
@@ -139,7 +142,10 @@ function parsePrismaSchema(content: string): SchemaModel[] {
       } else if (isArray) {
         // Array type without explicit @relation is still a relationship
         // Only if the type starts with uppercase (model reference, not scalar)
-        if (fieldType[0] === fieldType[0].toUpperCase() && fieldType[0] !== fieldType[0].toLowerCase()) {
+        if (
+          fieldType[0] === fieldType[0].toUpperCase() &&
+          fieldType[0] !== fieldType[0].toLowerCase()
+        ) {
           relationships.push({ target: fieldType, type: 'one-to-many' });
         }
       }
@@ -180,7 +186,8 @@ function parseTypeORMEntity(content: string, _fileName: string): SchemaModel | n
   }
 
   // Extract @Column fields
-  const columnRegex = /@(?:Column|PrimaryGeneratedColumn|PrimaryColumn)\([^)]*\)\s*\n?\s*(\w+)\s*:\s*(\w+)/g;
+  const columnRegex =
+    /@(?:Column|PrimaryGeneratedColumn|PrimaryColumn)\([^)]*\)\s*\n?\s*(\w+)\s*:\s*(\w+)/g;
   let colMatch;
   while ((colMatch = columnRegex.exec(content)) !== null) {
     fields.push({ name: colMatch[1], type: colMatch[2] });
@@ -226,7 +233,10 @@ function parseDjangoModels(content: string): SchemaModel[] {
     const fields: SchemaField[] = [];
     const relationships: SchemaModel['relationships'] = [];
 
-    const lines = body.split('\n').map((l) => l.trim()).filter((l) => l);
+    const lines = body
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l);
 
     for (const line of lines) {
       const fieldMatch = line.match(/^(\w+)\s*=\s*models\.(\w+)\(/);
@@ -296,10 +306,7 @@ export class SchemaScanner implements Scanner<SchemaResult> {
     return false;
   }
 
-  async scan(
-    repoRoot: string,
-    _context: ScanContext,
-  ): Promise<ScanResult<SchemaResult>> {
+  async scan(repoRoot: string, _context: ScanContext): Promise<ScanResult<SchemaResult>> {
     // Try Prisma first
     const prismaPath = join(repoRoot, 'prisma/schema.prisma');
     const prismaContent = await readFileContent(prismaPath);

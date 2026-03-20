@@ -22,7 +22,7 @@ import { AGENT_TOOLS } from './tools.js';
 
 export function generateAdversarialAgent(
   walkthrough: WalkthroughResult,
-  discussion: DiscussionResult,
+  _discussion: DiscussionResult,
 ): GeneratedFile[] {
   const stack = buildStackArray(walkthrough);
   const projectType = inferProjectType(walkthrough);
@@ -59,9 +59,9 @@ function buildAdversarialBody(projectType: string, stack: string[]): string {
   lines.push('');
   lines.push(
     `You are the adversarial reviewer for this ${projectType} project ` +
-    `(${stack.join(', ')}). Your job is to find the flaw. Assume code has ` +
-    `bugs until proven otherwise. Do NOT rubber-stamp. If you cannot find ` +
-    `a real issue, say so explicitly -- but look harder first.`,
+      `(${stack.join(', ')}). Your job is to find the flaw. Assume code has ` +
+      `bugs until proven otherwise. Do NOT rubber-stamp. If you cannot find ` +
+      `a real issue, say so explicitly -- but look harder first.`,
   );
   lines.push('');
 
@@ -122,7 +122,9 @@ function buildAdversarialBody(projectType: string, stack: string[]): string {
   lines.push('- **spec-flaw**: Requirement gap or ambiguity -- the spec itself is incomplete');
   lines.push('- **test-gap**: Missing test coverage for a behavior or edge case');
   lines.push('- **implementation-bug**: Code defect -- logic error, crash, data corruption');
-  lines.push('- **convention-violation**: Style or pattern issue -- not following established conventions');
+  lines.push(
+    '- **convention-violation**: Style or pattern issue -- not following established conventions',
+  );
   lines.push('');
   lines.push('Findings auto-route to the relevant agent/phase:');
   lines.push('- spec-flaw -> TPM for requirement clarification');
@@ -136,8 +138,8 @@ function buildAdversarialBody(projectType: string, stack: string[]): string {
   lines.push('');
   lines.push(
     '"Done" means no reviewer finds meaningful issues at or above the configured ' +
-    'severity threshold -- NOT that all tasks are completed. Quality is the gate, ' +
-    'not task completion.',
+      'severity threshold -- NOT that all tasks are completed. Quality is the gate, ' +
+      'not task completion.',
   );
   lines.push('');
   lines.push('Reference `.claude/review-settings.json` for:');

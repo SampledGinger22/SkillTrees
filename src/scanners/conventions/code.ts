@@ -73,10 +73,7 @@ export class CodeConventionScanner implements Scanner<CodeConventionResult> {
     return true;
   }
 
-  async scan(
-    repoRoot: string,
-    _context: ScanContext,
-  ): Promise<ScanResult<CodeConventionResult>> {
+  async scan(repoRoot: string, _context: ScanContext): Promise<ScanResult<CodeConventionResult>> {
     const warnings: string[] = [];
     const configFilesUsed: string[] = [];
 
@@ -190,9 +187,7 @@ export class CodeConventionScanner implements Scanner<CodeConventionResult> {
     return { value: 'unknown', confidence: 'LOW' };
   }
 
-  private detectIndentation(
-    files: { path: string; content: string }[],
-  ): ConventionDetail {
+  private detectIndentation(files: { path: string; content: string }[]): ConventionDetail {
     let twoSpace = 0;
     let fourSpace = 0;
     let tabs = 0;
@@ -234,9 +229,7 @@ export class CodeConventionScanner implements Scanner<CodeConventionResult> {
     };
   }
 
-  private detectQuotes(
-    files: { path: string; content: string }[],
-  ): ConventionDetail {
+  private detectQuotes(files: { path: string; content: string }[]): ConventionDetail {
     let single = 0;
     let double = 0;
 
@@ -264,16 +257,13 @@ export class CodeConventionScanner implements Scanner<CodeConventionResult> {
     };
   }
 
-  private detectNaming(
-    files: { path: string; content: string }[],
-  ): ConventionDetail {
+  private detectNaming(files: { path: string; content: string }[]): ConventionDetail {
     let camelCase = 0;
     let pascalCase = 0;
     let snakeCase = 0;
     let total = 0;
 
-    const exportedNameRegex =
-      /export\s+(?:function|const|let)\s+([a-zA-Z_]\w*)/g;
+    const exportedNameRegex = /export\s+(?:function|const|let)\s+([a-zA-Z_]\w*)/g;
 
     for (const { content } of files) {
       let match;
@@ -311,9 +301,7 @@ export class CodeConventionScanner implements Scanner<CodeConventionResult> {
     };
   }
 
-  private detectImportPatterns(
-    files: { path: string; content: string }[],
-  ): ImportPatterns {
+  private detectImportPatterns(files: { path: string; content: string }[]): ImportPatterns {
     let barrelExports = false;
     let pathAliasCount = 0;
     let relativeCount = 0;

@@ -19,10 +19,12 @@ vi.mock('../../../src/output/merge.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../../src/output/merge.js')>();
   return {
     ...actual,
-    mergeSettingsJson: vi.fn().mockImplementation((_existing: string, generated: Record<string, unknown>) => {
-      // Simulate real merge behavior: preserve existing + add generated
-      return JSON.stringify({ mcpServers: {}, ...generated }, null, 2);
-    }),
+    mergeSettingsJson: vi
+      .fn()
+      .mockImplementation((_existing: string, generated: Record<string, unknown>) => {
+        // Simulate real merge behavior: preserve existing + add generated
+        return JSON.stringify({ mcpServers: {}, ...generated }, null, 2);
+      }),
   };
 });
 
@@ -74,11 +76,7 @@ describe('generateSettingsJson', () => {
 
     generateSettingsJson(mockWalkthrough, 'strict', overrides, null);
 
-    expect(buildPermissions).toHaveBeenCalledWith(
-      mockWalkthrough,
-      'strict',
-      overrides,
-    );
+    expect(buildPermissions).toHaveBeenCalledWith(mockWalkthrough, 'strict', overrides);
   });
 
   it('uses mergeSettingsJson when existingSettingsJson is provided', () => {
@@ -86,12 +84,15 @@ describe('generateSettingsJson', () => {
 
     generateSettingsJson(mockWalkthrough, 'standard', { allow: [], remove: [] }, existing);
 
-    expect(mergeSettingsJson).toHaveBeenCalledWith(existing, expect.objectContaining({
-      permissions: expect.objectContaining({
-        allow: expect.any(Array),
-        deny: expect.any(Array),
+    expect(mergeSettingsJson).toHaveBeenCalledWith(
+      existing,
+      expect.objectContaining({
+        permissions: expect.objectContaining({
+          allow: expect.any(Array),
+          deny: expect.any(Array),
+        }),
       }),
-    }));
+    );
   });
 
   it('does not call mergeSettingsJson when existingSettingsJson is null', () => {
@@ -119,16 +120,14 @@ describe('generateSettingsJson', () => {
     const levels: TrustLevel[] = ['strict', 'standard', 'permissive'];
 
     for (const level of levels) {
-      const result = generateSettingsJson(
-        mockWalkthrough,
-        level,
-        { allow: [], remove: [] },
-        null,
-      );
+      const result = generateSettingsJson(mockWalkthrough, level, { allow: [], remove: [] }, null);
 
       const parsed = JSON.parse(result);
       expect(parsed.permissions).toBeDefined();
-      expect(buildPermissions).toHaveBeenCalledWith(mockWalkthrough, level, { allow: [], remove: [] });
+      expect(buildPermissions).toHaveBeenCalledWith(mockWalkthrough, level, {
+        allow: [],
+        remove: [],
+      });
     }
   });
 });

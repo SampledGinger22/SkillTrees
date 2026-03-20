@@ -60,8 +60,17 @@ const COMMITLINT_CONFIG_FILES = [
   '.cz.json',
 ];
 
-const BRANCH_PREFIX_REGEX = /^(feature|fix|hotfix|release|bugfix|chore|docs|refactor|test|ci|build)\/.+/;
-const IGNORED_BRANCHES = new Set(['HEAD', 'main', 'master', 'develop', 'dev', 'staging', 'production']);
+const BRANCH_PREFIX_REGEX =
+  /^(feature|fix|hotfix|release|bugfix|chore|docs|refactor|test|ci|build)\/.+/;
+const IGNORED_BRANCHES = new Set([
+  'HEAD',
+  'main',
+  'master',
+  'develop',
+  'dev',
+  'staging',
+  'production',
+]);
 
 function sixMonthsAgo(): Date {
   const d = new Date();
@@ -83,10 +92,7 @@ export class GitConventionScanner implements Scanner<GitConventionResult> {
     return isGitRepo(repoRoot);
   }
 
-  async scan(
-    repoRoot: string,
-    _context: ScanContext,
-  ): Promise<ScanResult<GitConventionResult>> {
+  async scan(repoRoot: string, _context: ScanContext): Promise<ScanResult<GitConventionResult>> {
     const warnings: string[] = [];
     const errors: string[] = [];
 
@@ -157,10 +163,7 @@ export class GitConventionScanner implements Scanner<GitConventionResult> {
     return null;
   }
 
-  private async analyzeCommits(
-    repoRoot: string,
-    warnings: string[],
-  ): Promise<CommitFormatResult> {
+  private async analyzeCommits(repoRoot: string, warnings: string[]): Promise<CommitFormatResult> {
     const git = createGitClient(repoRoot);
 
     let rawCommits: GitCommit[];
@@ -221,10 +224,7 @@ export class GitConventionScanner implements Scanner<GitConventionResult> {
       let matched = false;
       for (const pattern of COMMIT_PATTERNS) {
         if (pattern.regex.test(commit.message)) {
-          weightedCounts.set(
-            pattern.name,
-            (weightedCounts.get(pattern.name) ?? 0) + weight,
-          );
+          weightedCounts.set(pattern.name, (weightedCounts.get(pattern.name) ?? 0) + weight);
           const exList = examples.get(pattern.name) ?? [];
           if (exList.length < 3) exList.push(commit.message);
           examples.set(pattern.name, exList);
@@ -234,10 +234,7 @@ export class GitConventionScanner implements Scanner<GitConventionResult> {
       }
 
       if (!matched) {
-        weightedCounts.set(
-          'freeform',
-          (weightedCounts.get('freeform') ?? 0) + weight,
-        );
+        weightedCounts.set('freeform', (weightedCounts.get('freeform') ?? 0) + weight);
         const exList = examples.get('freeform') ?? [];
         if (exList.length < 3) exList.push(commit.message);
         examples.set('freeform', exList);
@@ -297,13 +294,9 @@ export class GitConventionScanner implements Scanner<GitConventionResult> {
     }
 
     // Classify branches by prefix pattern
-    const prefixBranches = branchNames.filter((b) =>
-      BRANCH_PREFIX_REGEX.test(b),
-    );
+    const prefixBranches = branchNames.filter((b) => BRANCH_PREFIX_REGEX.test(b));
     const prefixPercentage =
-      branchNames.length > 0
-        ? (prefixBranches.length / branchNames.length) * 100
-        : 0;
+      branchNames.length > 0 ? (prefixBranches.length / branchNames.length) * 100 : 0;
 
     if (prefixPercentage >= 40) {
       // Count prefix types
@@ -333,10 +326,7 @@ export class GitConventionScanner implements Scanner<GitConventionResult> {
     };
   }
 
-  private calculateOverallConfidence(
-    commit: Confidence,
-    branch: Confidence,
-  ): Confidence {
+  private calculateOverallConfidence(commit: Confidence, branch: Confidence): Confidence {
     const levels: Record<Confidence, number> = { HIGH: 3, MEDIUM: 2, LOW: 1 };
     const avg = (levels[commit] + levels[branch]) / 2;
     if (avg >= 2.5) return 'HIGH';

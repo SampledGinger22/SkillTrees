@@ -171,10 +171,7 @@ describe('generateReferenceDocs', () => {
     const discussion = makeDiscussion({
       compliance: {
         frameworks: ['HIPAA', 'SOC2'],
-        consequences: [
-          'HIPAA: No PHI in logs',
-          'SOC2: Audit trail required',
-        ],
+        consequences: ['HIPAA: No PHI in logs', 'SOC2: Audit trail required'],
         customRequirements: 'Encrypt all data at rest',
       },
     });

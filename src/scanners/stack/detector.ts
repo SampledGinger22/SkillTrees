@@ -6,10 +6,6 @@ import { discoverFiles, readFileContent } from '../../shared/fs.js';
 import { MARKERS, type StackMarker } from './markers.js';
 import { parse as parseNode } from './parsers/node.js';
 import { parse as parsePython } from './parsers/python.js';
-import { parse as parseRust } from './parsers/rust.js';
-import { parse as parseGo } from './parsers/go.js';
-import { parse as parseJava } from './parsers/java.js';
-import { parse as parseDotnet } from './parsers/dotnet.js';
 
 export interface StackDetection {
   language: string;
@@ -72,7 +68,10 @@ export class StackScanner implements Scanner<StackResult> {
     let bestScore = -1;
 
     for (const match of matches) {
-      const adjustedWeight = match.depth === 0 ? match.marker.weight : Math.max(1, match.marker.weight - match.depth * 2);
+      const adjustedWeight =
+        match.depth === 0
+          ? match.marker.weight
+          : Math.max(1, match.marker.weight - match.depth * 2);
 
       let framework: string | undefined;
       if (match.marker.check) {
@@ -108,7 +107,7 @@ export class StackScanner implements Scanner<StackResult> {
     const primary = bestMatch!;
     let language = primary.marker.indicates.language;
     let framework: string | undefined;
-    let runtime = primary.marker.indicates.runtime ?? language;
+    const runtime = primary.marker.indicates.runtime ?? language;
     let packageManager = primary.marker.indicates.packageManager;
 
     // Check for TypeScript upgrade
@@ -295,7 +294,9 @@ export class StackScanner implements Scanner<StackResult> {
         const content = await readFileContent(join(repoRoot, ciFile));
         if (content && !test) {
           // Look for test commands in CI
-          const testMatch = content.match(/run:\s*(.*(?:test|jest|vitest|pytest|cargo test|go test).*)/i);
+          const testMatch = content.match(
+            /run:\s*(.*(?:test|jest|vitest|pytest|cargo test|go test).*)/i,
+          );
           if (testMatch) {
             test = testMatch[1].trim();
             testConfidence = 'MEDIUM';

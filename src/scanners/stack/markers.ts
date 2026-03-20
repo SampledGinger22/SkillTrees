@@ -12,14 +12,17 @@ export interface StackMarker {
   check?: (content: string) => { framework?: string; confidence?: Confidence } | null;
 }
 
-function detectNodeFramework(content: string): { framework?: string; confidence?: Confidence } | null {
+function detectNodeFramework(
+  content: string,
+): { framework?: string; confidence?: Confidence } | null {
   try {
     const pkg = JSON.parse(content);
     const allDeps = { ...pkg.dependencies, ...pkg.devDependencies };
     if (allDeps['next']) return { framework: 'Next.js', confidence: 'HIGH' };
     if (allDeps['nuxt']) return { framework: 'Nuxt', confidence: 'HIGH' };
     if (allDeps['@sveltejs/kit']) return { framework: 'SvelteKit', confidence: 'HIGH' };
-    if (allDeps['@remix-run/node'] || allDeps['@remix-run/react']) return { framework: 'Remix', confidence: 'HIGH' };
+    if (allDeps['@remix-run/node'] || allDeps['@remix-run/react'])
+      return { framework: 'Remix', confidence: 'HIGH' };
     if (allDeps['@angular/core']) return { framework: 'Angular', confidence: 'HIGH' };
     if (allDeps['vue']) return { framework: 'Vue', confidence: 'HIGH' };
     if (allDeps['react']) return { framework: 'React', confidence: 'HIGH' };
@@ -33,14 +36,18 @@ function detectNodeFramework(content: string): { framework?: string; confidence?
   }
 }
 
-function detectPythonFramework(content: string): { framework?: string; confidence?: Confidence } | null {
+function detectPythonFramework(
+  content: string,
+): { framework?: string; confidence?: Confidence } | null {
   if (content.includes('fastapi')) return { framework: 'FastAPI', confidence: 'HIGH' };
   if (content.includes('django')) return { framework: 'Django', confidence: 'HIGH' };
   if (content.includes('flask')) return { framework: 'Flask', confidence: 'HIGH' };
   return null;
 }
 
-function detectJavaFramework(content: string): { framework?: string; confidence?: Confidence } | null {
+function detectJavaFramework(
+  content: string,
+): { framework?: string; confidence?: Confidence } | null {
   if (content.includes('spring-boot')) return { framework: 'Spring Boot', confidence: 'HIGH' };
   if (content.includes('jakarta')) return { framework: 'Jakarta EE', confidence: 'HIGH' };
   return null;

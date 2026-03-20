@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { renderSchemaMap } from '../../src/maps/schema-map.js';
 import type { SchemaResult } from '../../src/scanners/schema/detector.js';
 
@@ -29,7 +29,12 @@ describe('renderSchemaMap', () => {
           { name: 'title', type: 'String' },
         ],
         relationships: [
-          { target: 'User', type: 'one-to-one', cascadeDelete: 'Cascade', cascadeUpdate: 'NoAction' },
+          {
+            target: 'User',
+            type: 'one-to-one',
+            cascadeDelete: 'Cascade',
+            cascadeUpdate: 'NoAction',
+          },
         ],
       },
     ],

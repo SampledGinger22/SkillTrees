@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { testMcpConnections, runConnectionTestWithRetry } from '../../../../src/output/generators/integrations/connection-test.js';
+import {
+  testMcpConnections,
+  runConnectionTestWithRetry,
+} from '../../../../src/output/generators/integrations/connection-test.js';
 import type { McpServerConfig } from '../../../../src/output/generators/integrations/types.js';
 
 // Mock fetch globally
@@ -66,9 +69,7 @@ describe('testMcpConnections', () => {
   });
 
   it('handles multiple servers', async () => {
-    mockFetch
-      .mockResolvedValueOnce({ ok: true })
-      .mockRejectedValueOnce(new Error('fail'));
+    mockFetch.mockResolvedValueOnce({ ok: true }).mockRejectedValueOnce(new Error('fail'));
 
     const servers: Record<string, McpServerConfig> = {
       github: { type: 'http', url: 'https://api.githubcopilot.com/mcp/' },

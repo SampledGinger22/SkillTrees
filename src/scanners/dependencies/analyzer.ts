@@ -28,13 +28,25 @@ export interface DependencyResult {
 }
 
 const DEPRECATED_NPM: Record<string, { reason: string; suggestion: string }> = {
-  request: { reason: 'Deprecated since 2020, no longer maintained', suggestion: 'Use undici, got, or node-fetch' },
-  moment: { reason: 'In maintenance mode, recommends alternatives', suggestion: 'Use dayjs, date-fns, or Temporal API' },
-  tslint: { reason: 'Deprecated in favor of ESLint', suggestion: 'Use @typescript-eslint/eslint-plugin' },
+  request: {
+    reason: 'Deprecated since 2020, no longer maintained',
+    suggestion: 'Use undici, got, or node-fetch',
+  },
+  moment: {
+    reason: 'In maintenance mode, recommends alternatives',
+    suggestion: 'Use dayjs, date-fns, or Temporal API',
+  },
+  tslint: {
+    reason: 'Deprecated in favor of ESLint',
+    suggestion: 'Use @typescript-eslint/eslint-plugin',
+  },
   'node-uuid': { reason: 'Renamed to uuid', suggestion: 'Use uuid package' },
   'node-sass': { reason: 'Deprecated in favor of Dart Sass', suggestion: 'Use sass (dart-sass)' },
   bower: { reason: 'Deprecated package manager', suggestion: 'Use npm or yarn directly' },
-  'left-pad': { reason: 'Unnecessary, use String.prototype.padStart', suggestion: 'Use native padStart()' },
+  'left-pad': {
+    reason: 'Unnecessary, use String.prototype.padStart',
+    suggestion: 'Use native padStart()',
+  },
   querystring: { reason: 'Deprecated Node.js built-in', suggestion: 'Use URLSearchParams' },
 };
 

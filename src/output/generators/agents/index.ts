@@ -31,14 +31,14 @@ export type AgentGenerator = (
  * Registry mapping all 8 agent names to their generator functions.
  */
 export const AGENT_GENERATORS: Record<AgentName, AgentGenerator> = {
-  'engineer': generateEngineerAgent,
-  'tester': generateTesterAgent,
-  'qa': generateQaAgent,
-  'security': generateSecurityAgent,
-  'tpm': generateTpmAgent,
-  'support': generateSupportAgent,
+  engineer: generateEngineerAgent,
+  tester: generateTesterAgent,
+  qa: generateQaAgent,
+  security: generateSecurityAgent,
+  tpm: generateTpmAgent,
+  support: generateSupportAgent,
   'pr-reviewer': generatePrReviewerAgent,
-  'adversarial': generateAdversarialAgent,
+  adversarial: generateAdversarialAgent,
 };
 
 /**

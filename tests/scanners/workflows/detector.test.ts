@@ -37,9 +37,7 @@ app.get('/health', healthCheck);
     expect(result.data.frameworkType).toBe('express');
     expect(result.data.routes.length).toBeGreaterThanOrEqual(3);
 
-    const getPaths = result.data.routes
-      .filter((r) => r.method === 'GET')
-      .map((r) => r.path);
+    const getPaths = result.data.routes.filter((r) => r.method === 'GET').map((r) => r.path);
     expect(getPaths).toContain('/users');
     expect(getPaths).toContain('/users/:id');
   });
@@ -88,16 +86,12 @@ export default router;
     const ctx = createScanContext(repoDir);
     const result = await scanner.scan(repoDir, ctx);
 
-    const authRoute = result.data.routes.find(
-      (r) => r.path === '/users' && r.method === 'GET',
-    );
+    const authRoute = result.data.routes.find((r) => r.path === '/users' && r.method === 'GET');
     expect(authRoute).toBeDefined();
     expect(authRoute!.middleware).toContain('authGuard');
     expect(authRoute!.hasAuth).toBe(true);
 
-    const postRoute = result.data.routes.find(
-      (r) => r.path === '/users' && r.method === 'POST',
-    );
+    const postRoute = result.data.routes.find((r) => r.path === '/users' && r.method === 'POST');
     expect(postRoute).toBeDefined();
     expect(postRoute!.middleware).toContain('authGuard');
     expect(postRoute!.middleware).toContain('validateBody');

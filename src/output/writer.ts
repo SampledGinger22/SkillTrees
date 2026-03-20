@@ -54,7 +54,13 @@ export async function writeOutputFiles(
   permissionOverrides: { trustLevel: TrustLevel; allow: string[]; remove: string[] },
   repoRoot: string,
   dryRun: boolean,
-  existingFiles?: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string>; existingMcpJson?: string },
+  existingFiles?: {
+    claudeMd?: string;
+    settingsJson?: string;
+    skillFiles?: Record<string, string>;
+    agentFiles?: Record<string, string>;
+    existingMcpJson?: string;
+  },
   selectedSkills?: string[],
   pipelineResults?: PipelineResult[],
 ): Promise<WriterResult> {
@@ -80,10 +86,11 @@ export async function writeOutputFiles(
   }
 
   // 2. .claude/settings.json
-  const mcpConfigured = discussion.integrations != null &&
+  const mcpConfigured =
+    discussion.integrations != null &&
     (discussion.integrations.gitPlatform !== 'none' ||
-     discussion.integrations.ticketingSystem !== 'none' ||
-     discussion.integrations.additionalServers.length > 0);
+      discussion.integrations.ticketingSystem !== 'none' ||
+      discussion.integrations.additionalServers.length > 0);
   const hookConfig = generatePrFeedbackHook(discussion.integrations?.prFeedbackEnabled ?? false);
   const settingsContent = generateSettingsJson(
     walkthrough,
@@ -251,7 +258,7 @@ export async function writeOutputFiles(
   }
 
   // 15. .mcp.json (if integrations configured)
-  let mcpServersRecord: Record<string, McpServerConfig> = {};
+  const mcpServersRecord: Record<string, McpServerConfig> = {};
   if (discussion.integrations && mcpConfigured) {
     const matchedEntries = detectMcpServers(walkthrough, discussion.integrations);
     for (const entry of matchedEntries) {

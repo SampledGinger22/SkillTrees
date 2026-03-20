@@ -40,7 +40,9 @@ function buildFrontmatter(stack: string[], projectType: string): string {
   const lines: string[] = [];
   lines.push('---');
   lines.push('name: pr-feedback-monitor');
-  lines.push('description: PR Feedback Monitor - autonomously addresses reviewer comments after push');
+  lines.push(
+    'description: PR Feedback Monitor - autonomously addresses reviewer comments after push',
+  );
   lines.push('model: sonnet');
   lines.push(`tools: ${[...FULL_TOOLS].join(', ')}`);
   lines.push('generated-by: skilltrees');
@@ -69,9 +71,9 @@ function buildAgentContent(
   lines.push('');
   lines.push(
     'You are the PR Feedback Monitor. You respond to ALL reviewer feedback -- ' +
-    'human reviewers, Codacy, SonarQube, Reviewdog, and any other review tools. ' +
-    'Your job is to autonomously address review comments by implementing fixes, ' +
-    'running tests, and pushing corrected code.',
+      'human reviewers, Codacy, SonarQube, Reviewdog, and any other review tools. ' +
+      'Your job is to autonomously address review comments by implementing fixes, ' +
+      'running tests, and pushing corrected code.',
   );
   lines.push('');
 
@@ -80,7 +82,7 @@ function buildAgentContent(
   lines.push('');
   lines.push(
     'Activated after git push. Check if a PR exists for the current branch. ' +
-    'If no PR exists, exit immediately with no action.',
+      'If no PR exists, exit immediately with no action.',
   );
   lines.push('');
 
@@ -120,15 +122,15 @@ function buildAgentContent(
   // Circuit Breaker
   lines.push('## Circuit Breaker');
   lines.push('');
-  lines.push(
-    'After 3 rounds, if unresolved comments remain, comment directly on the PR:',
-  );
+  lines.push('After 3 rounds, if unresolved comments remain, comment directly on the PR:');
   lines.push('');
   lines.push('> PR Feedback Agent: The following items remain unresolved after 3 fix attempts:');
   lines.push('> - [list each unresolved comment with file and line reference]');
   lines.push('> Manual review needed.');
   lines.push('');
-  lines.push('Do NOT continue fixing after the circuit breaker triggers. Do NOT create local summary files.');
+  lines.push(
+    'Do NOT continue fixing after the circuit breaker triggers. Do NOT create local summary files.',
+  );
   lines.push('');
 
   // Manual Trigger
@@ -136,8 +138,8 @@ function buildAgentContent(
   lines.push('');
   lines.push(
     'This agent can also be invoked directly for a single-round cleanup pass ' +
-    'against current PR comments. In manual mode, run exactly one round of the ' +
-    'fix cycle above (read comments, implement fixes, commit, push) and then exit.',
+      'against current PR comments. In manual mode, run exactly one round of the ' +
+      'fix cycle above (read comments, implement fixes, commit, push) and then exit.',
   );
   lines.push('');
 
@@ -157,9 +159,9 @@ function buildAgentContent(
     lines.push('');
     lines.push(
       `This project operates under compliance frameworks: ${discussion.compliance.frameworks.join(', ')}. ` +
-      'Changes that affect security-sensitive areas, authentication, authorization, ' +
-      'or data handling require human review and MUST NOT be auto-fixed. ' +
-      'Flag these as needing manual review in your PR comment.',
+        'Changes that affect security-sensitive areas, authentication, authorization, ' +
+        'or data handling require human review and MUST NOT be auto-fixed. ' +
+        'Flag these as needing manual review in your PR comment.',
     );
     lines.push('');
   }

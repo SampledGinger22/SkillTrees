@@ -17,8 +17,14 @@ import * as p from '@clack/prompts';
 import { handleCancel } from '../../src/prompts/shared.js';
 
 const ALL_SKILL_NAMES: SkillName[] = [
-  'fix-bug', 'add-feature', 'add-integration', 'create-pr',
-  'review-pr', 'document-changes', 'spec', 'health',
+  'fix-bug',
+  'add-feature',
+  'add-integration',
+  'create-pr',
+  'review-pr',
+  'document-changes',
+  'spec',
+  'health',
 ];
 
 describe('ALL_SKILLS', () => {
@@ -83,7 +89,13 @@ describe('SMART_DEFAULTS', () => {
 
   it('covers all 7 ProjectType values', () => {
     const projectTypes: ProjectType[] = [
-      'api', 'ui-app', 'cli', 'data-pipeline', 'library', 'monorepo', 'unknown',
+      'api',
+      'ui-app',
+      'cli',
+      'data-pipeline',
+      'library',
+      'monorepo',
+      'unknown',
     ];
     for (const pt of projectTypes) {
       expect(SMART_DEFAULTS).toHaveProperty(pt);
@@ -120,7 +132,7 @@ describe('selectSkills', () => {
   it('handles cancellation via handleCancel', async () => {
     const mockMultiselect = vi.mocked(p.multiselect);
     const cancelSymbol = Symbol('cancel');
-    mockMultiselect.mockResolvedValue(cancelSymbol as any);
+    mockMultiselect.mockResolvedValue(cancelSymbol as unknown as string[]);
     vi.mocked(p.isCancel).mockReturnValue(true);
 
     await selectSkills('api');

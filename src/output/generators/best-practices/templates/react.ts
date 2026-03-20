@@ -41,9 +41,7 @@ export function reactTemplate(
 
   const conventions = discussion.conventions.additionalConventions ?? '';
   if (conventions.toLowerCase().includes('atomic design')) {
-    extendedGuidance.push(
-      'Follow Atomic Design: atoms, molecules, organisms, templates, pages',
-    );
+    extendedGuidance.push('Follow Atomic Design: atoms, molecules, organisms, templates, pages');
   }
 
   return { coreRules, thisProject, extendedGuidance };

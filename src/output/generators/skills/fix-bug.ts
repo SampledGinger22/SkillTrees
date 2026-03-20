@@ -90,10 +90,7 @@ export function generateFixBugSkill(
         name: 'Implement',
         goal: 'Apply the fix following project conventions',
         instructions: implementInstructions,
-        successCriteria: [
-          'Fix applied with minimal changes',
-          'Code follows project conventions',
-        ],
+        successCriteria: ['Fix applied with minimal changes', 'Code follows project conventions'],
       },
       {
         name: 'Verify',

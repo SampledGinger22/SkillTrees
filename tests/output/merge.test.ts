@@ -76,10 +76,14 @@ describe('merge', () => {
 
   describe('mergeSettingsJson', () => {
     it('preserves non-SkillTrees keys like mcpServers', () => {
-      const existing = JSON.stringify({
-        mcpServers: { myServer: { url: 'http://localhost:3000' } },
-        permissions: { allow: ['Bash(old)'], deny: [] },
-      }, null, 2);
+      const existing = JSON.stringify(
+        {
+          mcpServers: { myServer: { url: 'http://localhost:3000' } },
+          permissions: { allow: ['Bash(old)'], deny: [] },
+        },
+        null,
+        2,
+      );
 
       const generated = {
         permissions: { allow: ['Bash(new)'], deny: ['Bash(rm -rf *)'] },
@@ -118,10 +122,14 @@ describe('merge', () => {
     });
 
     it('updates existing SkillTrees permissions', () => {
-      const existing = JSON.stringify({
-        permissions: { allow: ['Bash(old-test)'], deny: ['Read(.env*)'] },
-        customKey: 'preserved',
-      }, null, 2);
+      const existing = JSON.stringify(
+        {
+          permissions: { allow: ['Bash(old-test)'], deny: ['Read(.env*)'] },
+          customKey: 'preserved',
+        },
+        null,
+        2,
+      );
 
       const generated = {
         permissions: { allow: ['Bash(new-test)'], deny: ['Read(.env*)', 'Edit(.env*)'] },
@@ -136,11 +144,15 @@ describe('merge', () => {
     });
 
     it('only updates keys present in generated object', () => {
-      const existing = JSON.stringify({
-        permissions: { allow: ['Bash(test)'], deny: [] },
-        mcpServers: { foo: 'bar' },
-        anotherKey: 123,
-      }, null, 2);
+      const existing = JSON.stringify(
+        {
+          permissions: { allow: ['Bash(test)'], deny: [] },
+          mcpServers: { foo: 'bar' },
+          anotherKey: 123,
+        },
+        null,
+        2,
+      );
 
       const generated = {
         permissions: { allow: ['Bash(new)'], deny: ['Bash(rm -rf *)'] },

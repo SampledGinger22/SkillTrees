@@ -145,14 +145,22 @@ describe('generateClaudeMd', () => {
     const maxDiscussion = makeDiscussion({
       autonomy: {
         shouldDo: ['Write tests', 'Follow conventions', 'Run linter', 'Update docs', 'Check types'],
-        shouldNotDo: ['Push to main', 'Delete branches', 'Modify CI', 'Change DB schema', 'Edit configs'],
+        shouldNotDo: [
+          'Push to main',
+          'Delete branches',
+          'Modify CI',
+          'Change DB schema',
+          'Edit configs',
+        ],
         trustLevel: 'strict',
         customBoundaries: 'Never modify production database directly',
       },
       tribal: {
-        undocumentedPatterns: 'Services must not import from controllers. Models use factory pattern.',
+        undocumentedPatterns:
+          'Services must not import from controllers. Models use factory pattern.',
         gotchas: 'Database migrations must be backward-compatible. Redis cache expires in 5 min.',
-        historicalContext: 'The auth module was rewritten in 2024. Legacy code in /old is deprecated.',
+        historicalContext:
+          'The auth module was rewritten in 2024. Legacy code in /old is deprecated.',
       },
       compliance: {
         frameworks: ['HIPAA', 'SOC2', 'PCI-DSS'],
@@ -228,7 +236,7 @@ describe('generateClaudeMd', () => {
     // With no compliance frameworks, should not have compliance header
     // But constraints section should still exist (from autonomy)
     const lines = result.split('\n');
-    const complianceLine = lines.find(l => l.toLowerCase().includes('compliance'));
+    const complianceLine = lines.find((l) => l.toLowerCase().includes('compliance'));
     // No standalone compliance section header when empty
     expect(complianceLine).toBeUndefined();
   });

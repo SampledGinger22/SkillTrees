@@ -17,7 +17,10 @@ describe('detectSchemaDrift', () => {
       models: [
         {
           name: 'User',
-          fields: [{ name: 'firstName', type: 'String' }, { name: 'lastName', type: 'String' }],
+          fields: [
+            { name: 'firstName', type: 'String' },
+            { name: 'lastName', type: 'String' },
+          ],
           relationships: [],
         },
       ],
@@ -70,7 +73,10 @@ describe('detectSchemaDrift', () => {
       models: [
         {
           name: 'User',
-          fields: [{ name: 'first_name', type: 'String' }, { name: 'lastName', type: 'String' }],
+          fields: [
+            { name: 'first_name', type: 'String' },
+            { name: 'lastName', type: 'String' },
+          ],
           relationships: [],
         },
       ],
@@ -85,7 +91,14 @@ describe('detectWorkflowDrift', () => {
     const result: WorkflowResult = {
       frameworkType: 'express',
       routes: [
-        { method: 'GET', path: '/users', handler: 'getUsers', file: 'routes.ts', hasAuth: true, middleware: ['authGuard'] },
+        {
+          method: 'GET',
+          path: '/users',
+          handler: 'getUsers',
+          file: 'routes.ts',
+          hasAuth: true,
+          middleware: ['authGuard'],
+        },
       ],
     };
     const drift = detectWorkflowDrift(result, ['middleware:auth']);
@@ -96,8 +109,22 @@ describe('detectWorkflowDrift', () => {
     const result: WorkflowResult = {
       frameworkType: 'express',
       routes: [
-        { method: 'GET', path: '/users', handler: 'getUsers', file: 'routes.ts', hasAuth: true, middleware: ['authGuard'] },
-        { method: 'POST', path: '/public', handler: 'createPublic', file: 'routes.ts', hasAuth: false, middleware: [] },
+        {
+          method: 'GET',
+          path: '/users',
+          handler: 'getUsers',
+          file: 'routes.ts',
+          hasAuth: true,
+          middleware: ['authGuard'],
+        },
+        {
+          method: 'POST',
+          path: '/public',
+          handler: 'createPublic',
+          file: 'routes.ts',
+          hasAuth: false,
+          middleware: [],
+        },
       ],
     };
     const drift = detectWorkflowDrift(result, ['middleware:auth']);
@@ -108,9 +135,7 @@ describe('detectWorkflowDrift', () => {
   it('returns empty when auth pattern not adopted', () => {
     const result: WorkflowResult = {
       frameworkType: 'express',
-      routes: [
-        { method: 'POST', path: '/public', handler: 'createPublic', file: 'routes.ts' },
-      ],
+      routes: [{ method: 'POST', path: '/public', handler: 'createPublic', file: 'routes.ts' }],
     };
     const drift = detectWorkflowDrift(result, []);
     expect(drift).toEqual([]);

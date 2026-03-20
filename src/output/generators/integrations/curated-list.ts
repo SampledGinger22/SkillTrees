@@ -10,7 +10,7 @@
  */
 
 import type { WalkthroughResult } from '../../../prompts/walkthrough.js';
-import type { IntegrationAnswers, McpServerConfig, McpServerEntry } from './types.js';
+import type { IntegrationAnswers, McpServerEntry } from './types.js';
 
 /**
  * Check if walkthrough stack references a postgres-related technology
@@ -132,7 +132,7 @@ const ORDERED_KEYS: string[] = [
  * Return the curated MCP server list as an ordered array.
  */
 export function getCuratedServerList(): McpServerEntry[] {
-  return ORDERED_KEYS
-    .filter((key) => key in MCP_SERVER_ENTRIES)
-    .map((key) => MCP_SERVER_ENTRIES[key]);
+  return ORDERED_KEYS.filter((key) => key in MCP_SERVER_ENTRIES).map(
+    (key) => MCP_SERVER_ENTRIES[key],
+  );
 }

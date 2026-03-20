@@ -6,14 +6,10 @@ import { handleCancel } from '../shared.js';
  * Confirm structure detection results with the user.
  * Shows tree overview with annotations; user can edit annotations.
  */
-export async function confirmStructure(
-  results: StructureResult,
-): Promise<StructureResult> {
+export async function confirmStructure(results: StructureResult): Promise<StructureResult> {
   p.log.step('Step 4/6: Project Structure');
 
-  p.log.info(
-    `Detected ${results.totalDirectories} directories, ${results.totalFiles} files`,
-  );
+  p.log.info(`Detected ${results.totalDirectories} directories, ${results.totalFiles} files`);
 
   // Walk the tree and allow user to confirm/edit annotations
   const updatedTree = await confirmTreeNode(results.tree);

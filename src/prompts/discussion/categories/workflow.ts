@@ -12,8 +12,23 @@ function inferProjectType(walkthrough: WalkthroughResult): ProjectType {
   if (walkthrough.stack.projectType) return walkthrough.stack.projectType;
   // Heuristic: check framework names
   const fw = walkthrough.stack.framework?.toLowerCase() ?? '';
-  if (fw.includes('express') || fw.includes('fastify') || fw.includes('koa') || fw.includes('django') || fw.includes('flask') || fw.includes('rails')) return 'api';
-  if (fw.includes('next') || fw.includes('react') || fw.includes('vue') || fw.includes('angular') || fw.includes('svelte')) return 'ui-app';
+  if (
+    fw.includes('express') ||
+    fw.includes('fastify') ||
+    fw.includes('koa') ||
+    fw.includes('django') ||
+    fw.includes('flask') ||
+    fw.includes('rails')
+  )
+    return 'api';
+  if (
+    fw.includes('next') ||
+    fw.includes('react') ||
+    fw.includes('vue') ||
+    fw.includes('angular') ||
+    fw.includes('svelte')
+  )
+    return 'ui-app';
   return 'unknown';
 }
 

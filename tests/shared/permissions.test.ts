@@ -1,10 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  buildPermissions,
-  UNIVERSAL_DENY_LIST,
-  type TrustLevel,
-  type PermissionConfig,
-} from '../../src/shared/permissions.js';
+import { buildPermissions, UNIVERSAL_DENY_LIST } from '../../src/shared/permissions.js';
 import type { StackResult } from '../../src/scanners/stack/detector.js';
 import type { WalkthroughResult } from '../../src/prompts/walkthrough.js';
 
@@ -24,10 +19,10 @@ function makeStack(overrides: Partial<StackResult> = {}): StackResult {
 function makeWalkthrough(stackOverrides: Partial<StackResult> = {}): WalkthroughResult {
   return {
     stack: makeStack(stackOverrides),
-    gitConventions: {} as any,
-    codeConventions: {} as any,
-    structure: {} as any,
-    patterns: {} as any,
+    gitConventions: {} as unknown as WalkthroughResult['gitConventions'],
+    codeConventions: {} as unknown as WalkthroughResult['codeConventions'],
+    structure: {} as unknown as WalkthroughResult['structure'],
+    patterns: {} as unknown as WalkthroughResult['patterns'],
     customSkills: [],
     proceed: true,
   };
@@ -78,7 +73,11 @@ describe('permissions', () => {
     describe('strict trust level', () => {
       it('only allows detected commands', () => {
         const result = buildPermissions(
-          makeWalkthrough({ testCommand: 'npm run test', buildCommand: undefined, lintCommand: undefined }),
+          makeWalkthrough({
+            testCommand: 'npm run test',
+            buildCommand: undefined,
+            lintCommand: undefined,
+          }),
           'strict',
           { allow: [], remove: [] },
         );
@@ -91,7 +90,11 @@ describe('permissions', () => {
 
       it('includes no allow entries when no commands detected', () => {
         const result = buildPermissions(
-          makeWalkthrough({ testCommand: undefined, buildCommand: undefined, lintCommand: undefined }),
+          makeWalkthrough({
+            testCommand: undefined,
+            buildCommand: undefined,
+            lintCommand: undefined,
+          }),
           'strict',
           { allow: [], remove: [] },
         );

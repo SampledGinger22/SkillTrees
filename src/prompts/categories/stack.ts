@@ -11,8 +11,7 @@ export async function confirmStack(results: StackResult): Promise<StackResult> {
   p.log.step('Step 1/6: Stack Detection');
 
   const confidence = results.confidence;
-  const getConf = (field: string): Confidence =>
-    (confidence[field] as Confidence) ?? 'MEDIUM';
+  const getConf = (field: string): Confidence => (confidence[field] as Confidence) ?? 'MEDIUM';
 
   const language = await presentField('Language', results.language, getConf('language'));
   const framework = results.framework

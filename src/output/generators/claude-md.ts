@@ -88,9 +88,7 @@ export function generateClaudeMd(
         const lines: string[] = [];
         lines.push('');
         lines.push('## Workflow');
-        lines.push(
-          'All changes follow: understand -> validate -> implement -> verify -> deliver.',
-        );
+        lines.push('All changes follow: understand -> validate -> implement -> verify -> deliver.');
         return lines;
       },
     },
@@ -200,9 +198,7 @@ export function generateClaudeMd(
         // Compliance
         if (hasCompliance) {
           lines.push('');
-          lines.push(
-            `**Compliance (${discussion.compliance.frameworks.join(', ')}):**`,
-          );
+          lines.push(`**Compliance (${discussion.compliance.frameworks.join(', ')}):**`);
           for (const consequence of truncateLines(
             discussion.compliance.consequences.map((c) => `- ${c}`),
             5,

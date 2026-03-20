@@ -46,7 +46,13 @@ import { askCompliance } from '../../../src/prompts/discussion/categories/compli
 import { askIntegrations } from '../../../src/prompts/discussion/categories/integrations.js';
 import type { WalkthroughResult } from '../../../src/prompts/walkthrough.js';
 import type { PersistedState } from '../../../src/state/types.js';
-import type { WorkflowAnswers, ConventionAnswers, AutonomyAnswers, TribalAnswers, ComplianceAnswers } from '../../../src/prompts/discussion/types.js';
+import type {
+  WorkflowAnswers,
+  ConventionAnswers,
+  AutonomyAnswers,
+  TribalAnswers,
+  ComplianceAnswers,
+} from '../../../src/prompts/discussion/types.js';
 import type { IntegrationAnswers } from '../../../src/output/generators/integrations/types.js';
 
 const mockWorkflow: WorkflowAnswers = {
@@ -115,7 +121,14 @@ function createMockWalkthrough(): WalkthroughResult {
       filesAnalyzed: 10,
     },
     structure: {
-      tree: { name: '.', path: '.', annotation: { purpose: 'root', confidence: 'HIGH' }, fileCount: 5, primaryExtensions: ['.ts'], children: [] },
+      tree: {
+        name: '.',
+        path: '.',
+        annotation: { purpose: 'root', confidence: 'HIGH' },
+        fileCount: 5,
+        primaryExtensions: ['.ts'],
+        children: [],
+      },
       totalFiles: 5,
       totalDirectories: 1,
     },

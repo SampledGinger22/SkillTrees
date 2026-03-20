@@ -29,7 +29,7 @@ export interface RefreshResult {
 export async function refreshMaps(
   repoRoot: string,
   triggeredBy: string,
-  options?: { changedFiles?: string[] },
+  _options?: { changedFiles?: string[] },
 ): Promise<RefreshResult> {
   // Create scanner registry with only the 4 deep scanners
   const registry = new ScannerRegistry();

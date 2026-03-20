@@ -32,9 +32,7 @@ export async function discoverFiles(
   });
 }
 
-export async function readFileContent(
-  filePath: string,
-): Promise<string | null> {
+export async function readFileContent(filePath: string): Promise<string | null> {
   try {
     return await readFile(filePath, 'utf-8');
   } catch {

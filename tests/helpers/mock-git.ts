@@ -17,9 +17,7 @@ export interface MockGitOptions {
 /**
  * Create a temporary git repo with specified commits and branches.
  */
-export async function createMockGitRepo(
-  options: MockGitOptions = {},
-): Promise<string> {
+export async function createMockGitRepo(options: MockGitOptions = {}): Promise<string> {
   const dir = mkdtempSync(join(tmpdir(), 'skilltrees-git-test-'));
   const git = simpleGit(dir);
 

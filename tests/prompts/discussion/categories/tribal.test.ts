@@ -41,10 +41,7 @@ describe('askTribal', () => {
   });
 
   it('allows empty strings for all fields (all optional)', async () => {
-    vi.mocked(p.text)
-      .mockResolvedValueOnce('')
-      .mockResolvedValueOnce('')
-      .mockResolvedValueOnce('');
+    vi.mocked(p.text).mockResolvedValueOnce('').mockResolvedValueOnce('').mockResolvedValueOnce('');
 
     const result = await askTribal();
 

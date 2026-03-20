@@ -57,7 +57,14 @@ function createMockWalkthrough(): WalkthroughResult {
       filesAnalyzed: 10,
     },
     structure: {
-      tree: { name: '.', path: '.', annotation: { purpose: 'root', confidence: 'HIGH' }, fileCount: 5, primaryExtensions: ['.ts'], children: [] },
+      tree: {
+        name: '.',
+        path: '.',
+        annotation: { purpose: 'root', confidence: 'HIGH' },
+        fileCount: 5,
+        primaryExtensions: ['.ts'],
+        children: [],
+      },
       totalFiles: 5,
       totalDirectories: 1,
     },
@@ -75,15 +82,13 @@ describe('askIntegrations', () => {
 
   it('returns IntegrationAnswers with correct shape', async () => {
     vi.mocked(p.select)
-      .mockResolvedValueOnce('github')     // git platform
-      .mockResolvedValueOnce('jira');       // ticketing system
-    vi.mocked(p.text)
-      .mockResolvedValueOnce('https://mycompany.atlassian.net');  // ticketing URL
+      .mockResolvedValueOnce('github') // git platform
+      .mockResolvedValueOnce('jira'); // ticketing system
+    vi.mocked(p.text).mockResolvedValueOnce('https://mycompany.atlassian.net'); // ticketing URL
     vi.mocked(p.multiselect)
-      .mockResolvedValueOnce(['coderabbit'])     // review tools
-      .mockResolvedValueOnce([]);                // additional servers
-    vi.mocked(p.confirm)
-      .mockResolvedValueOnce(true);              // PR feedback
+      .mockResolvedValueOnce(['coderabbit']) // review tools
+      .mockResolvedValueOnce([]); // additional servers
+    vi.mocked(p.confirm).mockResolvedValueOnce(true); // PR feedback
 
     const result = await askIntegrations(createMockWalkthrough());
 
@@ -98,13 +103,12 @@ describe('askIntegrations', () => {
     vi.mocked(detectGitPlatform).mockReturnValue('gitlab');
 
     vi.mocked(p.select)
-      .mockResolvedValueOnce('gitlab')     // git platform
-      .mockResolvedValueOnce('none');       // ticketing
+      .mockResolvedValueOnce('gitlab') // git platform
+      .mockResolvedValueOnce('none'); // ticketing
     vi.mocked(p.multiselect)
-      .mockResolvedValueOnce([])           // review tools
-      .mockResolvedValueOnce([]);          // additional servers
-    vi.mocked(p.confirm)
-      .mockResolvedValueOnce(false);
+      .mockResolvedValueOnce([]) // review tools
+      .mockResolvedValueOnce([]); // additional servers
+    vi.mocked(p.confirm).mockResolvedValueOnce(false);
 
     await askIntegrations(createMockWalkthrough());
 
@@ -115,13 +119,12 @@ describe('askIntegrations', () => {
 
   it('always prompts for ticketing system', async () => {
     vi.mocked(p.select)
-      .mockResolvedValueOnce('none')       // git platform = none
-      .mockResolvedValueOnce('none');       // ticketing
+      .mockResolvedValueOnce('none') // git platform = none
+      .mockResolvedValueOnce('none'); // ticketing
     vi.mocked(p.multiselect)
-      .mockResolvedValueOnce([])           // review tools
-      .mockResolvedValueOnce([]);          // additional servers
-    vi.mocked(p.confirm)
-      .mockResolvedValueOnce(false);
+      .mockResolvedValueOnce([]) // review tools
+      .mockResolvedValueOnce([]); // additional servers
+    vi.mocked(p.confirm).mockResolvedValueOnce(false);
 
     await askIntegrations(createMockWalkthrough());
 
@@ -132,14 +135,11 @@ describe('askIntegrations', () => {
   });
 
   it('always prompts for additional integrations', async () => {
-    vi.mocked(p.select)
-      .mockResolvedValueOnce('github')
-      .mockResolvedValueOnce('none');
+    vi.mocked(p.select).mockResolvedValueOnce('github').mockResolvedValueOnce('none');
     vi.mocked(p.multiselect)
-      .mockResolvedValueOnce([])           // review tools
-      .mockResolvedValueOnce([]);          // additional servers
-    vi.mocked(p.confirm)
-      .mockResolvedValueOnce(false);
+      .mockResolvedValueOnce([]) // review tools
+      .mockResolvedValueOnce([]); // additional servers
+    vi.mocked(p.confirm).mockResolvedValueOnce(false);
 
     await askIntegrations(createMockWalkthrough());
 
@@ -149,15 +149,13 @@ describe('askIntegrations', () => {
 
   it('asks for custom URL when git platform is other', async () => {
     vi.mocked(p.select)
-      .mockResolvedValueOnce('other')      // git platform = other
-      .mockResolvedValueOnce('none');       // ticketing
-    vi.mocked(p.text)
-      .mockResolvedValueOnce('https://custom-git.example.com');  // custom URL
+      .mockResolvedValueOnce('other') // git platform = other
+      .mockResolvedValueOnce('none'); // ticketing
+    vi.mocked(p.text).mockResolvedValueOnce('https://custom-git.example.com'); // custom URL
     vi.mocked(p.multiselect)
-      .mockResolvedValueOnce([])           // review tools
-      .mockResolvedValueOnce([]);          // additional servers
-    vi.mocked(p.confirm)
-      .mockResolvedValueOnce(false);
+      .mockResolvedValueOnce([]) // review tools
+      .mockResolvedValueOnce([]); // additional servers
+    vi.mocked(p.confirm).mockResolvedValueOnce(false);
 
     const result = await askIntegrations(createMockWalkthrough());
 
@@ -166,14 +164,9 @@ describe('askIntegrations', () => {
   });
 
   it('includes PR feedback enabled in result', async () => {
-    vi.mocked(p.select)
-      .mockResolvedValueOnce('github')
-      .mockResolvedValueOnce('none');
-    vi.mocked(p.multiselect)
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([]);
-    vi.mocked(p.confirm)
-      .mockResolvedValueOnce(true);
+    vi.mocked(p.select).mockResolvedValueOnce('github').mockResolvedValueOnce('none');
+    vi.mocked(p.multiselect).mockResolvedValueOnce([]).mockResolvedValueOnce([]);
+    vi.mocked(p.confirm).mockResolvedValueOnce(true);
 
     const result = await askIntegrations(createMockWalkthrough());
 
@@ -181,14 +174,11 @@ describe('askIntegrations', () => {
   });
 
   it('result structure matches IntegrationAnswers interface', async () => {
-    vi.mocked(p.select)
-      .mockResolvedValueOnce('github')
-      .mockResolvedValueOnce('linear');
+    vi.mocked(p.select).mockResolvedValueOnce('github').mockResolvedValueOnce('linear');
     vi.mocked(p.multiselect)
       .mockResolvedValueOnce(['coderabbit', 'sonarqube'])
       .mockResolvedValueOnce(['sentry']);
-    vi.mocked(p.confirm)
-      .mockResolvedValueOnce(false);
+    vi.mocked(p.confirm).mockResolvedValueOnce(false);
 
     const result = await askIntegrations(createMockWalkthrough());
 

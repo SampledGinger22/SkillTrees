@@ -65,9 +65,7 @@ describe('refreshCommand', () => {
 
     await refreshCommand(tempDir);
 
-    const updatedState = JSON.parse(
-      readFileSync(join(stateDir, 'skilltrees-state.json'), 'utf-8'),
-    );
+    const updatedState = JSON.parse(readFileSync(join(stateDir, 'skilltrees-state.json'), 'utf-8'));
     expect(updatedState.lastMapRefresh).toBe('2026-01-01T12:00:00Z');
     expect(updatedState.generatedMaps).toEqual([
       '.claude/maps/schema-map.md',

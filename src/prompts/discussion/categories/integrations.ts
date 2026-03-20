@@ -84,7 +84,10 @@ export async function askIntegrations(walkthrough: WalkthroughResult): Promise<I
   if (ticketingSystem === 'jira' || ticketingSystem === 'other') {
     const url = await p.text({
       message: 'Enter the URL for your ticketing system:',
-      placeholder: ticketingSystem === 'jira' ? 'https://mycompany.atlassian.net' : 'https://tickets.example.com',
+      placeholder:
+        ticketingSystem === 'jira'
+          ? 'https://mycompany.atlassian.net'
+          : 'https://tickets.example.com',
     });
     handleCancel(url);
     ticketingUrl = String(url);
@@ -113,10 +116,7 @@ export async function askIntegrations(walkthrough: WalkthroughResult): Promise<I
 
   const additionalServers = await p.multiselect({
     message: 'Would you like to connect any additional external tools?',
-    options: [
-      ...additionalOptions,
-      { value: 'none', label: 'None' },
-    ],
+    options: [...additionalOptions, { value: 'none', label: 'None' }],
     required: false,
   });
   handleCancel(additionalServers);

@@ -55,9 +55,7 @@ export function typescriptTemplate(
     );
   }
   if (conventions.toLowerCase().includes('dry')) {
-    extendedGuidance.push(
-      'Apply DRY: extract repeated logic into shared utilities or generics',
-    );
+    extendedGuidance.push('Apply DRY: extract repeated logic into shared utilities or generics');
   }
 
   return { coreRules, thisProject, extendedGuidance };

@@ -14,11 +14,13 @@ export function renderSchemaMap(
   const lines: string[] = [];
 
   // Frontmatter
-  lines.push(buildMapFrontmatter({
-    domain: 'schema',
-    triggeredBy,
-    scannerVersion: '1.0.0',
-  }));
+  lines.push(
+    buildMapFrontmatter({
+      domain: 'schema',
+      triggeredBy,
+      scannerVersion: '1.0.0',
+    }),
+  );
   lines.push('');
 
   // Title

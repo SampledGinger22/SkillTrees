@@ -28,7 +28,9 @@ export function parse(_filePath: string, content: string): PythonParsed {
 
   const deps: string[] = [];
   if (tool?.['poetry']) {
-    const poetryDeps = (tool['poetry'] as Record<string, unknown>)['dependencies'] as Record<string, unknown> | undefined;
+    const poetryDeps = (tool['poetry'] as Record<string, unknown>)['dependencies'] as
+      | Record<string, unknown>
+      | undefined;
     if (poetryDeps) {
       deps.push(...Object.keys(poetryDeps).filter((k) => k !== 'python'));
     }

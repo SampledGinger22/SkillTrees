@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   buildFrontmatter,
   buildSkillFile,
@@ -8,8 +8,6 @@ import {
   buildStackArray,
   inferProjectType,
   type SkillDefinition,
-  type SkillPhase,
-  type GeneratedFile,
 } from '../../../../src/output/generators/skills/shared.js';
 import {
   SKILL_GENERATORS,
@@ -86,7 +84,9 @@ describe('buildSkillFile', () => {
     const result = buildSkillFile(def);
     expect(result).toContain('## Before You Begin');
     expect(result).toContain('1. Read `.claude/docs/architecture/`. State what you learned.');
-    expect(result).toContain('2. Read `.claude/docs/conventions/code-style.md`. State what you learned.');
+    expect(result).toContain(
+      '2. Read `.claude/docs/conventions/code-style.md`. State what you learned.',
+    );
   });
 
   it('includes all phases with instructions and success criteria', () => {
@@ -338,8 +338,14 @@ describe('SKILL_GENERATORS registry', () => {
 
   it('maps all 8 skill names', () => {
     const expectedSkills: SkillName[] = [
-      'fix-bug', 'add-feature', 'add-integration', 'create-pr',
-      'review-pr', 'document-changes', 'spec', 'health',
+      'fix-bug',
+      'add-feature',
+      'add-integration',
+      'create-pr',
+      'review-pr',
+      'document-changes',
+      'spec',
+      'health',
     ];
     for (const skill of expectedSkills) {
       expect(SKILL_GENERATORS).toHaveProperty(skill);
@@ -370,7 +376,11 @@ describe('generateSelectedSkills', () => {
   it('silently skips unknown skill names', () => {
     const wt = makeWalkthrough();
     const disc = makeDiscussion();
-    const result = generateSelectedSkills(['fix-bug', 'unknown-skill' as any], wt, disc);
+    const result = generateSelectedSkills(
+      ['fix-bug', 'unknown-skill' as unknown as SkillName],
+      wt,
+      disc,
+    );
     expect(Array.isArray(result)).toBe(true);
   });
 

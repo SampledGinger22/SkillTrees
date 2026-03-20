@@ -6,9 +6,7 @@ export class ScannerRegistry {
 
   register(scanner: Scanner<unknown>): void {
     if (this.scanners.has(scanner.name)) {
-      throw new Error(
-        `Scanner "${scanner.name}" is already registered`,
-      );
+      throw new Error(`Scanner "${scanner.name}" is already registered`);
     }
     this.scanners.set(scanner.name, scanner);
   }
@@ -28,8 +26,6 @@ export class ScannerRegistry {
   }
 
   getByCategory(category: ScanCategory): Scanner<unknown>[] {
-    return Array.from(this.scanners.values()).filter(
-      (s) => s.category === category,
-    );
+    return Array.from(this.scanners.values()).filter((s) => s.category === category);
   }
 }

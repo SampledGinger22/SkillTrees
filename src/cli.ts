@@ -103,7 +103,15 @@ program
 
       // --- Phase 2: Re-run detection (UX-04) ---
       const existingState = await loadState(repoRoot);
-      let existingFiles: { claudeMd?: string; settingsJson?: string; skillFiles?: Record<string, string>; agentFiles?: Record<string, string>; existingMcpJson?: string } | undefined;
+      let existingFiles:
+        | {
+            claudeMd?: string;
+            settingsJson?: string;
+            skillFiles?: Record<string, string>;
+            agentFiles?: Record<string, string>;
+            existingMcpJson?: string;
+          }
+        | undefined;
 
       // Check for existing config files
       let existingClaudeMd: string | undefined;
@@ -116,10 +124,7 @@ program
       }
 
       try {
-        existingSettingsJson = await readFile(
-          join(repoRoot, '.claude/settings.json'),
-          'utf-8',
-        );
+        existingSettingsJson = await readFile(join(repoRoot, '.claude/settings.json'), 'utf-8');
       } catch {
         // No existing settings.json
       }
@@ -135,8 +140,7 @@ program
 
       if (hasExistingConfig) {
         const rerunChoice = await p.select({
-          message:
-            'I found existing SkillTrees configuration. How do you want to proceed?',
+          message: 'I found existing SkillTrees configuration. How do you want to proceed?',
           options: [
             {
               value: 'merge',
@@ -161,7 +165,9 @@ program
               if (fp.startsWith('skills/') || fp.startsWith('.claude/docs/best-practices/')) {
                 try {
                   skillFileMap[fp] = await readFile(join(repoRoot, fp), 'utf-8');
-                } catch { /* file may not exist yet */ }
+                } catch {
+                  /* file may not exist yet */
+                }
               }
             }
           }
@@ -170,7 +176,9 @@ program
             for (const fp of existingState.generatedAgents) {
               try {
                 agentFileMap[fp] = await readFile(join(repoRoot, fp), 'utf-8');
-              } catch { /* file may not exist yet */ }
+              } catch {
+                /* file may not exist yet */
+              }
             }
           }
           existingFiles = {
@@ -195,19 +203,26 @@ program
       discussion.integrations = integrations;
 
       // Connection testing for configured MCP servers
-      if (integrations.gitPlatform !== 'none' || integrations.ticketingSystem !== 'none' || integrations.additionalServers.length > 0) {
+      if (
+        integrations.gitPlatform !== 'none' ||
+        integrations.ticketingSystem !== 'none' ||
+        integrations.additionalServers.length > 0
+      ) {
         const matchedEntries = detectMcpServers(walkthroughResult, integrations);
         const servers: Record<string, McpServerConfig> = {};
         for (const entry of matchedEntries) {
           servers[entry.name.toLowerCase()] = entry.template(integrations);
         }
         if (Object.keys(servers).length > 0) {
-          const connectionResults = await runConnectionTestWithRetry(servers, async (failedNames) => {
-            const retry = await p.confirm({
-              message: `Connection test failed for: ${failedNames.join(', ')}. Retry?`,
-            });
-            return !p.isCancel(retry) && retry === true;
-          });
+          const connectionResults = await runConnectionTestWithRetry(
+            servers,
+            async (failedNames) => {
+              const retry = await p.confirm({
+                message: `Connection test failed for: ${failedNames.join(', ')}. Retry?`,
+              });
+              return !p.isCancel(retry) && retry === true;
+            },
+          );
           const passed = Object.entries(connectionResults).filter(([, r]) => r.success).length;
           const failed = Object.entries(connectionResults).filter(([, r]) => !r.success).length;
           if (failed > 0) {
@@ -219,11 +234,10 @@ program
       }
 
       // --- Phase 2: Build initial permissions ---
-      const initialPerms = buildPermissions(
-        walkthroughResult,
-        discussion.autonomy.trustLevel,
-        { allow: [], remove: [] },
-      );
+      const initialPerms = buildPermissions(walkthroughResult, discussion.autonomy.trustLevel, {
+        allow: [],
+        remove: [],
+      });
 
       // --- Phase 2: Permission review (PERM-05) ---
       const overrides = await reviewPermissions(initialPerms);
@@ -250,9 +264,7 @@ program
       if (writerResult.dryRun) {
         log.info('Dry run complete. No files were written.');
       } else {
-        log.step(
-          `Done! ${writerResult.filesWritten.length} file(s) generated.`,
-        );
+        log.step(`Done! ${writerResult.filesWritten.length} file(s) generated.`);
       }
 
       // Show onboarding summary (if not dry-run and summary available)

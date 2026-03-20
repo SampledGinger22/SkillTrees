@@ -12,8 +12,14 @@ describe('AGENT_GENERATORS registry', () => {
 
   it('includes all 8 agent names as keys', () => {
     const expectedNames = [
-      'engineer', 'tester', 'qa', 'security',
-      'tpm', 'support', 'pr-reviewer', 'adversarial',
+      'engineer',
+      'tester',
+      'qa',
+      'security',
+      'tpm',
+      'support',
+      'pr-reviewer',
+      'adversarial',
     ];
     for (const name of expectedNames) {
       expect(AGENT_GENERATORS).toHaveProperty(name);
@@ -39,8 +45,14 @@ describe('generateAllAgents', () => {
   it('includes all 8 agent files with paths matching .claude/agents/st-{name}.md', () => {
     const files = generateAllAgents(walkthrough, discussion);
     const agentNames = [
-      'engineer', 'tester', 'qa', 'security',
-      'tpm', 'support', 'pr-reviewer', 'adversarial',
+      'engineer',
+      'tester',
+      'qa',
+      'security',
+      'tpm',
+      'support',
+      'pr-reviewer',
+      'adversarial',
     ];
     for (const name of agentNames) {
       const match = files.find((f) => f.path === `.claude/agents/st-${name}.md`);

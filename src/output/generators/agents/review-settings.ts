@@ -23,12 +23,7 @@ export function generateReviewSettings(_discussion: DiscussionResult): Generated
     maxInternalRounds: 3,
     maxExternalRounds: 3,
     autoRouteFindings: true,
-    findingCategories: [
-      'spec-flaw',
-      'test-gap',
-      'implementation-bug',
-      'convention-violation',
-    ],
+    findingCategories: ['spec-flaw', 'test-gap', 'implementation-bug', 'convention-violation'],
   };
 
   return {

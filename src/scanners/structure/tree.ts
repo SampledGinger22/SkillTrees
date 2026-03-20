@@ -1,6 +1,6 @@
 import type { Dirent } from 'node:fs';
-import { readdir, stat } from 'node:fs/promises';
-import { join, extname, relative } from 'node:path';
+import { readdir } from 'node:fs/promises';
+import { join, extname } from 'node:path';
 import type { Scanner, ScanResult } from '../types.js';
 import type { ScanContext } from '../../pipeline/context.js';
 import { annotateDirectory, type DirectoryAnnotation } from './annotator.js';
@@ -47,10 +47,7 @@ export class StructureScanner implements Scanner<StructureResult> {
     return true;
   }
 
-  async scan(
-    repoRoot: string,
-    _context: ScanContext,
-  ): Promise<ScanResult<StructureResult>> {
+  async scan(repoRoot: string, _context: ScanContext): Promise<ScanResult<StructureResult>> {
     let totalFiles = 0;
     let totalDirectories = 0;
 
@@ -76,9 +73,7 @@ export class StructureScanner implements Scanner<StructureResult> {
 
           totalDirectories++;
           const childPath = join(dirPath, entry.name);
-          const childRelative = parentRelative
-            ? `${parentRelative}/${entry.name}`
-            : entry.name;
+          const childRelative = parentRelative ? `${parentRelative}/${entry.name}` : entry.name;
 
           // Get direct file contents of this directory
           let dirEntries: Dirent[];
@@ -88,9 +83,7 @@ export class StructureScanner implements Scanner<StructureResult> {
             dirEntries = [];
           }
 
-          const fileNames = dirEntries
-            .filter((e) => e.isFile())
-            .map((e) => e.name);
+          const fileNames = dirEntries.filter((e) => e.isFile()).map((e) => e.name);
 
           const fileCount = fileNames.length;
           totalFiles += fileCount;
@@ -112,17 +105,9 @@ export class StructureScanner implements Scanner<StructureResult> {
           const parentParts = childRelative.split('/');
           const parentForAnnotation = parentParts.slice(0, -1).join('/');
 
-          const annotation = annotateDirectory(
-            entry.name,
-            fileNames,
-            parentForAnnotation,
-          );
+          const annotation = annotateDirectory(entry.name, fileNames, parentForAnnotation);
 
-          const subChildren = await buildTree(
-            childPath,
-            depth + 1,
-            childRelative,
-          );
+          const subChildren = await buildTree(childPath, depth + 1, childRelative);
 
           children.push({
             name: entry.name,

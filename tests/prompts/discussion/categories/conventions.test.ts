@@ -45,7 +45,14 @@ function createMockWalkthrough(): WalkthroughResult {
       filesAnalyzed: 10,
     },
     structure: {
-      tree: { name: '.', path: '.', annotation: { purpose: 'root', confidence: 'HIGH' }, fileCount: 5, primaryExtensions: ['.ts'], children: [] },
+      tree: {
+        name: '.',
+        path: '.',
+        annotation: { purpose: 'root', confidence: 'HIGH' },
+        fileCount: 5,
+        primaryExtensions: ['.ts'],
+        children: [],
+      },
       totalFiles: 5,
       totalDirectories: 1,
     },

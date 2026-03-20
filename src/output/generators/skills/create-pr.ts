@@ -84,12 +84,16 @@ export function generateCreatePrSkill(
           'Push branch to remote',
           'Create PR targeting the correct base branch',
           ...(integrations?.gitPlatform === 'github'
-            ? ['Use the GitHub MCP server to create the PR. Call `create_pull_request` with title, body, base branch, and head branch.']
+            ? [
+                'Use the GitHub MCP server to create the PR. Call `create_pull_request` with title, body, base branch, and head branch.',
+              ]
             : []),
           'Assign reviewers if configured in project settings',
           'Add appropriate labels if project uses them',
           ...(integrations?.ticketingSystem === 'jira'
-            ? ['Use Jira MCP to link the PR to the ticket. Call `update_issue` to transition status and add PR link.']
+            ? [
+                'Use Jira MCP to link the PR to the ticket. Call `update_issue` to transition status and add PR link.',
+              ]
             : []),
           ...(integrations?.prFeedbackEnabled
             ? ['PR feedback agent will automatically monitor and address review comments.']
@@ -99,9 +103,7 @@ export function generateCreatePrSkill(
           'PR created and visible on remote',
           'Reviewers assigned if applicable',
           'CI pipeline triggered',
-          ...(integrations?.ticketingSystem === 'jira'
-            ? ['Jira ticket linked to PR']
-            : []),
+          ...(integrations?.ticketingSystem === 'jira' ? ['Jira ticket linked to PR'] : []),
         ],
       },
     ],

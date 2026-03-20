@@ -9,9 +9,37 @@ export interface PresetResult {
   emphasis: Record<string, number>;
 }
 
-const UI_FRAMEWORKS = ['next', 'nuxt', '@sveltejs/kit', '@remix-run/node', '@remix-run/react', '@angular/core', 'vue', 'react', 'svelte'];
-const API_FRAMEWORKS = ['express', 'fastify', 'hono', 'koa', '@nestjs/core', 'flask', 'django', 'spring-boot'];
-const CLI_INDICATORS = ['commander', 'yargs', 'inquirer', 'oclif', 'clipanion', 'meow', '@clack/prompts', 'vorpal'];
+const UI_FRAMEWORKS = [
+  'next',
+  'nuxt',
+  '@sveltejs/kit',
+  '@remix-run/node',
+  '@remix-run/react',
+  '@angular/core',
+  'vue',
+  'react',
+  'svelte',
+];
+const API_FRAMEWORKS = [
+  'express',
+  'fastify',
+  'hono',
+  'koa',
+  '@nestjs/core',
+  'flask',
+  'django',
+  'spring-boot',
+];
+const CLI_INDICATORS = [
+  'commander',
+  'yargs',
+  'inquirer',
+  'oclif',
+  'clipanion',
+  'meow',
+  '@clack/prompts',
+  'vorpal',
+];
 const DATA_INDICATORS = ['pandas', 'spark', 'dbt', 'apache-beam', 'airflow', 'prefect', 'dagster'];
 
 const EMPHASIS_PRESETS: Record<ProjectType, Record<string, number>> = {
@@ -88,7 +116,12 @@ export class PresetScanner implements Scanner<PresetResult> {
       // Check if it's really a UI app vs an API that happens to have react
       const hasApi = allDepNames.some((d) => API_FRAMEWORKS.includes(d));
       // Full-stack frameworks like Next.js count as UI
-      if (allDeps['next'] || allDeps['nuxt'] || allDeps['@sveltejs/kit'] || allDeps['@remix-run/node']) {
+      if (
+        allDeps['next'] ||
+        allDeps['nuxt'] ||
+        allDeps['@sveltejs/kit'] ||
+        allDeps['@remix-run/node']
+      ) {
         return 'ui-app';
       }
       if (!hasApi) return 'ui-app';

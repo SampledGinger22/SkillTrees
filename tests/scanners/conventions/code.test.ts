@@ -1,6 +1,4 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { rmSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { createTempRepo, cleanupTempRepo } from '../../helpers/fixtures.js';
 import { CodeConventionScanner } from '../../../src/scanners/conventions/code.js';
 import { createScanContext } from '../../../src/pipeline/context.js';

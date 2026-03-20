@@ -14,11 +14,13 @@ export function renderPurityMap(
   const lines: string[] = [];
 
   // Frontmatter
-  lines.push(buildMapFrontmatter({
-    domain: 'purity',
-    triggeredBy,
-    scannerVersion: '1.0.0',
-  }));
+  lines.push(
+    buildMapFrontmatter({
+      domain: 'purity',
+      triggeredBy,
+      scannerVersion: '1.0.0',
+    }),
+  );
   lines.push('');
 
   // Title

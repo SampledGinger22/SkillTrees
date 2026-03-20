@@ -21,7 +21,8 @@ interface GeneratedFile {
 function collectDirectories(
   tree: TreeNode,
 ): Array<{ path: string; purpose: string; extensions: string[]; fileCount: number }> {
-  const dirs: Array<{ path: string; purpose: string; extensions: string[]; fileCount: number }> = [];
+  const dirs: Array<{ path: string; purpose: string; extensions: string[]; fileCount: number }> =
+    [];
 
   function walk(node: TreeNode, depth: number): void {
     if (depth > 0 && depth <= 2 && node.annotation.purpose !== 'Application source code') {
@@ -117,14 +118,22 @@ export function generateReferenceDocs(
   const codeLines: string[] = [];
   codeLines.push('# Code Style Conventions');
   codeLines.push('');
-  codeLines.push(`- **Naming:** ${codeConventions.naming.value} (confidence: ${codeConventions.naming.confidence})`);
-  codeLines.push(`- **Indentation:** ${codeConventions.indentation.value} (confidence: ${codeConventions.indentation.confidence})`);
-  codeLines.push(`- **Quotes:** ${codeConventions.quotes.value} (confidence: ${codeConventions.quotes.confidence})`);
+  codeLines.push(
+    `- **Naming:** ${codeConventions.naming.value} (confidence: ${codeConventions.naming.confidence})`,
+  );
+  codeLines.push(
+    `- **Indentation:** ${codeConventions.indentation.value} (confidence: ${codeConventions.indentation.confidence})`,
+  );
+  codeLines.push(
+    `- **Quotes:** ${codeConventions.quotes.value} (confidence: ${codeConventions.quotes.confidence})`,
+  );
   if (codeConventions.importPatterns.barrelExports) {
     codeLines.push('- **Barrel exports:** enabled');
   }
   if (codeConventions.importPatterns.pathAliases) {
-    codeLines.push(`- **Path aliases:** ${codeConventions.importPatterns.pathAliases.value} (${codeConventions.importPatterns.pathAliases.adoptionRate}% adoption)`);
+    codeLines.push(
+      `- **Path aliases:** ${codeConventions.importPatterns.pathAliases.value} (${codeConventions.importPatterns.pathAliases.adoptionRate}% adoption)`,
+    );
   }
   if (codeConventions.configFilesUsed.length > 0) {
     codeLines.push('');
@@ -178,9 +187,7 @@ export function generateReferenceDocs(
   if (discussion.integrations) {
     const intg = discussion.integrations;
     const hasNonNone =
-      intg.gitPlatform !== 'none' ||
-      intg.ticketingSystem !== 'none' ||
-      intg.reviewTools.length > 0;
+      intg.gitPlatform !== 'none' || intg.ticketingSystem !== 'none' || intg.reviewTools.length > 0;
 
     if (hasNonNone) {
       const intgLines: string[] = [];
@@ -199,7 +206,9 @@ export function generateReferenceDocs(
         intgLines.push('## GitLab MCP');
         intgLines.push('- Server: gitlab');
         intgLines.push('- Authentication: Personal access token via `GITLAB_TOKEN` env var');
-        intgLines.push('- Capabilities: Merge request management, issue tracking, branch operations');
+        intgLines.push(
+          '- Capabilities: Merge request management, issue tracking, branch operations',
+        );
         intgLines.push('');
       } else if (intg.gitPlatform === 'bitbucket') {
         intgLines.push('## Bitbucket MCP');

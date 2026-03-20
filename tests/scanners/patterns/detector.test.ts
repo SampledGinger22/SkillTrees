@@ -38,9 +38,7 @@ describe('PatternScanner', () => {
     });
     const ctx = createScanContext(repoDir);
     const result = await scanner.scan(repoDir, ctx);
-    const barrelPattern = result.data.patterns.find(
-      (p) => p.name === 'barrel-exports',
-    );
+    const barrelPattern = result.data.patterns.find((p) => p.name === 'barrel-exports');
     expect(barrelPattern).toBeDefined();
   });
 
@@ -53,9 +51,7 @@ describe('PatternScanner', () => {
     });
     const ctx = createScanContext(repoDir);
     const result = await scanner.scan(repoDir, ctx);
-    const exportPattern = result.data.patterns.find(
-      (p) => p.name === 'named-exports',
-    );
+    const exportPattern = result.data.patterns.find((p) => p.name === 'named-exports');
     expect(exportPattern).toBeDefined();
     if (exportPattern) {
       expect(exportPattern.adoptionRate).toBeGreaterThan(50);
@@ -70,9 +66,7 @@ describe('PatternScanner', () => {
     });
     const ctx = createScanContext(repoDir);
     const result = await scanner.scan(repoDir, ctx);
-    const tryCatchPattern = result.data.patterns.find(
-      (p) => p.name === 'try-catch',
-    );
+    const tryCatchPattern = result.data.patterns.find((p) => p.name === 'try-catch');
     expect(tryCatchPattern).toBeDefined();
   });
 

@@ -1,4 +1,4 @@
-import { join, dirname, resolve, relative } from 'node:path';
+import { join, dirname } from 'node:path';
 import type { Scanner, ScanResult } from '../types.js';
 import type { ScanContext } from '../../pipeline/context.js';
 import { discoverFiles, readFileContent } from '../../shared/fs.js';
@@ -44,11 +44,7 @@ function parseImports(content: string): string[] {
 /**
  * Resolve a relative import specifier to a normalized file path.
  */
-function resolveImport(
-  importPath: string,
-  fromFile: string,
-  allFiles: Set<string>,
-): string | null {
+function resolveImport(importPath: string, fromFile: string, allFiles: Set<string>): string | null {
   const fromDir = dirname(fromFile);
   // Remove leading ./ from fromFile's directory
   let resolved = join(fromDir, importPath).replace(/\\/g, '/');
@@ -83,10 +79,7 @@ export class DependencyGraphScanner implements Scanner<DependencyGraphResult> {
     return true;
   }
 
-  async scan(
-    repoRoot: string,
-    _context: ScanContext,
-  ): Promise<ScanResult<DependencyGraphResult>> {
+  async scan(repoRoot: string, _context: ScanContext): Promise<ScanResult<DependencyGraphResult>> {
     const sourceFiles = await discoverFiles(repoRoot, [
       '**/*.ts',
       '**/*.tsx',

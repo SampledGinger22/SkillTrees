@@ -71,7 +71,9 @@ describe('generateHealthSkill', () => {
   it('requires stack, git-conventions, discussion.workflow, discussion.conventions', () => {
     const files = generateHealthSkill(makeWalkthrough(), makeDiscussion());
     const skill = files.find((f) => f.path === 'skills/st-health/SKILL.md')!;
-    expect(skill.content).toContain('requires: [stack, git-conventions, discussion.workflow, discussion.conventions]');
+    expect(skill.content).toContain(
+      'requires: [stack, git-conventions, discussion.workflow, discussion.conventions]',
+    );
   });
 
   it('includes knowledge validation for .claude/docs/', () => {

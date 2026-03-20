@@ -40,7 +40,11 @@ async function detectFramework(repoRoot: string): Promise<FrameworkType> {
   }
 
   // Check for Python frameworks
-  const requirementsFiles = await discoverFiles(repoRoot, ['requirements.txt', 'Pipfile', 'pyproject.toml']);
+  const requirementsFiles = await discoverFiles(repoRoot, [
+    'requirements.txt',
+    'Pipfile',
+    'pyproject.toml',
+  ]);
   for (const f of requirementsFiles) {
     const content = await readFileContent(join(repoRoot, f));
     if (content?.includes('flask') || content?.includes('Flask')) return 'flask';
@@ -74,7 +78,10 @@ function parseExpressRoutes(content: string, file: string): RouteInfo[] {
       const path = match[1];
       const argsStr = match[2].trim();
       // Split args by comma, trim each
-      const args = argsStr.split(',').map((a) => a.trim()).filter((a) => a.length > 0);
+      const args = argsStr
+        .split(',')
+        .map((a) => a.trim())
+        .filter((a) => a.length > 0);
 
       // Last arg is the handler, everything before is middleware
       const handler = args[args.length - 1];
@@ -95,33 +102,6 @@ function parseExpressRoutes(content: string, file: string): RouteInfo[] {
 
       routes.push(route);
     }
-  }
-
-  return routes;
-}
-
-function parseNextjsRoutes(files: string[]): RouteInfo[] {
-  const routes: RouteInfo[] = [];
-
-  for (const file of files) {
-    // Extract URL path from file path: app/api/users/route.ts -> /api/users
-    const routeMatch = file.match(/app\/(.*?)\/route\.(ts|js|tsx|jsx)$/);
-    if (!routeMatch) continue;
-
-    const urlPath = '/' + routeMatch[1];
-
-    // Next.js route files can export GET, POST, PUT, DELETE, PATCH
-    const methods = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'];
-    // We'll check the file content for exported methods, but for detection level
-    // we assume common methods based on file existence
-    routes.push(
-      ...methods.map((method) => ({
-        method,
-        path: urlPath,
-        handler: `${method} handler`,
-        file,
-      })),
-    );
   }
 
   return routes;
@@ -167,10 +147,7 @@ export class WorkflowScanner implements Scanner<WorkflowResult> {
     return framework !== 'unknown';
   }
 
-  async scan(
-    repoRoot: string,
-    _context: ScanContext,
-  ): Promise<ScanResult<WorkflowResult>> {
+  async scan(repoRoot: string, _context: ScanContext): Promise<ScanResult<WorkflowResult>> {
     const framework = await detectFramework(repoRoot);
     let routes: RouteInfo[] = [];
 

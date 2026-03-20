@@ -40,11 +40,15 @@ describe('detectGitPlatform', () => {
   });
 
   it('detects Azure DevOps from visualstudio.com URL', () => {
-    expect(detectGitPlatform('https://org.visualstudio.com/project/_git/repo')).toBe('azure-devops');
+    expect(detectGitPlatform('https://org.visualstudio.com/project/_git/repo')).toBe(
+      'azure-devops',
+    );
   });
 
   it('detects Azure DevOps from SSH with vs-ssh.visualstudio.com', () => {
-    expect(detectGitPlatform('git@vs-ssh.visualstudio.com:v3/org/project/repo')).toBe('azure-devops');
+    expect(detectGitPlatform('git@vs-ssh.visualstudio.com:v3/org/project/repo')).toBe(
+      'azure-devops',
+    );
   });
 
   it('returns other for unknown remote URL', () => {

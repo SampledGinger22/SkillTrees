@@ -3,3 +3,11 @@ dist
 coverage
 *.tgz
 .DS_Store
+.env
+.env.*
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+*.log

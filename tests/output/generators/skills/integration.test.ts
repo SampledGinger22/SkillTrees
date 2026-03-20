@@ -15,8 +15,14 @@ describe('integration: generateSelectedSkills', () => {
     const wt = makeWalkthrough();
     const disc = makeDiscussion();
     const allSkills = [
-      'fix-bug', 'add-feature', 'add-integration', 'create-pr',
-      'review-pr', 'document-changes', 'spec', 'health',
+      'fix-bug',
+      'add-feature',
+      'add-integration',
+      'create-pr',
+      'review-pr',
+      'document-changes',
+      'spec',
+      'health',
     ];
     const files = generateSelectedSkills(allSkills, wt, disc);
     expect(files).toHaveLength(16);
@@ -45,7 +51,16 @@ describe('integration: generateSelectedSkills', () => {
 
   it('RUNBOOK.md files contain TL;DR sections', () => {
     const files = generateSelectedSkills(
-      ['fix-bug', 'add-feature', 'create-pr', 'review-pr', 'document-changes', 'spec', 'health', 'add-integration'],
+      [
+        'fix-bug',
+        'add-feature',
+        'create-pr',
+        'review-pr',
+        'document-changes',
+        'spec',
+        'health',
+        'add-integration',
+      ],
       makeWalkthrough(),
       makeDiscussion(),
     );
@@ -58,8 +73,14 @@ describe('integration: generateSelectedSkills', () => {
 
   it('all generated skill files have valid YAML frontmatter', () => {
     const allSkills = [
-      'fix-bug', 'add-feature', 'add-integration', 'create-pr',
-      'review-pr', 'document-changes', 'spec', 'health',
+      'fix-bug',
+      'add-feature',
+      'add-integration',
+      'create-pr',
+      'review-pr',
+      'document-changes',
+      'spec',
+      'health',
     ];
     const files = generateSelectedSkills(allSkills, makeWalkthrough(), makeDiscussion());
     for (const file of files) {
@@ -72,8 +93,14 @@ describe('integration: generateSelectedSkills', () => {
 
   it('gate counts in frontmatter match actual CHECKPOINT markers for all 8 skills', () => {
     const allSkills = [
-      'fix-bug', 'add-feature', 'add-integration', 'create-pr',
-      'review-pr', 'document-changes', 'spec', 'health',
+      'fix-bug',
+      'add-feature',
+      'add-integration',
+      'create-pr',
+      'review-pr',
+      'document-changes',
+      'spec',
+      'health',
     ];
     const files = generateSelectedSkills(allSkills, makeWalkthrough(), makeDiscussion());
     const skillFiles = files.filter((f) => f.path.endsWith('SKILL.md'));

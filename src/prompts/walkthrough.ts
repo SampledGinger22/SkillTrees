@@ -1,11 +1,10 @@
 import * as p from '@clack/prompts';
-import type { ScanContext, PipelineResult } from '../pipeline/context.js';
+import type { ScanContext } from '../pipeline/context.js';
 import type { StackResult } from '../scanners/stack/detector.js';
 import type { GitConventionResult } from '../scanners/conventions/git.js';
 import type { CodeConventionResult } from '../scanners/conventions/code.js';
 import type { StructureResult } from '../scanners/structure/tree.js';
 import type { PatternResult } from '../scanners/patterns/detector.js';
-import type { PartialPattern } from '../shared/types.js';
 import { confirmStack } from './categories/stack.js';
 import { confirmGitConventions } from './categories/git-conventions.js';
 import { confirmCodeConventions } from './categories/code-conventions.js';
@@ -35,9 +34,7 @@ function findResult<T>(context: ScanContext, category: string): T {
  * Run the interactive confirmation walkthrough.
  * Presents each scan category in locked order for user confirmation.
  */
-export async function runWalkthrough(
-  context: ScanContext,
-): Promise<WalkthroughResult> {
+export async function runWalkthrough(context: ScanContext): Promise<WalkthroughResult> {
   p.intro('SkillTrees - Project Scanner');
 
   // Step 1: Stack Detection

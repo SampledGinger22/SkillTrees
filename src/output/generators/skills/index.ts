@@ -33,8 +33,8 @@ export const SKILL_GENERATORS: Record<SkillName, SkillGenerator> = {
   'create-pr': generateCreatePrSkill,
   'review-pr': generateReviewPrSkill,
   'document-changes': generateDocumentChangesSkill,
-  'spec': generateSpecSkill,
-  'health': generateHealthSkill,
+  spec: generateSpecSkill,
+  health: generateHealthSkill,
 };
 
 /**

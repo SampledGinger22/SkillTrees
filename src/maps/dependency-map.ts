@@ -14,11 +14,13 @@ export function renderDependencyMap(
   const lines: string[] = [];
 
   // Frontmatter
-  lines.push(buildMapFrontmatter({
-    domain: 'dependency',
-    triggeredBy,
-    scannerVersion: '1.0.0',
-  }));
+  lines.push(
+    buildMapFrontmatter({
+      domain: 'dependency',
+      triggeredBy,
+      scannerVersion: '1.0.0',
+    }),
+  );
   lines.push('');
 
   // Title
@@ -82,7 +84,9 @@ export function renderDependencyMap(
   // Cross-link to purity map
   lines.push('## Related Maps');
   lines.push('');
-  lines.push('For effect classifications of high-fan-in modules, see [purity-map.md](purity-map.md).');
+  lines.push(
+    'For effect classifications of high-fan-in modules, see [purity-map.md](purity-map.md).',
+  );
   lines.push('');
 
   // Drift section (conditional)

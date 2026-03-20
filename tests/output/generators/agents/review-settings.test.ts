@@ -68,7 +68,7 @@ describe('generateReviewSettings', () => {
 
     // Verify indentation: second line should start with 2 spaces
     const lines = result.content.split('\n');
-    expect(lines[1]).toMatch(/^  "/);
+    expect(lines[1]).toMatch(/^ {2}"/);
   });
 
   it('has a descriptive description field', () => {

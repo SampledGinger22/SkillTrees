@@ -6,7 +6,6 @@ import {
 import type {
   IntegrationAnswers,
   McpServerConfig,
-  McpServerEntry,
 } from '../../../../src/output/generators/integrations/types.js';
 import { makeWalkthrough } from '../skills/fixtures.js';
 
@@ -97,7 +96,11 @@ describe('MCP_SERVER_ENTRIES', () => {
   });
 
   it('McpServerConfig supports stdio type with command and args', () => {
-    const config: McpServerConfig = { type: 'stdio', command: 'npx', args: ['-y', '@bytebase/dbhub'] };
+    const config: McpServerConfig = {
+      type: 'stdio',
+      command: 'npx',
+      args: ['-y', '@bytebase/dbhub'],
+    };
     expect(config.type).toBe('stdio');
     expect(config.command).toBeTruthy();
     expect(config.args).toBeDefined();

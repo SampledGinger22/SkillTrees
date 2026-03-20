@@ -10,14 +10,27 @@ describe('renderPurityMap', () => {
   const baseResult: PurityResult = {
     modules: [
       { file: 'src/utils.ts', classification: 'pure', reasons: [] },
-      { file: 'src/db.ts', classification: 'effectful', reasons: ['Prisma ORM client'], effectCategories: ['database'] },
-      { file: 'src/api.ts', classification: 'effectful', reasons: ['Axios HTTP client', 'Environment variable access'], effectCategories: ['network', 'state-mutation'] },
-      { file: 'src/logger.ts', classification: 'effectful', reasons: ['File system I/O (fs)'], effectCategories: ['io'] },
+      {
+        file: 'src/db.ts',
+        classification: 'effectful',
+        reasons: ['Prisma ORM client'],
+        effectCategories: ['database'],
+      },
+      {
+        file: 'src/api.ts',
+        classification: 'effectful',
+        reasons: ['Axios HTTP client', 'Environment variable access'],
+        effectCategories: ['network', 'state-mutation'],
+      },
+      {
+        file: 'src/logger.ts',
+        classification: 'effectful',
+        reasons: ['File system I/O (fs)'],
+        effectCategories: ['io'],
+      },
     ],
     summary: { pure: 1, effectful: 3, percentage: 25 },
-    boundaries: [
-      { pureModule: 'src/utils.ts', effectfulImport: 'src/db.ts' },
-    ],
+    boundaries: [{ pureModule: 'src/utils.ts', effectfulImport: 'src/db.ts' }],
   };
 
   it('starts with frontmatter and # Purity Map heading', () => {
@@ -63,9 +76,7 @@ describe('renderPurityMap', () => {
 
   it('handles result with no boundaries gracefully', () => {
     const noBoundaries: PurityResult = {
-      modules: [
-        { file: 'src/pure.ts', classification: 'pure', reasons: [] },
-      ],
+      modules: [{ file: 'src/pure.ts', classification: 'pure', reasons: [] }],
       summary: { pure: 1, effectful: 0, percentage: 100 },
     };
     const output = renderPurityMap(noBoundaries, 'manual', []);

@@ -69,7 +69,7 @@ export function buildSkillFile(def: SkillDefinition): string {
   if (actualGates !== def.gateCount) {
     throw new Error(
       `Gate count mismatch for skill "${def.name}": ` +
-      `expected ${def.gateCount} gates but found ${actualGates} phases with gateAfter=true`,
+        `expected ${def.gateCount} gates but found ${actualGates} phases with gateAfter=true`,
     );
   }
 
@@ -197,7 +197,7 @@ export function structuralStrategyLines(
   for (const pattern of adoptedPatterns) {
     lines.push(
       `- Follow the **${pattern.name}** pattern (${pattern.description}) -- ` +
-      `adopted at ${Math.round(pattern.adoptionRate * 100)}% adoption rate`,
+        `adopted at ${Math.round(pattern.adoptionRate * 100)}% adoption rate`,
     );
   }
 

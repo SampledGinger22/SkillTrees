@@ -53,9 +53,7 @@ export async function journalCommand(repoRoot: string): Promise<void> {
   }
 
   // Filter to .md files excluding TEMPLATE.md
-  const mdFiles = files.filter(
-    (f) => f.endsWith('.md') && f !== 'TEMPLATE.md',
-  );
+  const mdFiles = files.filter((f) => f.endsWith('.md') && f !== 'TEMPLATE.md');
 
   if (mdFiles.length === 0) {
     console.log('No decisions recorded. Template available at .claude/decisions/TEMPLATE.md');

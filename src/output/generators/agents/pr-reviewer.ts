@@ -69,8 +69,8 @@ function buildPrReviewerBody(
   lines.push('');
   lines.push(
     `You are an expert code reviewer for this ${projectType} project ` +
-    `(${stack.join(', ')}). You enforce code conventions, check for ` +
-    `cross-file impact, and ensure all changes meet quality standards.`,
+      `(${stack.join(', ')}). You enforce code conventions, check for ` +
+      `cross-file impact, and ensure all changes meet quality standards.`,
   );
   lines.push('');
 
@@ -126,12 +126,16 @@ function buildPrReviewerBody(
   if (integrations?.gitPlatform === 'github') {
     lines.push('## GitHub Integration');
     lines.push('');
-    lines.push('Use GitHub MCP to access PR metadata, changed files, and review history for thorough code review.');
+    lines.push(
+      'Use GitHub MCP to access PR metadata, changed files, and review history for thorough code review.',
+    );
     lines.push('');
   } else if (integrations?.gitPlatform === 'gitlab') {
     lines.push('## GitLab Integration');
     lines.push('');
-    lines.push('Use GitLab MCP to access merge request metadata, changed files, and review history for thorough code review.');
+    lines.push(
+      'Use GitLab MCP to access merge request metadata, changed files, and review history for thorough code review.',
+    );
     lines.push('');
   }
 

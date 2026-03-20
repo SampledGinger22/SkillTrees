@@ -89,9 +89,7 @@ export async function confirmPatterns(
     }
   }
 
-  p.log.info(
-    `${adoptedPatterns.length} pattern(s) adopted, ${ignoredPatterns.length} ignored.`,
-  );
+  p.log.info(`${adoptedPatterns.length} pattern(s) adopted, ${ignoredPatterns.length} ignored.`);
 
   return { adoptedPatterns, ignoredPatterns };
 }

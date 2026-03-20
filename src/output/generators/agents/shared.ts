@@ -93,21 +93,18 @@ export function buildAgentFile(def: AgentDefinition, body: string): string {
  */
 export function domainAuthoritySection(agentName: AgentName): string {
   const domains: Record<AgentName, string> = {
-    'engineer':
+    engineer:
       'Implementation approach, architecture decisions, code quality. You have final say on HOW to implement.',
-    'tester':
-      'Test strategy, coverage requirements, test quality. You decide what tests are needed.',
-    'qa':
-      'Acceptance criteria, edge case validation, regression checking. You decide if requirements are met.',
-    'security':
+    tester: 'Test strategy, coverage requirements, test quality. You decide what tests are needed.',
+    qa: 'Acceptance criteria, edge case validation, regression checking. You decide if requirements are met.',
+    security:
       'Security decisions, vulnerability assessment, compliance checks. You have final say on security.',
-    'tpm':
-      'Priority assessment, scope tracking, scheduling. You decide what gets done when.',
-    'support':
+    tpm: 'Priority assessment, scope tracking, scheduling. You decide what gets done when.',
+    support:
       'Issue triage, reproduction steps, user communication. You decide issue priority from user perspective.',
     'pr-reviewer':
       'Code review standards, convention adherence, cross-file impact. You decide if code meets standards.',
-    'adversarial':
+    adversarial:
       'Finding flaws, edge cases, failure modes. You decide if implementation is robust enough.',
     'pr-feedback':
       'PR review comment resolution, code fix implementation. You address reviewer feedback and push fixes.',

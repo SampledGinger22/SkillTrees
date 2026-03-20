@@ -99,7 +99,8 @@ export function generateHealthSkill(
   };
 
   // Build skill file + append Actions section
-  const skillContent = buildSkillFile(def) +
+  const skillContent =
+    buildSkillFile(def) +
     '## Actions\n\n' +
     'Jira ticket creation will be available in Phase 6 -- for now, review findings manually.\n';
 

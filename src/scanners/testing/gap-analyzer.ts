@@ -1,4 +1,4 @@
-import { basename, dirname, join } from 'node:path';
+import { basename } from 'node:path';
 import type { Confidence, ScanCategory } from '../../shared/types.js';
 import type { ScanContext } from '../../pipeline/context.js';
 import type { Scanner, ScanResult } from '../types.js';
@@ -66,11 +66,7 @@ export class TestGapScanner implements Scanner<TestGapResult> {
     const allSourceFiles = await discoverFiles(repoRoot, SOURCE_PATTERNS);
     const sourceFiles = allSourceFiles.filter((f) => {
       const base = basename(f);
-      return (
-        !base.includes('.test.') &&
-        !base.includes('.spec.') &&
-        !f.includes('__tests__')
-      );
+      return !base.includes('.test.') && !base.includes('.spec.') && !f.includes('__tests__');
     });
 
     // Discover test files
@@ -98,9 +94,7 @@ export class TestGapScanner implements Scanner<TestGapResult> {
 
     const testedCount = sourceFiles.length - untestedFiles.length;
     const coveragePercentage =
-      sourceFiles.length > 0
-        ? Math.round((testedCount / sourceFiles.length) * 100)
-        : 0;
+      sourceFiles.length > 0 ? Math.round((testedCount / sourceFiles.length) * 100) : 0;
 
     const confidence: Confidence =
       sourceFiles.length > 0 && testFiles.length > 0 ? 'HIGH' : 'MEDIUM';

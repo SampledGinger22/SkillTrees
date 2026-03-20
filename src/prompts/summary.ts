@@ -1,6 +1,5 @@
 import * as p from '@clack/prompts';
 import pc from 'picocolors';
-import type { ScanContext } from '../pipeline/context.js';
 import type { StackResult } from '../scanners/stack/detector.js';
 import type { GitConventionResult } from '../scanners/conventions/git.js';
 import type { CodeConventionResult } from '../scanners/conventions/code.js';
@@ -64,9 +63,7 @@ export async function showSummary(
     );
   }
   if (input.patterns.ignoredPatterns.length > 0) {
-    p.log.info(
-      `${pc.bold('Ignored Patterns:')} ${input.patterns.ignoredPatterns.join(', ')}`,
-    );
+    p.log.info(`${pc.bold('Ignored Patterns:')} ${input.patterns.ignoredPatterns.join(', ')}`);
   }
 
   // Show warnings
